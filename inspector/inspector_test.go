@@ -96,8 +96,9 @@ func TestResumeNeedsTheSameConfiguration(t *testing.T) {
 	srv := testkit.New(t, small("m"))
 	dir := t.TempDir()
 	req := []inspector.Request{{Path: "example.org/m", Version: "v1.0.0"}}
+	offline := false
 	run := func(cfg config.Config, resume map[string]string) inspector.Outcome {
-		i := capture.Inspector(t, cfg, func(o *inspector.Options) { o.CacheDir = dir })
+		i := capture.Inspector(t, cfg, func(o *inspector.Options) { o.CacheDir, o.Offline = dir, offline })
 		defer i.Close()
 		out, err := i.InspectAll(t.Context(), req, inspector.BatchOptions{Resume: resume})
 		if err != nil {
@@ -117,6 +118,17 @@ func TestResumeNeedsTheSameConfiguration(t *testing.T) {
 	}
 	if run(srv.Config(), map[string]string{"example.org/m@v1.0.0": "sha256:" + strings.Repeat("0", 64)}).Resumed {
 		t.Error("an unknown digest was reused")
+	}
+	offline = true
+	unchecked := run(srv.Config(), nil)
+	offline = false
+	again := run(srv.Config(), map[string]string{"example.org/m@v1.0.0": unchecked.Result.Digest})
+	if again.Resumed || again.Result.Report.Assurance.ZipVsSumDB != "match" {
+		t.Errorf("an offline result was reused for an online run: %+v", again.Result.Report.Assurance)
+	}
+	req[0].Path = "example.org/other"
+	if run(srv.Config(), map[string]string{"example.org/other@v1.0.0": first.Result.Digest}).Resumed {
+		t.Error("the report of another module was reused")
 	}
 }
 

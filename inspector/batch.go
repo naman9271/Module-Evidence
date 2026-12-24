@@ -79,12 +79,22 @@ feed:
 
 func (i *Inspector) one(ctx context.Context, req Request, resume map[string]string) Outcome {
 	if digest := resume[req.Path+"@"+req.Version]; digest != "" {
-		if r, err := i.Load(digest); err == nil && r.Report.Run.Completion == evidence.Complete && r.Report.Run.ConfigDigest == i.cfgDigest && r.Report.Run.BaselineDigest == req.BaselineDigest {
+		if r, err := i.Load(digest); err == nil && i.reusable(r.Report, req) {
 			return Outcome{Request: req, Result: r, Resumed: true}
 		}
 	}
 	r, err := i.Inspect(ctx, req)
 	return Outcome{Request: req, Result: r, Err: err}
+}
+
+func (i *Inspector) reusable(r *evidence.Report, req Request) bool {
+	if req.ZipFile != "" || req.ModFile != "" || req.InfoFile != "" || len(req.Assertions) > 0 {
+		return false
+	}
+	now := i.newRun(req.BaselineDigest)
+	return r.Module.Path == req.Path && r.Module.Version == req.Version && r.Run.Completion == evidence.Complete &&
+		r.Run.Mode == now.Mode && r.Run.ToolVersion == now.ToolVersion && r.Run.ConfigDigest == now.ConfigDigest &&
+		r.Run.BaselineDigest == now.BaselineDigest && r.Run.Detector == now.Detector
 }
 
 func (i *Inspector) Load(digest string) (*Result, error) {
