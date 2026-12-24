@@ -195,32 +195,15 @@ func TestT32Tampering(t *testing.T) {
 	}
 }
 
-func TestT32ConsistentlyRewrittenClaims(t *testing.T) {
-	s := create(t, "root-mit", evidence.ProfileFull, nil)
+func rewrite(t *testing.T, s sample, change func(*evidence.Report)) (string, error) {
+	t.Helper()
 	list := members(t, s.path)
 	at := slices.IndexFunc(list, func(m member) bool { return strings.HasPrefix(m.name, "reports/") })
 	report := new(evidence.Report)
 	if err := json.Unmarshal(list[at].data, report); err != nil {
 		t.Fatal(err)
 	}
-	for i, c := range report.Claims {
-		if c.Predicate != evidence.PredicateLicenseDetected {
-			continue
-		}
-		forged := c
-		forged.Value.SPDXCandidates = []string{"0BSD"}
-		id, err := evidence.ClaimID(report.Module, forged)
-		if err != nil {
-			t.Fatal(err)
-		}
-		for j := range report.Observations {
-			if report.Observations[j].ClaimID == c.ID {
-				report.Observations[j].ClaimID = id
-			}
-		}
-		forged.ID = id
-		report.Claims[i] = forged
-	}
+	change(report)
 	digest, err := evidence.SemanticDigest(report.Claims)
 	if err != nil {
 		t.Fatal(err)
@@ -230,25 +213,92 @@ func TestT32ConsistentlyRewrittenClaims(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := evidence.DecodeReport(data); err != nil {
-		t.Fatalf("the forged report should be well formed: %v", err)
-	}
+	_, invalid := evidence.DecodeReport(data)
 	manifest := new(evidence.BundleManifest)
 	if err := json.Unmarshal(list[0].data, manifest); err != nil {
 		t.Fatal(err)
 	}
 	manifest.Reports[0].Digest, manifest.Reports[0].SizeBytes, manifest.Reports[0].SemanticDigest = jsonx.Digest(data), int64(len(data)), digest
+	for i := range manifest.Attempts {
+		manifest.Attempts[i].ReportDigest, manifest.Attempts[i].Status, manifest.Attempts[i].Reason = jsonx.Digest(data), report.Run.Completion, ""
+	}
 	list[at] = member{name: "reports/" + strings.TrimPrefix(jsonx.Digest(data), "sha256:") + ".json", data: data, kind: tar.TypeReg}
 	if list[0].data, err = evidence.Encode(manifest); err != nil {
 		t.Fatal(err)
 	}
-	path := pack(t, list)
+	return pack(t, list), invalid
+}
+
+func TestT32ConsistentlyRewrittenClaims(t *testing.T) {
+	s := create(t, "root-mit", evidence.ProfileFull, nil)
+	path, err := rewrite(t, s, func(report *evidence.Report) {
+		for i, c := range report.Claims {
+			if c.Predicate != evidence.PredicateLicenseDetected {
+				continue
+			}
+			forged := c
+			forged.Value.SPDXCandidates = []string{"0BSD"}
+			id, err := evidence.ClaimID(report.Module, forged)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for j := range report.Observations {
+				if report.Observations[j].ClaimID == c.ID {
+					report.Observations[j].ClaimID = id
+				}
+			}
+			forged.ID = id
+			report.Claims[i] = forged
+		}
+	})
+	if err != nil {
+		t.Fatalf("the forged report should be well formed: %v", err)
+	}
 	if v, err := verify(t, s, path, false); err != nil || !v.Passed || !slices.Contains(v.Limitations, "manifest_is_not_signed") {
 		t.Errorf("an unsigned manifest cannot reveal this without replay, and the result must say so: %+v %v", v, err)
 	}
 	v, err := verify(t, s, path, true)
 	if err != nil || v.Passed || v.Reports[0].Replay != evidence.ReplayMismatch || v.AchievedLevel != evidence.LevelNone {
 		t.Errorf("replay did not notice a forged claim: %+v %v", v, err)
+	}
+}
+
+const otherHash = "h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+func TestT32ReplayChecksTheWholeReport(t *testing.T) {
+	oversized := func(c *config.Config) { c.License.MaxFileBytes = 1 << 10 }
+	artifact := func(r *evidence.Report, kind evidence.ArtifactKind) *evidence.Artifact {
+		return &r.Artifacts[slices.IndexFunc(r.Artifacts, func(a evidence.Artifact) bool { return a.Kind == kind })]
+	}
+	for name, c := range map[string]struct {
+		tune   func(*config.Config)
+		change func(*evidence.Report)
+	}{
+		"an incomplete report called complete": {oversized, func(r *evidence.Report) {
+			r.Run.Completion, r.Run.IncompleteCause, r.Limitations = evidence.Complete, nil, []string{}
+		}},
+		"a limitation left out": {oversized, func(r *evidence.Report) { r.Limitations = []string{} }},
+		"a better summary":      {oversized, func(r *evidence.Report) { r.Assurance.LicenseEvidence = "detected" }},
+		"another hash for the zip": {nil, func(r *evidence.Report) {
+			artifact(r, evidence.ArtifactZip).GoH1 = otherHash
+			for i, v := range r.Verifications {
+				if v.ArtifactID == artifact(r, evidence.ArtifactZip).ID && v.Actual != "" {
+					r.Verifications[i].Expected, r.Verifications[i].Actual = otherHash, otherHash
+				}
+			}
+		}},
+	} {
+		s := create(t, "root-mit", evidence.ProfileFull, c.tune)
+		if v, err := verify(t, s, s.path, true); err != nil || !v.Passed || v.AchievedLevel != evidence.L2 {
+			t.Fatalf("%s: the original is not accepted: %+v %v", name, v, err)
+		}
+		path, err := rewrite(t, s, c.change)
+		if err != nil {
+			t.Fatalf("%s: the changed report should be well formed: %v", name, err)
+		}
+		if v, err := verify(t, s, path, true); err != nil || v.Passed || v.Reports[0].Replay != evidence.ReplayMismatch {
+			t.Errorf("%s was accepted: %+v %v", name, v, err)
+		}
 	}
 }
 

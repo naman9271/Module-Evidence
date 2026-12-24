@@ -213,24 +213,75 @@ func compareReplay(rv *evidence.ReportVerification, r *evidence.Report, res *ana
 		evidence.CheckZipStructure: res.ZipStatus, evidence.CheckInfoVersion: res.InfoStatus,
 		evidence.CheckManifestInZip: res.Manifest, evidence.CheckManifestModule: res.ModPath,
 	}
-	zipOrMod := make(map[string]bool)
+	latest := make(map[string]bool)
 	for _, a := range r.Artifacts {
-		if a.Kind == evidence.ArtifactZip || a.Kind == evidence.ArtifactMod {
-			zipOrMod[a.ID] = true
+		if a.Kind == evidence.ArtifactLatestMod {
+			latest[a.ID] = true
 		}
 	}
+	seen := make(map[evidence.Check]bool)
 	for _, v := range r.Verifications {
-		if want, ok := recomputed[v.Check]; ok && zipOrMod[v.ArtifactID] && v.Actual != "" && v.Actual != want {
+		controlling := v.Check == evidence.CheckSumDBMod && seen[v.Check] && latest[v.ArtifactID]
+		seen[v.Check] = true
+		if want, ok := recomputed[v.Check]; ok && !controlling && v.Actual != "" && v.Actual != want {
 			rv.Problems = append(rv.Problems, fmt.Sprintf("%s recorded hash %s, recomputed %s", v.Check, v.Actual, want))
 		}
 		if want, ok := local[v.Check]; ok && v.Status != want {
 			rv.Problems = append(rv.Problems, fmt.Sprintf("%s recorded as %s, recomputed as %s", v.Check, v.Status, want))
 		}
 	}
+	compareArtifacts(rv, r, res)
+	compareCompleteness(rv, r, res)
 	compareComparisons(rv, r, res)
 	rv.Replay = evidence.ReplayReproduced
 	if len(rv.Problems) > 0 {
 		rv.Replay = evidence.ReplayMismatch
+	}
+}
+
+func compareArtifacts(rv *evidence.ReportVerification, r *evidence.Report, res *analyze.Result) {
+	type key struct {
+		kind     evidence.ArtifactKind
+		id, path string
+	}
+	recomputed := make(map[key]evidence.Artifact)
+	for _, a := range res.Artifacts {
+		recomputed[key{a.Kind, a.ID, a.Path}] = a
+	}
+	for _, a := range r.Artifacts {
+		if a.Kind == evidence.ArtifactSumDBProof {
+			continue
+		}
+		k := key{a.Kind, a.ID, a.Path}
+		want, ok := recomputed[k]
+		delete(recomputed, k)
+		switch {
+		case !ok:
+			rv.Problems = append(rv.Problems, fmt.Sprintf("%s %s was recorded but is not part of the recomputed evidence", a.Kind, a.ID))
+		case a.GoH1 != want.GoH1:
+			rv.Problems = append(rv.Problems, fmt.Sprintf("%s %s recorded with hash %q, recomputed %q", a.Kind, a.ID, a.GoH1, want.GoH1))
+		}
+	}
+	for _, a := range res.Artifacts {
+		if _, missing := recomputed[key{a.Kind, a.ID, a.Path}]; missing {
+			rv.Problems = append(rv.Problems, fmt.Sprintf("%s %s is part of the recomputed evidence but was not recorded", a.Kind, a.ID))
+		}
+	}
+}
+
+func compareCompleteness(rv *evidence.ReportVerification, r *evidence.Report, res *analyze.Result) {
+	for _, cause := range res.Incomplete {
+		if !slices.Contains(r.Run.IncompleteCause, cause) {
+			rv.Problems = append(rv.Problems, "the report does not say that it is incomplete: "+cause)
+		}
+	}
+	for _, limitation := range res.Limitations {
+		if !slices.Contains(r.Limitations, limitation) {
+			rv.Problems = append(rv.Problems, "the report leaves out a limitation: "+limitation)
+		}
+	}
+	if want := analyze.Assess(r, res.ZipStatus); r.Assurance != want {
+		rv.Problems = append(rv.Problems, "the recorded assurance summary does not follow from the evidence")
 	}
 }
 
