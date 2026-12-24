@@ -26,7 +26,7 @@ var forbidden = []struct {
 	name    string
 	pattern *regexp.Regexp
 }{
-	{"a local file path", regexp.MustCompile(`"(/home/|/Users/|/root/|/tmp/|/var/|[A-Za-z]:\\\\|file://)`)},
+	{"a local file path", regexp.MustCompile(`(^|[^A-Za-z0-9._~%/-]|\\[nrt])(/(home|Users|root|tmp|var|private)/|[A-Za-z]:\\\\|file://)`)},
 	{"an e-mail address", regexp.MustCompile(`[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(com|org|net|io|dev|edu|gov|de|uk|in)\b`)},
 	{"a credential", regexp.MustCompile(`(?i)(gh[pousr]_[a-z0-9]{20,}|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN|"authorization"|xox[abp]-)`)},
 	{"URL credentials", regexp.MustCompile(`https?://[^/"\s]+:[^/"\s]+@`)},

@@ -3,6 +3,8 @@ package inspector
 import (
 	"context"
 	"errors"
+	"io/fs"
+	"os"
 	"strings"
 	"sync"
 
@@ -21,7 +23,7 @@ func (o Outcome) Attempt() evidence.Attempt {
 	a := evidence.Attempt{Path: o.Request.Path, Version: o.Request.Version}
 	if o.Err != nil {
 		a.Status = evidence.Incomplete
-		a.Reason = o.Err.Error()
+		a.Reason = errorCode(o.Err)
 		return a
 	}
 	a.Status = o.Result.Report.Run.Completion
@@ -31,6 +33,20 @@ func (o Outcome) Attempt() evidence.Attempt {
 		a.Reason = strings.Join(o.Result.Report.IntegrityProblems(), ", ")
 	}
 	return a
+}
+
+func errorCode(err error) string {
+	var file *fs.PathError
+	var link *os.LinkError
+	switch {
+	case errors.Is(err, ErrInvalidModule):
+		return "invalid_module"
+	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
+		return "interrupted"
+	case errors.As(err, &file), errors.As(err, &link):
+		return "local_storage_error"
+	}
+	return "internal_error"
 }
 
 type BatchOptions struct {

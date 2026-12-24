@@ -93,6 +93,10 @@ func Read(ctx context.Context, path string, m module.Version, limits Limits, pla
 
 func checkModuleZip(path string, m module.Version) error {
 	cf, err := modzip.CheckZip(m, path)
+	var file *fs.PathError
+	if errors.As(err, &file) {
+		return err
+	}
 	if cf.SizeError != nil {
 		return fmt.Errorf("%w: %v", ErrInvalid, cf.SizeError)
 	}

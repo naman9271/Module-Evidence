@@ -168,6 +168,9 @@ func (a *App) runBatch(ctx context.Context, i *inspector.Inspector, p *plan, sta
 		}
 		at := o.Attempt()
 		a.progress("[%d/%d] %s@%s %s%s", done, len(p.requests), at.Path, at.Version, string(at.Status), note)
+		if o.Err != nil {
+			a.progress("  %s: %v", at.Reason, o.Err)
+		}
 		if at.Status != evidence.Complete || statePath == "" {
 			return
 		}

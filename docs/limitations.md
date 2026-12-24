@@ -57,6 +57,7 @@ These are made of a file and a reason, such as `zip_not_found` or `sumdb_timeout
 | `sumdb_local_cache_error` | The local copy of the log could not be read or written, so the log was not used |
 | `license_declaration_limit_exceeded` | See `license_declarations_truncated` |
 | `deps_dev_malformed`, `lifecycle_unreadable` | The answer could not be understood |
+| `local_storage_error`, `internal_error`, `invalid_module`, `interrupted` | There is no report for this module. The message on standard error has the details, which are kept out of the output because they can contain local paths. |
 | `cache_entry_corrupt` | A cached file did not match its digest. It was fetched again or left out. |
 
 ## Licences

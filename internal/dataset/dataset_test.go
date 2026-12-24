@@ -202,6 +202,7 @@ func TestValidateFindsChanges(t *testing.T) {
 		"stratum":            {replace(dataset.RecordsFile, `"stratum":"test"`, `"stratum":"other"`), true},
 		"attribution":        {replace(dataset.RecordsFile, `"attribution":"Go module mirror`, `"attribution":"Someone`), true},
 		"e-mail address":     {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "ask someone@example.org", 1)), true},
+		"path in a sentence": {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "open /home/someone/x: no such file", 1)), true},
 		"local path":         {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "/home/someone/x", 1)), true},
 		"access token":       {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "ghp_abcdefghijklmnopqrstuvwxyz", 1)), true},
 		"repeated id":        {create(dataset.CorrectionsFile, claim+claim), true},

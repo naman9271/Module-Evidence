@@ -396,6 +396,38 @@ func TestT51PartialBatchCanBeResumed(t *testing.T) {
 	e.want(cli.ExitUsage, append(args, "--resume", "--force")...)
 }
 
+func TestErrorsDoNotPutLocalPathsIntoOutput(t *testing.T) {
+	e := newEnv(t, nil, mod("a", "v1.0.0", "MIT"))
+	e.want(cli.ExitOK, "inspect", "example.org/a@v1.0.0", "--config", e.policy)
+	if err := os.RemoveAll(filepath.Join(e.dir, "cache", "manifests")); err != nil {
+		t.Fatal(err)
+	}
+	e.stdin = goList("example.org/a@v1.0.0")
+	e.want(cli.ExitOK, "inventory", "--input", "-", "--out", e.path("inv.json"))
+	blocked := false
+	e.srv.Handle("/example.org/a/@v/v1.0.0.info", nil)
+	e.srv.Handle("/sumdb/", func(w http.ResponseWriter, _ *http.Request) {
+		if !blocked {
+			blocked = true
+			if err := os.RemoveAll(filepath.Join(e.dir, "cache", "manifests")); err != nil {
+				t.Error(err)
+			}
+		}
+		w.WriteHeader(http.StatusNotFound)
+	})
+	e.vars["MODULEEVIDENCE_CACHE"] = filepath.Join(e.dir, "cache")
+	if err := os.RemoveAll(filepath.Join(e.dir, "cache", "sumdb")); err != nil {
+		t.Fatal(err)
+	}
+	e.want(cli.ExitInternal, "collect", "--inventory", e.path("inv.json"), "--config", e.policy, "--out", e.path("b"), "--directory", "--format", "json")
+	if out := e.stdout.String() + e.read("b/manifest.json"); strings.Contains(out, e.dir) || !strings.Contains(out, `"reason": "local_storage_error"`) {
+		t.Errorf("%s", out)
+	}
+	if !strings.Contains(e.stderr.String(), e.dir) {
+		t.Errorf("the message for the user has no details: %s", e.stderr.String())
+	}
+}
+
 func TestT41UncollectableModules(t *testing.T) {
 	e := newEnv(t, nil, mod("a", "v1.0.0", "MIT"))
 	e.stdin = goList("example.org/a@v1.0.0") + `{"Path":"example.org/l","Version":"v1.0.0","Replace":{"Path":"/home/someone/l"}}`
