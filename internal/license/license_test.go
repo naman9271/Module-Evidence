@@ -95,6 +95,9 @@ func TestScanHeadersIsBounded(t *testing.T) {
 	if headers, _ := ScanHeaders([]byte(same + "a\n" + same + "b\n")); len(headers) != 1 {
 		t.Errorf("%d headers with the same recorded text", len(headers))
 	}
+	if got := string(WholeLines([]byte("a\nb"))) + "|" + string(WholeLines([]byte("ab"))); got != "a\n|" {
+		t.Errorf("%q", got)
+	}
 }
 
 func TestConfigSupport(t *testing.T) {

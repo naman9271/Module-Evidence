@@ -409,7 +409,11 @@ func (b *builder) headers(context.Context, archive.Limits) error {
 			continue
 		}
 		file := b.archive.Captured[name]
-		found, truncated := license.ScanHeaders(file.Data)
+		text := file.Data
+		if file.Capped {
+			text = license.WholeLines(text)
+		}
+		found, truncated := license.ScanHeaders(text)
 		if truncated {
 			b.tooManyDeclarations()
 		}

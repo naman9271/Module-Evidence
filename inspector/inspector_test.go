@@ -184,6 +184,19 @@ func declared(r *evidence.Report) []string {
 	return out
 }
 
+func TestHeaderLineCutByTheLimitIsNotRead(t *testing.T) {
+	m := small("m")
+	tag := "// SPDX-License-Identifier: MIT AND LicenseRef-Proprietary\n"
+	pad := "//" + strings.Repeat("x", 4096-strings.Index(tag, " AND")-3) + "\n"
+	m.Files["cut.go"] = pad + tag + "package m\n"
+	m.Files["whole.go"] = "// SPDX-License-Identifier: ISC\n" + pad + tag + "package m\n"
+	srv := testkit.New(t, m)
+	r := capture.Run(t, capture.Inspector(t, srv.Config()), inspector.Request{Path: m.Path, Version: m.Version}).Report
+	if got := declared(r); !slices.Equal(got, []string{"ISC"}) {
+		t.Errorf("%q", got)
+	}
+}
+
 func TestLicenseTagsAreBounded(t *testing.T) {
 	tags := func(prefix string, n int) string {
 		var b strings.Builder

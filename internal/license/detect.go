@@ -172,6 +172,10 @@ func ScanHeaders(text []byte) (out []Header, truncated bool) {
 	return out, false
 }
 
+func WholeLines(text []byte) []byte {
+	return text[:bytes.LastIndexByte(text, '\n')+1]
+}
+
 func allReferences(ids []string) bool {
 	for _, id := range ids {
 		if !strings.HasPrefix(id, "LicenseRef-") && !strings.HasPrefix(id, "DocumentRef-") {
