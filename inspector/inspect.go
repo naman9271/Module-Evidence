@@ -90,7 +90,7 @@ func (s *session) inspect(ctx context.Context, req Request) (*Result, error) {
 		return nil, err
 	}
 	if len(proof) > 0 && !rejected {
-		analysis.Artifacts = append(analysis.Artifacts, proofArtifact(proof))
+		analysis.Artifacts = append(analysis.Artifacts, s.proofArtifact(proof))
 	}
 	return s.assemble(req, analysis, checks, rejected)
 }

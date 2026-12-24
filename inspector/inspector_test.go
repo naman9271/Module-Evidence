@@ -1,6 +1,7 @@
 package inspector_test
 
 import (
+	"crypto/rand"
 	"errors"
 	"fmt"
 	"net/http"
@@ -219,5 +220,35 @@ func TestLicenseTagsAreBounded(t *testing.T) {
 		if r.Run.Completion != evidence.Incomplete || !slices.Contains(r.Limitations, "license_declarations_truncated") || r.Assurance.LicenseEvidence != "incomplete" {
 			t.Errorf("%s: %+v %v %s", m.Path, r.Run.IncompleteCause, r.Limitations, r.Assurance.LicenseEvidence)
 		}
+	}
+}
+
+func TestFullCacheIsReported(t *testing.T) {
+	m := small("m")
+	noise := make([]byte, 2<<20)
+	if _, err := rand.Read(noise); err != nil {
+		t.Fatal(err)
+	}
+	m.Files["noise.bin"] = string(noise)
+	cfg := testkit.New(t, m).Config()
+	cfg.Limits.CacheBytes = 1 << 20
+	cfg.Sources.SumDBProof = true
+	dir := t.TempDir()
+	i := capture.Inspector(t, cfg, func(o *inspector.Options) { o.CacheDir = dir })
+	r := capture.Run(t, i, inspector.Request{Path: m.Path, Version: m.Version}).Report
+	if !slices.Contains(r.Run.IncompleteCause, "cache_quota_exceeded") {
+		t.Fatalf("%+v", r.Run)
+	}
+	proofs := 0
+	for _, a := range r.Artifacts {
+		if a.Disposition != evidence.DispositionDigestOnly {
+			t.Errorf("%s is recorded as %s", a.Kind, a.Disposition)
+		}
+		if a.Kind == evidence.ArtifactSumDBProof {
+			proofs++
+		}
+	}
+	if proofs != 1 {
+		t.Errorf("%d proofs", proofs)
 	}
 }

@@ -11,11 +11,15 @@ import (
 	"github.com/naman9271/Module-Evidence/internal/jsonx"
 )
 
-func proofArtifact(proof []sumdb.Proof) evidence.Artifact {
+func (s *session) proofArtifact(proof []sumdb.Proof) evidence.Artifact {
 	data := sumdb.EncodeProof(proof)
-	return evidence.Artifact{
+	a := evidence.Artifact{
 		ID: jsonx.Digest(data), Kind: evidence.ArtifactSumDBProof, SizeBytes: int64(len(data)), Disposition: evidence.DispositionStored,
 	}
+	if _, err := s.store.Path(a.ID); err != nil {
+		a.Disposition = evidence.DispositionDigestOnly
+	}
+	return a
 }
 
 func (s *session) assemble(req Request, a *analyze.Result, checks []evidence.Verification, rejected bool) (*Result, error) {
