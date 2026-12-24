@@ -1,0 +1,618 @@
+{
+  "prepared_by": "corpus/labels/prepare.py",
+  "reviewed_by": "",
+  "labels": [
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "version": "v1.30.0",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/awslabs/amazon-eks-ami/nodeadm",
+      "version": "v0.0.0-20240212193458-d97e2ad07de4",
+      "file": "LICENSE",
+      "sha256": "sha256:a779a88a8d8bd5013120a5ef4351bfd966c41299cdca4d260487be409e3d4119",
+      "identifiers": [
+        "MIT-0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/Azure/azure-sdk-for-go/sdk/internal",
+      "version": "v1.10.0",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "go.opentelemetry.io/otel/trace",
+      "version": "v1.28.0",
+      "file": "LICENSE",
+      "sha256": "sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "cloud.google.com/go/compute/metadata",
+      "version": "v0.5.0",
+      "file": "LICENSE",
+      "sha256": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/toml",
+      "version": "v1.4.0",
+      "file": "COPYING",
+      "sha256": "sha256:d21cb1c60785d6d3a84a7059323ccafc45c645b1bbda281c76a62d66ad2d7dc3",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/toml",
+      "version": "v1.4.0",
+      "file": "cmd/toml-test-decoder/COPYING",
+      "sha256": "sha256:d21cb1c60785d6d3a84a7059323ccafc45c645b1bbda281c76a62d66ad2d7dc3",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/toml",
+      "version": "v1.4.0",
+      "file": "cmd/toml-test-encoder/COPYING",
+      "sha256": "sha256:d21cb1c60785d6d3a84a7059323ccafc45c645b1bbda281c76a62d66ad2d7dc3",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/toml",
+      "version": "v1.4.0",
+      "file": "cmd/tomlv/COPYING",
+      "sha256": "sha256:d21cb1c60785d6d3a84a7059323ccafc45c645b1bbda281c76a62d66ad2d7dc3",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/Masterminds/semver/v3",
+      "version": "v3.2.1",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:2db9097f7b3750c1c9426996d21fe443d339131fb758c2167d2d5fabe8e6cbf9",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/xgb",
+      "version": "v0.0.0-20160522181843-27f122750802",
+      "file": "LICENSE",
+      "sha256": "sha256:2566d7f8d69e655b718d344d740ffde59543e6a337abed114b6fbaf6ec4e27f3",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/BurntSushi/xgb",
+      "version": "v0.0.0-20160522181843-27f122750802",
+      "file": "xgbgen/COPYING",
+      "sha256": "sha256:96f17857f3eb28a7d93dad930bc099a3cb65a9a2afb37069bfd1ba5ec5964389",
+      "identifiers": [
+        "WTFPL"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/davecgh/go-spew",
+      "version": "v1.1.2-0.20180830191138-d8f796af33cc",
+      "file": "LICENSE",
+      "sha256": "sha256:1b93a317849ee09d3d7e4f1d20c2b78ddb230b4becb12d7c224c927b9d470251",
+      "identifiers": [
+        "ISC"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "golang.org/x/exp",
+      "version": "v0.0.0-20240719175910-8a7402abbf56",
+      "file": "LICENSE",
+      "sha256": "sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/docker/docker",
+      "version": "v27.1.1+incompatible",
+      "file": "LICENSE",
+      "sha256": "sha256:7c87873291f289713ac5df48b1f2010eb6963752bbd6b530416ab99fc37914a8",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/docker/docker",
+      "version": "v27.1.1+incompatible",
+      "file": "contrib/busybox/LICENSE",
+      "sha256": "sha256:86f0bb11c1ad915869d7fa2ef594a173e195af4538417542f22b51d615b38130",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/docker/docker",
+      "version": "v27.1.1+incompatible",
+      "file": "internal/test/suite/testify.LICENSE",
+      "sha256": "sha256:dad2b0b2cc2dbdbf95ad5d800ef7588956e74dc2479014829d42be295125c25d",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/evanphx/json-patch",
+      "version": "v5.9.0+incompatible",
+      "file": "LICENSE",
+      "sha256": "sha256:9cb8ce7ebecf456a156e04c999c32b2eeafb3f7d7e05b9435ac8829d6e0bf734",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/pkg/errors",
+      "version": "v0.8.1",
+      "file": "LICENSE",
+      "sha256": "sha256:8d427fd87bc9579ea368fde3d49f9ca22eac857f91a9dec7e3004bdfab7dee86",
+      "identifiers": [
+        "BSD-2-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/pmezard/go-difflib",
+      "version": "v1.0.0",
+      "file": "LICENSE",
+      "sha256": "sha256:2eb550be6801c1ea434feba53bf6d12e7c71c90253e0a9de4a4f46cf88b56477",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/vault/api",
+      "version": "v1.9.2",
+      "file": "LICENSE",
+      "sha256": "sha256:d6b1a865f1c8c697d343bd4e0ce61025f91898486a1f00d727f32e8644af77d3",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/consul/api",
+      "version": "v1.25.1",
+      "file": "LICENSE",
+      "sha256": "sha256:24e598eb434dc919780e64fd70f8cacb0c48b93fc4d9ca261a93be0914eddb43",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.5.7",
+      "file": "LICENSE",
+      "sha256": "sha256:528ed15c438eb94d291d402ebe5db15cc8e1bc17a240305ff778300fdc4a96a9",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.5.7",
+      "file": "internal/ipaddr/LICENSE",
+      "sha256": "sha256:dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.6.0",
+      "file": "LICENSE",
+      "sha256": "sha256:abe8b638d12e4a4389dfdc95a8b79263f11553bf95ee3740aa1122d049e55e3b",
+      "identifiers": [
+        "BUSL-1.1"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.6.0",
+      "file": "docs/plugin-protocol/LICENSE",
+      "sha256": "sha256:28ca54ff46a27183631aa262673d13e3c829d909059f5c861da835fe1783fbec",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.6.0",
+      "file": "internal/ipaddr/LICENSE",
+      "sha256": "sha256:dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.6.0",
+      "file": "internal/tfplugin5/LICENSE",
+      "sha256": "sha256:28ca54ff46a27183631aa262673d13e3c829d909059f5c861da835fe1783fbec",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/hashicorp/terraform",
+      "version": "v1.6.0",
+      "file": "internal/tfplugin6/LICENSE",
+      "sha256": "sha256:28ca54ff46a27183631aa262673d13e3c829d909059f5c861da835fe1783fbec",
+      "identifiers": [
+        "MPL-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/redis/go-redis/v9",
+      "version": "v9.6.1",
+      "file": "LICENSE",
+      "sha256": "sha256:a3a7dff87da3927db65cb4c87b1cfbc96ca2755704461a485d457be7ae300a86",
+      "identifiers": [
+        "BSD-2-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "gopkg.in/yaml.v3",
+      "version": "v3.0.1",
+      "file": "LICENSE",
+      "sha256": "sha256:d18f6323b71b0b768bb5e9616e36da390fbd39369a81807cca352de4e4e6aa0b",
+      "identifiers": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "LICENSE",
+      "sha256": "sha256:0d9e582ee4bff57bf1189c9e514e6da7ce277f9cd3bc2d488b22fbb39a6d87cf",
+      "identifiers": [
+        "Apache-2.0",
+        "BSD-3-Clause",
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "gzhttp/LICENSE",
+      "sha256": "sha256:2252a5b1e2b1d3663b53ea77051b8ed065cb9270a3d1174d5d6ead8a2de051b6",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "internal/lz4ref/LICENSE",
+      "sha256": "sha256:6a358d2540ca14048f02d366f23787c0a480157e58f058113f0e27168dd4e447",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "internal/snapref/LICENSE",
+      "sha256": "sha256:f69f157b0be75da373605dbc8bbf142e8924ee82d8f44f11bcaf351335bf98cf",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "s2/LICENSE",
+      "sha256": "sha256:08683b14bda8ae3538abf19e1879e853a39e3b8276a8d673363b529d15a61c1a",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "s2/cmd/internal/filepathx/LICENSE",
+      "sha256": "sha256:8582c87d9a6baa28f7827c5205b7d16c3179bc794ebd4c7cc287c49a89b7eaa1",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "s2/cmd/internal/readahead/LICENSE",
+      "sha256": "sha256:10fa24a602fde465db603cd5d546e37e33642a73cd24ddf5910be81724fec8b2",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "snappy/LICENSE",
+      "sha256": "sha256:f69f157b0be75da373605dbc8bbf142e8924ee82d8f44f11bcaf351335bf98cf",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "snappy/xerial/LICENSE",
+      "sha256": "sha256:d4ff111fa30ac75e28dca3868de957a3b73ff50b76bc4b8fe5c3a1f008d26703",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/klauspost/compress",
+      "version": "v1.17.9",
+      "file": "zstd/internal/xxhash/LICENSE.txt",
+      "sha256": "sha256:f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/cespare/xxhash/v2",
+      "version": "v2.3.0",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/ulikunitz/xz",
+      "version": "v0.5.12",
+      "file": "LICENSE",
+      "sha256": "sha256:701cbcc144a7c865b072f27547e66ddbf17ac44a3bd21f71149ace02518f107c",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/gogo/protobuf",
+      "version": "v1.3.2",
+      "file": "LICENSE",
+      "sha256": "sha256:3f571768c0ba2f330e5fee90de89bfe5141f48c1939be8008fa61461c30ca07f",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/spf13/cobra",
+      "version": "v1.8.1",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/russross/blackfriday/v2",
+      "version": "v2.1.0",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:75e1ca97a84a9da6051dee0114333388216f2c4a5a028296b882ff3d57274735",
+      "identifiers": [
+        "BSD-2-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/magiconair/properties",
+      "version": "v1.8.7",
+      "file": "LICENSE.md",
+      "sha256": "sha256:0b3944fe6ccfdffd9b4de92a401c127d3d71d3bb91d6f793a05ba1a9ed751805",
+      "identifiers": [
+        "BSD-2-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "gopkg.in/inf.v0",
+      "version": "v0.9.1",
+      "file": "LICENSE",
+      "sha256": "sha256:050855d9ceedf916a9e9f30d20c6f61a484448d2c2ed5810934bc8aef43861b4",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/prometheus/client_golang",
+      "version": "v1.19.1",
+      "file": "LICENSE",
+      "sha256": "sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/containerd/containerd",
+      "version": "v1.7.20",
+      "file": "LICENSE",
+      "sha256": "sha256:4bbe3b885e8cd1907ab4cf9a41e862e74e24b5422297a4f2fe524e6a30ada2b4",
+      "identifiers": [
+        "Apache-2.0"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "go.uber.org/zap",
+      "version": "v1.27.0",
+      "file": "LICENSE",
+      "sha256": "sha256:7de716e70addb64f9305298ef32a9dd68e40d5b3095a5d868ba4461404dbfbcf",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "file": "LICENSE",
+      "sha256": "sha256:0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/stretchr/testify",
+      "version": "v1.9.0",
+      "file": "LICENSE",
+      "sha256": "sha256:f8e536c1c7b695810427095dc85f5f80d44ff7c10535e8a9486cf393e2599189",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "golang.org/x/mod",
+      "version": "v0.22.0",
+      "file": "LICENSE",
+      "sha256": "sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.25.0",
+      "file": "LICENSE",
+      "sha256": "sha256:2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/dgrijalva/jwt-go",
+      "version": "v3.2.0+incompatible",
+      "file": "LICENSE",
+      "sha256": "sha256:f71d43124a8b70fbaef7c835d1639e89a7acdb252b05dda35652247902880724",
+      "identifiers": [
+        "MIT"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/golang/protobuf",
+      "version": "v1.5.4",
+      "file": "LICENSE",
+      "sha256": "sha256:8778a9fc1eaffb03ab873caae251df2d224f6b5502be8777d3cd573a4dd43903",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "github.com/gomarkdown/markdown",
+      "version": "v0.0.0-20240730141124-034f12af3bf6",
+      "file": "LICENSE.txt",
+      "sha256": "sha256:f7b377536d149ca0818e1c341aeca76d63f55ca749cfd713484a1672f89714f7",
+      "identifiers": [
+        "BSD-2-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "modernc.org/sqlite",
+      "version": "v1.31.1",
+      "file": "LICENSE",
+      "sha256": "sha256:c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822",
+      "identifiers": [
+        "BSD-3-Clause"
+      ],
+      "uncertain": false
+    },
+    {
+      "path": "modernc.org/sqlite",
+      "version": "v1.31.1",
+      "file": "SQLITE-LICENSE",
+      "sha256": "sha256:8438c9c89b849131ead81d5435cb97fcf052df5b0b286dda8a2d4c29e6cb3fd0",
+      "identifiers": [],
+      "uncertain": true
+    },
+    {
+      "path": "github.com/ghodss/yaml",
+      "version": "v1.0.0",
+      "file": "LICENSE",
+      "sha256": "sha256:24653fd8a39354396da1a265d68316399edc39b1df48c5866d55f9f06484fa9a",
+      "identifiers": [
+        "BSD-3-Clause",
+        "MIT"
+      ],
+      "uncertain": false
+    }
+  ]
+}

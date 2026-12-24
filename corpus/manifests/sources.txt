@@ -1,0 +1,11 @@
+github.com/cli/cli/v2@v2.108.0
+github.com/gohugoio/hugo@v0.173.0
+github.com/prometheus/prometheus@v0.317.0
+helm.sh/helm/v4@v4.3.3
+github.com/traefik/traefik/v3@v3.8.3
+github.com/caddyserver/caddy/v2@v2.11.9
+github.com/hashicorp/terraform@v1.17.3
+github.com/golangci/golangci-lint/v2@v2.16.0
+github.com/anchore/syft@v1.58.0
+github.com/grafana/k6@v1.8.3
+github.com/restic/restic@v0.20.0
