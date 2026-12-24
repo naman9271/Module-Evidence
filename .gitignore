@@ -1,0 +1,8 @@
+/dist/
+/moduleevidence
+/moduleevidence.exe
+*.progress.json
+*.test
+*.out
+*.prof
+/captures/

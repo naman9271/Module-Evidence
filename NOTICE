@@ -1,0 +1,15 @@
+ModuleEvidence
+Copyright 2026 The ModuleEvidence Authors
+
+This product includes files from other projects:
+
+- internal/export/schemas holds the CycloneDX 1.6 JSON schema and the schemas it
+  refers to, from https://github.com/CycloneDX/specification at commit
+  0bd48c88d1b1877c7a3536252e06893850763190. Licensed under the Apache License 2.0.
+- internal/testkit/texts holds licence texts from the SPDX License List v3.29.0,
+  https://github.com/spdx/license-list-data. They are used as test input. The
+  texts belong to their stewards.
+- The list of SPDX identifiers in internal/spdx comes from the same release.
+
+The programs built from this repository also contain Go modules that are listed
+in go.mod. Release archives carry their licence files.
