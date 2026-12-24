@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moduleevidence:schema:bundle-verification:0.1.0",
+  "title": "Bundle verification result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.[01]\\.(0|[1-9][0-9]*)$"
+    },
+    "kind": {
+      "const": "bundle_verification"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "manifest_pin": {
+      "enum": [
+        "match",
+        "not_pinned"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "minimal",
+        "full"
+      ]
+    },
+    "offered_level": {
+      "enum": [
+        "none",
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "achieved_level": {
+      "enum": [
+        "none",
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "blobs_verified": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "completion": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "rejected"
+            ]
+          },
+          "replay": {
+            "enum": [
+              "reproduced",
+              "integrity_only",
+              "missing_inputs",
+              "unsupported_version",
+              "mismatch"
+            ]
+          },
+          "log_proof": {
+            "enum": [
+              "not_included",
+              "not_checked",
+              "verified",
+              "failed"
+            ]
+          },
+          "checkpoint": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "log": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tree_size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "root_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "verified_key_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "log",
+              "tree_size",
+              "root_hash",
+              "verified_key_ids"
+            ]
+          },
+          "claims_recorded": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "claims_reproduced": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "module",
+          "report_digest",
+          "completion",
+          "replay",
+          "log_proof",
+          "claims_recorded",
+          "claims_reproduced",
+          "problems"
+        ]
+      }
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "tool_version",
+    "manifest_digest",
+    "manifest_pin",
+    "profile",
+    "offered_level",
+    "achieved_level",
+    "passed",
+    "blobs_verified",
+    "reports",
+    "problems",
+    "limitations"
+  ]
+}

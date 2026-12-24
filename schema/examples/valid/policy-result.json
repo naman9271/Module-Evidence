@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "policy_result",
+  "tool_version": "0.1.0",
+  "policy_name": "default-v1",
+  "policy_digest": "sha256:77032fb2095890f18394eaabc845b4238bd30830ad88f7c7ab76db2c4eee34f2",
+  "evaluated_at": "2026-01-02T03:04:05Z",
+  "evidence_digest": "sha256:26dcd89d295b3d91dd4da9e1f97145a5ff4709a65449c6961b454d196035700f",
+  "outcome": "pass",
+  "integrity_failure": false,
+  "incomplete": false,
+  "findings": [],
+  "expired_exceptions": [],
+  "unused_exceptions": []
+}

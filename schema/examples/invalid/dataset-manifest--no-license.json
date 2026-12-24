@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "dataset_manifest",
+  "name": "sample",
+  "version": "0.1.0",
+  "tool_version": "0.1.0",
+  "corpus_digest": "sha256:b6c38065aea643abe13d938f1a0e98bb625f5e74d9b0487c31e02ee07e60ad52",
+  "capture_digest": "sha256:b62114c6564362cb6d03be30f03f8656a1c9f91e8ff34bf53b9d185ae95b3f55",
+  "captured_from": "2026-01-02T03:04:05Z",
+  "captured_to": "2026-01-02T03:04:05Z",
+  "selection_method": "synthetic modules written for this repository",
+  "attribution": [
+    "Go checksum database (sum.golang.org): hash comparison results",
+    "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed",
+    "deps.dev API by Google, generated data under CC-BY 4.0; reformatted into claims"
+  ],
+  "counts": {
+    "attempted": 2,
+    "complete": 2,
+    "incomplete": 0,
+    "rejected": 0,
+    "claims": 20,
+    "comparisons": 2
+  },
+  "quality": {
+    "coverage_numerator": 2,
+    "coverage_denominator": 2,
+    "comparable_pairs": 0,
+    "same_scope_disagreements": 0,
+    "scope_differences": 2,
+    "insufficient_evidence": 0,
+    "sources_unavailable": 0,
+    "claims_with_resolvable_evidence": 20
+  },
+  "files": [
+    {
+      "name": "DATA_DICTIONARY.md",
+      "digest": "sha256:8522ffa06237f129c8663a685e6bad3d3da36fcc3439e21a4dbe85294556b6a2",
+      "size_bytes": 3722
+    },
+    {
+      "name": "RIGHTS.md",
+      "digest": "sha256:8c7a6ddcca9e0973e4becf45a69742c9e24b0b0dddf707a08cae97efae394242",
+      "size_bytes": 1283
+    },
+    {
+      "name": "claims.ndjson",
+      "digest": "sha256:848f61efa2f4ca8233a81a84208d271cf0fa95b0ab36d3b58bcfe91e12c8a3ce",
+      "size_bytes": 11748,
+      "records": 20
+    },
+    {
+      "name": "corpus.json",
+      "digest": "sha256:b6c38065aea643abe13d938f1a0e98bb625f5e74d9b0487c31e02ee07e60ad52",
+      "size_bytes": 448
+    },
+    {
+      "name": "corrections.ndjson",
+      "digest": "sha256:68309ad6f29a6b86ed1cb5ede2acae7423aa122e56af3a2faa29cbfe3a74bb4e",
+      "size_bytes": 292,
+      "records": 1
+    },
+    {
+      "name": "records.ndjson",
+      "digest": "sha256:080db01a23665e3e423cc9763305854a322b4737b03dcf5048b67d06b6fe4250",
+      "size_bytes": 10143,
+      "records": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "corpus",
+  "name": "sample",
+  "version": "0.1.0",
+  "selection_method": "synthetic modules written for this repository",
+  "modules": [
+    {
+      "path": "example.test/greeting",
+      "version": "v1.0.0",
+      "stratum": "ordinary"
+    },
+    {
+      "path": "example.test/greeting",
+      "version": "v1.1.0",
+      "stratum": "ordinary",
+      "rationale": "licence differs from v1.0.0"
+    },
+    {
+      "path": "example.test/greeting",
+      "version": "v1.0.0",
+      "stratum": "ordinary"
+    }
+  ]
+}

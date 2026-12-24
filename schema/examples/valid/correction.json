@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "correction",
+  "id": "C-0001",
+  "date": "2026-01-03",
+  "action": "withdraw",
+  "claim_id": "sha256:4a967add87bf62549656f70abb852766bd26788cca5163a798ca1ba292de9bbf",
+  "module": {
+    "path": "example.test/greeting",
+    "version": "v1.0.0"
+  },
+  "explanation": "example of a withdrawn claim"
+}

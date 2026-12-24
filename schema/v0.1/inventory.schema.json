@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moduleevidence:schema:inventory:0.1.0",
+  "title": "Selected module inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.[01]\\.(0|[1-9][0-9]*)$"
+    },
+    "kind": {
+      "const": "inventory"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "baseline_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "scope": {
+      "enum": [
+        "module",
+        "workspace",
+        "vendor",
+        "unknown"
+      ]
+    },
+    "go_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requested_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requested_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effective_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effective_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "replacement": {
+            "enum": [
+              "none",
+              "module",
+              "local"
+            ]
+          },
+          "main": {
+            "type": "boolean"
+          },
+          "indirect": {
+            "type": "boolean"
+          },
+          "collectable": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "zip_pins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "mod_pins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "requested_path",
+          "replacement",
+          "collectable"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "collectable": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "effective_path",
+                "effective_version"
+              ]
+            },
+            "else": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "unused_baseline_versions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "tool_version",
+    "collected_at",
+    "source",
+    "source_digest",
+    "scope",
+    "complete",
+    "modules",
+    "unused_baseline_versions",
+    "limitations"
+  ]
+}

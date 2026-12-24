@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "bundle_verification",
+  "tool_version": "0.1.0",
+  "manifest_digest": "sha256:b62114c6564362cb6d03be30f03f8656a1c9f91e8ff34bf53b9d185ae95b3f55",
+  "manifest_pin": "match",
+  "profile": "full",
+  "offered_level": "L2",
+  "achieved_level": "L9",
+  "passed": true,
+  "blobs_verified": 12,
+  "reports": [
+    {
+      "module": "example.test/greeting@v1.0.0",
+      "report_digest": "sha256:b0f27c45901bbb21fe42231d4ba98c1ab84c95b4ddcc8e55ca060d4d5863b84f",
+      "completion": "complete",
+      "replay": "reproduced",
+      "log_proof": "verified",
+      "checkpoint": {
+        "log": "sum.example.test",
+        "tree_size": 1,
+        "root_hash": "363669914fc31b1b36e74406c183c95bb55638e74f31b53c1229750fa4038797",
+        "verified_key_ids": [
+          "sum.example.test+52be5eef"
+        ]
+      },
+      "claims_recorded": 10,
+      "claims_reproduced": 10,
+      "problems": []
+    },
+    {
+      "module": "example.test/greeting@v1.1.0",
+      "report_digest": "sha256:b08c45f63223fbc4bac58fd9c9f99d26bbdbc6aff5ab9718898fa5e3f5cded0c",
+      "completion": "complete",
+      "replay": "reproduced",
+      "log_proof": "verified",
+      "checkpoint": {
+        "log": "sum.example.test",
+        "tree_size": 2,
+        "root_hash": "76782dbefe9e6664f308e618c508587a455288918afac0f2101664cbcf5fd771",
+        "verified_key_ids": [
+          "sum.example.test+52be5eef"
+        ]
+      },
+      "claims_recorded": 10,
+      "claims_reproduced": 10,
+      "problems": []
+    }
+  ],
+  "problems": [],
+  "limitations": [
+    "checksum_log_proof_check_is_experimental",
+    "mutable_sources_are_not_refreshed"
+  ]
+}

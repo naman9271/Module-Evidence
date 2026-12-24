@@ -1,0 +1,173 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "bundle_manifest",
+  "tool_version": "0.1.0",
+  "profile": "full",
+  "replay_level": "L2",
+  "reports": [
+    {
+      "digest": "sha256:f287e81811cab80b607bf7c6872f87bd022a467706e3cca697bb65fa2ff7f462",
+      "size_bytes": 18763,
+      "module": "example.test/greeting@v1.0.0",
+      "semantic_digest": "sha256:5b93da96aa4b74857e19cda79e814a0f038f32db4945d53f1ec81ef9f1b38d60"
+    },
+    {
+      "digest": "sha256:8d098b5dd6b517f4013fd97f7d7f0ad8f2442451fbc8653ab6601c5e2d43d4a2",
+      "size_bytes": 18796,
+      "module": "example.test/greeting@v1.1.0",
+      "semantic_digest": "sha256:42ddbd82d215bfce662955c05abd22707ef3c6963752e9b1504f56405f71c7f8"
+    }
+  ],
+  "attempts": [
+    {
+      "path": "example.test/greeting",
+      "version": "v1.0.0",
+      "status": "complete",
+      "report_digest": "sha256:f287e81811cab80b607bf7c6872f87bd022a467706e3cca697bb65fa2ff7f462"
+    },
+    {
+      "path": "example.test/greeting",
+      "version": "v1.1.0",
+      "status": "complete",
+      "report_digest": "sha256:8d098b5dd6b517f4013fd97f7d7f0ad8f2442451fbc8653ab6601c5e2d43d4a2"
+    }
+  ],
+  "blobs": [
+    {
+      "digest": "sha256:273b022996e7c20616b394675fd81499806963b5084d486b02d8fbad7dab9f71",
+      "size_bytes": 656,
+      "media_type": "application/json",
+      "roles": [
+        "checksum_log_proof"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:35e1a0fd8abaaf20030902ed784e69ef4258645e7e59fe6247052cde913e920c",
+      "size_bytes": 14,
+      "media_type": "text/plain",
+      "roles": [
+        "proxy_version_list"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:41ec429af1693eda99b05ea6478b76f85234b8ef9016384926ed2aa9b37386c2",
+      "size_bytes": 700,
+      "media_type": "application/json",
+      "roles": [
+        "checksum_log_proof"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e",
+      "size_bytes": 1093,
+      "media_type": "text/plain",
+      "roles": [
+        "archive_file"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53",
+      "size_bytes": 737,
+      "media_type": "text/plain",
+      "roles": [
+        "archive_file"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:66c875de81fca7ec8f6ed50a70b7a89cc89c7302adc635c0d24cf62fbebe40cb",
+      "size_bytes": 171,
+      "media_type": "application/json",
+      "roles": [
+        "deps_dev_response"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:67d5aa1f3b6e86c700526fbbb6b4986dec49ea4eb3c39d95ed2f270f8bf0159a",
+      "size_bytes": 1741,
+      "media_type": "application/zip",
+      "roles": [
+        "module_zip"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608",
+      "size_bytes": 171,
+      "media_type": "application/json",
+      "roles": [
+        "deps_dev_response"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:a6f5a10b993bb15b25825dc328cb34e45c54b8e34384fbb0be732773058c453b",
+      "size_bytes": 1385,
+      "media_type": "application/zip",
+      "roles": [
+        "module_zip"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:ba4bbcb2dc5a8ad2fb2fd68e8705c2b31a8c5ddab7213198ae587f3f489093f3",
+      "size_bytes": 50,
+      "media_type": "application/json",
+      "roles": [
+        "module_info"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:cacf42cfcf63e2bfbdc8e877c93ffe639c7650b10be00780ca5bd7318c7bd37a",
+      "size_bytes": 50,
+      "media_type": "application/json",
+      "roles": [
+        "module_info"
+      ],
+      "required": true,
+      "embedded": true
+    },
+    {
+      "digest": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "size_bytes": 38,
+      "media_type": "text/plain",
+      "roles": [
+        "controlling_module_mod",
+        "module_mod"
+      ],
+      "required": true,
+      "embedded": true
+    }
+  ],
+  "documents": [
+    {
+      "name": "README.txt",
+      "digest": "sha256:5d721da50d459c554abc20366a68780e3bc638853254d4e967f4852820b27807"
+    },
+    {
+      "name": "schema-version.txt",
+      "digest": "sha256:e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    }
+  ],
+  "limitations": [
+    "manifest_is_not_signed",
+    "mutable_sources_are_not_refreshed"
+  ],
+  "rights": "Embedded files keep the licences and copyright of their authors. This bundle grants no rights to them. Check that you may redistribute the embedded files before sharing a bundle that contains them."
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "dataset_claim",
+  "module": {
+    "path": "example.test/greeting",
+    "version": "v1.0.0"
+  },
+  "claim": {
+    "id": "sha256:4a967add87bf62549656f70abb852766bd26788cca5163a798ca1ba292de9bbf",
+    "subject": "example.test/greeting@v1.0.0",
+    "predicate": "file.present",
+    "scope": {
+      "kind": "archive_file",
+      "path": "LICENSE"
+    },
+    "value": {
+      "role": "license",
+      "matched_rule": "license-name",
+      "size_bytes": 1093,
+      "repository_root_inheritance": "unknown"
+    },
+    "source": {
+      "kind": "module_archive",
+      "id": "candidate-rules",
+      "version": "1"
+    },
+    "evidence": [
+      "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e"
+    ]
+  }
+}

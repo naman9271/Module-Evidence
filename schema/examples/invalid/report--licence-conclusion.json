@@ -1,0 +1,582 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "module_report",
+  "module": {
+    "ecosystem": "go",
+    "path": "example.test/greeting",
+    "version": "v1.0.0",
+    "purl": "pkg:golang/example.test/greeting@v1.0.0"
+  },
+  "run": {
+    "id": "sample-run-1",
+    "tool_version": "0.1.0",
+    "go_version": "go1.27.5",
+    "mode": "online",
+    "started_at": "2026-01-02T03:04:05Z",
+    "finished_at": "2026-01-02T03:04:05Z",
+    "config_digest": "sha256:6a8736faf5585eef5afc12053ba30a2c496df0fff907df754fce830b0cf589b0",
+    "limits": {
+      "max_zip_bytes": 104857600,
+      "max_uncompressed_bytes": 262144000,
+      "max_zip_entries": 100000,
+      "max_metadata_bytes": 4194304,
+      "metadata_timeout_ms": 30000,
+      "archive_timeout_ms": 120000
+    },
+    "detector": {
+      "id": "google/licensecheck",
+      "version": "v0.3.1",
+      "candidate_rules_version": "1",
+      "header_scan_version": "1",
+      "spdx_list_version": "3.29.0",
+      "config_digest": "sha256:8c8e6b7f98bad0f78fe4d2255586cef63c740d55ee13669d5ad7d9e1a85feba4",
+      "min_coverage_bp": 7500,
+      "max_file_bytes": 1048576,
+      "max_candidates": 500,
+      "source_headers": true,
+      "max_header_files": 500,
+      "header_bytes": 4096
+    },
+    "completion": "complete"
+  },
+  "assurance": {
+    "bytes": "present",
+    "zip_structure": "valid",
+    "zip_vs_baseline": "no_baseline",
+    "mod_vs_baseline": "no_baseline",
+    "zip_vs_sumdb": "match",
+    "mod_vs_sumdb": "match",
+    "source_origin": "claimed",
+    "license_evidence": "detected"
+  },
+  "artifacts": [
+    {
+      "id": "sha256:cacf42cfcf63e2bfbdc8e877c93ffe639c7650b10be00780ca5bd7318c7bd37a",
+      "kind": "module_info",
+      "size_bytes": 50,
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "kind": "module_mod",
+      "size_bytes": 38,
+      "go_h1": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM=",
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "kind": "module_zip",
+      "size_bytes": 1306,
+      "go_h1": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus=",
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e",
+      "kind": "archive_file",
+      "size_bytes": 1093,
+      "disposition": "stored",
+      "path": "LICENSE"
+    },
+    {
+      "id": "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608",
+      "kind": "deps_dev_response",
+      "size_bytes": 171,
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:35e1a0fd8abaaf20030902ed784e69ef4258645e7e59fe6247052cde913e920c",
+      "kind": "proxy_version_list",
+      "size_bytes": 14,
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "kind": "controlling_module_mod",
+      "size_bytes": 38,
+      "go_h1": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM=",
+      "disposition": "stored"
+    },
+    {
+      "id": "sha256:273b022996e7c20616b394675fd81499806963b5084d486b02d8fbad7dab9f71",
+      "kind": "checksum_log_proof",
+      "size_bytes": 656,
+      "disposition": "stored"
+    }
+  ],
+  "acquisitions": [
+    {
+      "id": "acq-1",
+      "kind": "module_info",
+      "artifact_id": "sha256:cacf42cfcf63e2bfbdc8e877c93ffe639c7650b10be00780ca5bd7318c7bd37a",
+      "source": "module_proxy",
+      "endpoint": "http://127.0.0.1:18080/example.test/greeting/@v/v1.0.0.info",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "application/json",
+      "attempts": 1
+    },
+    {
+      "id": "acq-2",
+      "kind": "module_mod",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "source": "module_proxy",
+      "endpoint": "http://127.0.0.1:18080/example.test/greeting/@v/v1.0.0.mod",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "text/plain",
+      "attempts": 1
+    },
+    {
+      "id": "acq-3",
+      "kind": "module_zip",
+      "artifact_id": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "source": "module_proxy",
+      "endpoint": "http://127.0.0.1:18080/example.test/greeting/@v/v1.0.0.zip",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "application/zip",
+      "attempts": 1
+    },
+    {
+      "id": "acq-4",
+      "kind": "deps_dev_response",
+      "artifact_id": "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608",
+      "source": "deps_dev",
+      "endpoint": "http://127.0.0.1:18080/v3/systems/go/packages/example.test%2Fgreeting/versions/v1.0.0",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "application/json",
+      "attempts": 1
+    },
+    {
+      "id": "acq-5",
+      "kind": "proxy_version_list",
+      "artifact_id": "sha256:35e1a0fd8abaaf20030902ed784e69ef4258645e7e59fe6247052cde913e920c",
+      "source": "module_proxy",
+      "endpoint": "http://127.0.0.1:18080/example.test/greeting/@v/list",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "text/plain",
+      "attempts": 1
+    },
+    {
+      "id": "acq-6",
+      "kind": "controlling_module_mod",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "source": "module_proxy",
+      "endpoint": "http://127.0.0.1:18080/example.test/greeting/@v/v1.1.0.mod",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok",
+      "http_status": 200,
+      "media_type": "text/plain",
+      "attempts": 1
+    },
+    {
+      "id": "acq-7",
+      "kind": "checksum_log_record",
+      "source": "checksum_database",
+      "endpoint": "http://127.0.0.1:18080/sumdb",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok"
+    },
+    {
+      "id": "acq-8",
+      "kind": "checksum_log_record",
+      "source": "checksum_database",
+      "endpoint": "http://127.0.0.1:18080/sumdb",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "outcome": "ok"
+    }
+  ],
+  "verifications": [
+    {
+      "check": "zip_structure",
+      "artifact_id": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "status": "valid",
+      "offline_proof_included": false
+    },
+    {
+      "check": "info_version",
+      "artifact_id": "sha256:cacf42cfcf63e2bfbdc8e877c93ffe639c7650b10be00780ca5bd7318c7bd37a",
+      "status": "match",
+      "offline_proof_included": false
+    },
+    {
+      "check": "zip_go_mod_consistency",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "status": "match",
+      "offline_proof_included": false
+    },
+    {
+      "check": "mod_module_path",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "status": "match",
+      "offline_proof_included": false
+    },
+    {
+      "check": "gosum_zip_hash",
+      "artifact_id": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "status": "no_baseline",
+      "offline_proof_included": false
+    },
+    {
+      "check": "gosum_mod_hash",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "status": "no_baseline",
+      "offline_proof_included": false
+    },
+    {
+      "check": "sumdb_zip_hash",
+      "artifact_id": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "status": "match",
+      "expected": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus=",
+      "actual": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus=",
+      "trust_root_id": "sum.example.test",
+      "checkpoint": {
+        "log": "sum.example.test",
+        "tree_size": 1,
+        "root_hash": "363669914fc31b1b36e74406c183c95bb55638e74f31b53c1229750fa4038797",
+        "verified_key_ids": [
+          "sum.example.test+52be5eef"
+        ]
+      },
+      "offline_proof_included": true
+    },
+    {
+      "check": "sumdb_mod_hash",
+      "artifact_id": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "status": "match",
+      "expected": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM=",
+      "actual": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM=",
+      "trust_root_id": "sum.example.test",
+      "checkpoint": {
+        "log": "sum.example.test",
+        "tree_size": 1,
+        "root_hash": "363669914fc31b1b36e74406c183c95bb55638e74f31b53c1229750fa4038797",
+        "verified_key_ids": [
+          "sum.example.test+52be5eef"
+        ]
+      },
+      "offline_proof_included": true
+    },
+    {
+      "check": "baseline_log_agreement",
+      "status": "not_checked",
+      "offline_proof_included": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "sha256:4a967add87bf62549656f70abb852766bd26788cca5163a798ca1ba292de9bbf",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "file.present",
+      "scope": {
+        "kind": "archive_file",
+        "path": "LICENSE"
+      },
+      "value": {
+        "role": "license",
+        "matched_rule": "license-name",
+        "size_bytes": 1093,
+        "repository_root_inheritance": "unknown"
+      },
+      "source": {
+        "kind": "module_archive",
+        "id": "candidate-rules",
+        "version": "1"
+      },
+      "evidence": [
+        "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e"
+      ]
+    },
+    {
+      "id": "sha256:b2ba163b87c84ec5871a5ac7483f6c9a6f5aba9dba9de2e6978eab384b41eaf9",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "integrity.mod_hash",
+      "scope": {
+        "kind": "module_manifest"
+      },
+      "value": {
+        "go_h1": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM="
+      },
+      "source": {
+        "kind": "module_proxy",
+        "id": "golang.org/x/mod/sumdb/dirhash",
+        "version": "h1"
+      },
+      "evidence": [
+        "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5"
+      ]
+    },
+    {
+      "id": "sha256:5a6b3ddecc14f2103f1292916b761bc04bc63c6e425419db0fd0a06b16b3ab38",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "integrity.zip_hash",
+      "scope": {
+        "kind": "module_distribution"
+      },
+      "value": {
+        "go_h1": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus="
+      },
+      "source": {
+        "kind": "module_proxy",
+        "id": "golang.org/x/mod/sumdb/dirhash",
+        "version": "h1"
+      },
+      "evidence": [
+        "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed"
+      ]
+    },
+    {
+      "id": "sha256:86820d7d3bd8cbb9ce464fc4098577cb299f0a23f67f5c8b9850e1b4aaeeda4b",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "license.asserted",
+      "scope": {
+        "kind": "module_version"
+      },
+      "value": {
+        "spdx_candidates": [
+          "MIT"
+        ],
+        "raw_text": "MIT",
+        "status": "reported"
+      },
+      "source": {
+        "kind": "deps_dev",
+        "id": "api.deps.dev/v3"
+      },
+      "evidence": [
+        "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608"
+      ]
+    },
+    {
+      "id": "sha256:01641188126588e5d848b1a1f34227bbdf1d6aed1315cc1210c260bc0fd8b739",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "license.declared",
+      "scope": {
+        "kind": "archive_file_set"
+      },
+      "value": {
+        "spdx_candidates": [
+          "MIT"
+        ],
+        "expression": "MIT",
+        "raw_text": "MIT",
+        "valid": true,
+        "files": [
+          {
+            "path": "greeting.go",
+            "digest": "sha256:4534e27d02a9547a34e9f00da8d25121a535a9c60fd6ff05dffb3b63f26effaa"
+          }
+        ],
+        "count": 1
+      },
+      "source": {
+        "kind": "file_declaration",
+        "id": "spdx-header-scan",
+        "version": "1",
+        "config_digest": "sha256:8c8e6b7f98bad0f78fe4d2255586cef63c740d55ee13669d5ad7d9e1a85feba4"
+      },
+      "evidence": [
+        "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed"
+      ]
+    },
+    {
+      "id": "sha256:ba24a9595d90e471b22198865d90cfc7c306ab0298c009ec3dfb0356d933956a",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "license.detected",
+      "scope": {
+        "kind": "archive_file",
+        "path": "LICENSE"
+      },
+      "value": {
+        "determination": "detected",
+        "spdx_candidates": [
+          "MIT"
+        ],
+        "coverage_bp": 9882,
+        "matches": [
+          {
+            "id": "MIT",
+            "start": 13,
+            "end": 1093
+          }
+        ]
+      },
+      "source": {
+        "kind": "detector",
+        "id": "google/licensecheck",
+        "version": "v0.3.1",
+        "config_digest": "sha256:8c8e6b7f98bad0f78fe4d2255586cef63c740d55ee13669d5ad7d9e1a85feba4"
+      },
+      "evidence": [
+        "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e"
+      ]
+    },
+    {
+      "id": "sha256:87d9ab2ca35a9c899820d8629c9a880e1534d6f1ed3708d3d82965709a1c8f02",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "license.search",
+      "scope": {
+        "kind": "module_distribution"
+      },
+      "value": {
+        "count": 1,
+        "status": "candidates_found"
+      },
+      "source": {
+        "kind": "detector",
+        "id": "candidate-rules",
+        "version": "1",
+        "config_digest": "sha256:8c8e6b7f98bad0f78fe4d2255586cef63c740d55ee13669d5ad7d9e1a85feba4"
+      },
+      "evidence": [
+        "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed"
+      ]
+    },
+    {
+      "id": "sha256:d5e50abd1820058b9ef214265208880be5fb8682863947f9edb3db8c370af5bb",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "lifecycle.deprecation",
+      "scope": {
+        "kind": "module_line",
+        "controlling_version": "v1.1.0"
+      },
+      "value": {
+        "status": "none_observed"
+      },
+      "source": {
+        "kind": "module_proxy",
+        "id": "go.mod directives of the controlling version"
+      },
+      "evidence": [
+        "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5"
+      ]
+    },
+    {
+      "id": "sha256:024a1ebb17dc79202e8c686eb821dc3ea310d7bf744f477b1ba241381d0baafc",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "lifecycle.retraction",
+      "scope": {
+        "kind": "module_line",
+        "controlling_version": "v1.1.0"
+      },
+      "value": {
+        "status": "none_observed"
+      },
+      "source": {
+        "kind": "module_proxy",
+        "id": "go.mod directives of the controlling version"
+      },
+      "evidence": [
+        "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5"
+      ]
+    },
+    {
+      "id": "sha256:8088405d0c0d309b258a4982cde704b59c87f13fe821d914cd6cfb774f82ac17",
+      "subject": "example.test/greeting@v1.0.0",
+      "predicate": "origin.claimed",
+      "scope": {
+        "kind": "module_version"
+      },
+      "value": {
+        "repository": "https://example.test/greeting"
+      },
+      "source": {
+        "kind": "deps_dev",
+        "id": "api.deps.dev/v3"
+      },
+      "evidence": [
+        "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "claim_id": "sha256:4a967add87bf62549656f70abb852766bd26788cca5163a798ca1ba292de9bbf",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-3",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:b2ba163b87c84ec5871a5ac7483f6c9a6f5aba9dba9de2e6978eab384b41eaf9",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-2",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:5a6b3ddecc14f2103f1292916b761bc04bc63c6e425419db0fd0a06b16b3ab38",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-3",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:86820d7d3bd8cbb9ce464fc4098577cb299f0a23f67f5c8b9850e1b4aaeeda4b",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-4",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:01641188126588e5d848b1a1f34227bbdf1d6aed1315cc1210c260bc0fd8b739",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-3",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:ba24a9595d90e471b22198865d90cfc7c306ab0298c009ec3dfb0356d933956a",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-3",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:87d9ab2ca35a9c899820d8629c9a880e1534d6f1ed3708d3d82965709a1c8f02",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-3",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:d5e50abd1820058b9ef214265208880be5fb8682863947f9edb3db8c370af5bb",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-6",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:024a1ebb17dc79202e8c686eb821dc3ea310d7bf744f477b1ba241381d0baafc",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-6",
+      "observed_at": "2026-01-02T03:04:05Z"
+    },
+    {
+      "claim_id": "sha256:8088405d0c0d309b258a4982cde704b59c87f13fe821d914cd6cfb774f82ac17",
+      "run_id": "sample-run-1",
+      "acquisition_id": "acq-4",
+      "observed_at": "2026-01-02T03:04:05Z"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "sha256:b8dcf75c298e070e9d11a64cfb59288bff6378814966430da68429e3be4ff000",
+      "topic": "license",
+      "status": "scope_difference",
+      "claim_ids": [
+        "sha256:86820d7d3bd8cbb9ce464fc4098577cb299f0a23f67f5c8b9850e1b4aaeeda4b",
+        "sha256:ba24a9595d90e471b22198865d90cfc7c306ab0298c009ec3dfb0356d933956a"
+      ],
+      "rationale": "api.deps.dev/v3 (license.asserted) speaks about module_version (MIT); the detector speaks about 1 archive file (MIT); the identifier sets are the same, but the scopes are not",
+      "shared_detector_lineage": true,
+      "suggested_review": "open the named file from the exact module zip and compare it with the other source"
+    }
+  ],
+  "license_conclusion": "MIT",
+  "limitations": [
+    "info_metadata_unauthenticated",
+    "lifecycle_observation_is_time_bound"
+  ],
+  "diagnostics": [],
+  "semantic_digest": "sha256:a5bea7f85015f9c4b8d87e2b0fbfcf61cd5ac5dd7d8d848d734c566236f9c97f"
+}

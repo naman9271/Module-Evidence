@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moduleevidence:schema:policy-result:0.1.0",
+  "title": "Policy result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.[01]\\.(0|[1-9][0-9]*)$"
+    },
+    "kind": {
+      "const": "policy_result"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "baseline_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "review",
+        "fail"
+      ]
+    },
+    "integrity_failure": {
+      "type": "boolean"
+    },
+    "incomplete": {
+      "type": "boolean"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class": {
+            "enum": [
+              "integrity",
+              "completeness",
+              "license",
+              "lifecycle",
+              "replay"
+            ]
+          },
+          "action": {
+            "enum": [
+              "fail",
+              "review",
+              "report"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "state": {
+            "enum": [
+              "open",
+              "baselined",
+              "excepted"
+            ]
+          },
+          "exception": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "class",
+          "action",
+          "module",
+          "message",
+          "claim_ids",
+          "state"
+        ]
+      }
+    },
+    "expired_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unused_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "tool_version",
+    "policy_name",
+    "policy_digest",
+    "evaluated_at",
+    "evidence_digest",
+    "outcome",
+    "integrity_failure",
+    "incomplete",
+    "findings",
+    "expired_exceptions",
+    "unused_exceptions"
+  ]
+}

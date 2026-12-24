@@ -1,0 +1,8 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "assertions",
+  "source": {"id": "team-review", "description": "statements collected by hand"},
+  "assertions": [
+    {"path": "example.test/greeting", "version": "v1.0.0", "expression": "MIT", "scope": {"kind": "module_version"}}
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "dataset_record",
+  "module": {
+    "ecosystem": "go",
+    "path": "example.test/greeting",
+    "version": "v1.0.0",
+    "purl": "pkg:golang/example.test/greeting@v1.0.0"
+  },
+  "stratum": "ordinary",
+  "observed_at": "2026-01-02T03:04:05Z",
+  "artifacts": [
+    {
+      "kind": "module_info",
+      "sha256": "sha256:cacf42cfcf63e2bfbdc8e877c93ffe639c7650b10be00780ca5bd7318c7bd37a",
+      "size_bytes": 50
+    },
+    {
+      "kind": "module_mod",
+      "sha256": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "size_bytes": 38,
+      "go_h1": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM="
+    },
+    {
+      "kind": "module_zip",
+      "sha256": "sha256:70e9cde2cf971f71f9cdd446e702747c38847b6c7356bbd836a1e4263ea36fed",
+      "size_bytes": 1306,
+      "go_h1": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus="
+    },
+    {
+      "kind": "archive_file",
+      "sha256": "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e",
+      "size_bytes": 1093
+    },
+    {
+      "kind": "deps_dev_response",
+      "sha256": "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608",
+      "size_bytes": 171
+    },
+    {
+      "kind": "proxy_version_list",
+      "sha256": "sha256:35e1a0fd8abaaf20030902ed784e69ef4258645e7e59fe6247052cde913e920c",
+      "size_bytes": 14
+    },
+    {
+      "kind": "controlling_module_mod",
+      "sha256": "sha256:f0c60be177990a002d79af9ac3feabdc65700eaafcefd9951d3e23a3be179ac5",
+      "size_bytes": 38,
+      "go_h1": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM="
+    },
+    {
+      "kind": "checksum_log_proof",
+      "sha256": "sha256:273b022996e7c20616b394675fd81499806963b5084d486b02d8fbad7dab9f71",
+      "size_bytes": 656
+    }
+  ],
+  "claim_ids": [
+    "sha256:01641188126588e5d848b1a1f34227bbdf1d6aed1315cc1210c260bc0fd8b739",
+    "sha256:024a1ebb17dc79202e8c686eb821dc3ea310d7bf744f477b1ba241381d0baafc",
+    "sha256:4a967add87bf62549656f70abb852766bd26788cca5163a798ca1ba292de9bbf",
+    "sha256:5a6b3ddecc14f2103f1292916b761bc04bc63c6e425419db0fd0a06b16b3ab38",
+    "sha256:8088405d0c0d309b258a4982cde704b59c87f13fe821d914cd6cfb774f82ac17",
+    "sha256:86820d7d3bd8cbb9ce464fc4098577cb299f0a23f67f5c8b9850e1b4aaeeda4b",
+    "sha256:87d9ab2ca35a9c899820d8629c9a880e1534d6f1ed3708d3d82965709a1c8f02",
+    "sha256:b2ba163b87c84ec5871a5ac7483f6c9a6f5aba9dba9de2e6978eab384b41eaf9",
+    "sha256:ba24a9595d90e471b22198865d90cfc7c306ab0298c009ec3dfb0356d933956a",
+    "sha256:d5e50abd1820058b9ef214265208880be5fb8682863947f9edb3db8c370af5bb"
+  ],
+  "semantic_digest": "sha256:a5bea7f85015f9c4b8d87e2b0fbfcf61cd5ac5dd7d8d848d734c566236f9c97f",
+  "sources": [
+    {
+      "id": "module_info",
+      "kind": "module_proxy",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed"
+    },
+    {
+      "id": "module_mod",
+      "kind": "module_proxy",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed"
+    },
+    {
+      "id": "module_zip",
+      "kind": "module_proxy",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed"
+    },
+    {
+      "id": "deps_dev_response",
+      "kind": "deps_dev",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "deps.dev API by Google, generated data under CC-BY 4.0; reformatted into claims"
+    },
+    {
+      "id": "proxy_version_list",
+      "kind": "module_proxy",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed"
+    },
+    {
+      "id": "controlling_module_mod",
+      "kind": "module_proxy",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed"
+    },
+    {
+      "id": "checksum_log_record",
+      "kind": "checksum_database",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go checksum database (sum.golang.org): hash comparison results"
+    },
+    {
+      "id": "checksum_log_record",
+      "kind": "checksum_database",
+      "observed_at": "2026-01-02T03:04:05Z",
+      "attribution": "Go checksum database (sum.golang.org): hash comparison results"
+    }
+  ],
+  "detector": {
+    "id": "google/licensecheck",
+    "version": "v0.3.1",
+    "config_digest": "sha256:8c8e6b7f98bad0f78fe4d2255586cef63c740d55ee13669d5ad7d9e1a85feba4",
+    "spdx_list_version": "3.29.0"
+  },
+  "assurance": {
+    "bytes": "present",
+    "zip_structure": "valid",
+    "zip_vs_baseline": "no_baseline",
+    "mod_vs_baseline": "no_baseline",
+    "zip_vs_sumdb": "match",
+    "mod_vs_sumdb": "match",
+    "source_origin": "claimed",
+    "license_evidence": "detected"
+  },
+  "comparisons": [
+    {
+      "id": "sha256:b8dcf75c298e070e9d11a64cfb59288bff6378814966430da68429e3be4ff000",
+      "topic": "license",
+      "status": "scope_difference",
+      "claim_ids": [
+        "sha256:86820d7d3bd8cbb9ce464fc4098577cb299f0a23f67f5c8b9850e1b4aaeeda4b",
+        "sha256:ba24a9595d90e471b22198865d90cfc7c306ab0298c009ec3dfb0356d933956a"
+      ],
+      "rationale": "api.deps.dev/v3 (license.asserted) speaks about module_version (MIT); the detector speaks about 1 archive file (MIT); the identifier sets are the same, but the scopes are not",
+      "shared_detector_lineage": true,
+      "suggested_review": "open the named file from the exact module zip and compare it with the other source"
+    }
+  ],
+  "limitations": [
+    "info_metadata_unauthenticated",
+    "lifecycle_observation_is_time_bound"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moduleevidence:schema:bundle-manifest:0.1.0",
+  "title": "Evidence bundle manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.[01]\\.(0|[1-9][0-9]*)$"
+    },
+    "kind": {
+      "const": "bundle_manifest"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "minimal",
+        "full"
+      ]
+    },
+    "replay_level": {
+      "enum": [
+        "none",
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantic_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "digest",
+          "size_bytes",
+          "module",
+          "semantic_digest"
+        ]
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "rejected"
+            ]
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "version",
+          "status"
+        ]
+      }
+    },
+    "blobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "module_zip",
+                "module_mod",
+                "module_info",
+                "archive_file",
+                "deps_dev_response",
+                "proxy_version_list",
+                "controlling_module_mod",
+                "assertion_document",
+                "checksum_log_proof",
+                "checksum_log_record"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "embedded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "digest",
+          "size_bytes",
+          "media_type",
+          "roles",
+          "required",
+          "embedded"
+        ]
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "enum": [
+              "README.txt",
+              "schema-version.txt"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "name",
+          "digest"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "rights": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9.-]+:[A-Za-z0-9_.-]+$"
+      },
+      "description": "Namespaced extension data. Readers preserve it and never derive assurance from it."
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "tool_version",
+    "profile",
+    "replay_level",
+    "reports",
+    "attempts",
+    "blobs",
+    "documents",
+    "limitations",
+    "rights"
+  ]
+}

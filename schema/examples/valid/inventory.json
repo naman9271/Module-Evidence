@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "inventory",
+  "tool_version": "0.1.0",
+  "collected_at": "2026-01-02T03:04:05Z",
+  "source": "go list -m -json all (supplied by the user, not verified)",
+  "source_digest": "sha256:dde9929c052a972d41adbf3831a8dd413e445671a519ac012d90e37aac69d1d8",
+  "scope": "module",
+  "go_version": "go1.26.0",
+  "complete": false,
+  "modules": [
+    {
+      "requested_path": "example.test/app",
+      "replacement": "none",
+      "main": true,
+      "collectable": false,
+      "reason": "main module; it has no published version in this build"
+    },
+    {
+      "requested_path": "example.test/greeting",
+      "requested_version": "v1.0.0",
+      "effective_path": "example.test/greeting",
+      "effective_version": "v1.0.0",
+      "replacement": "none",
+      "collectable": true
+    },
+    {
+      "requested_path": "example.test/local",
+      "requested_version": "v0.1.0",
+      "replacement": "local",
+      "collectable": false,
+      "reason": "replaced by a local directory; no public version describes the code in use (path withheld)"
+    }
+  ],
+  "unused_baseline_versions": 0,
+  "limitations": [
+    "module_list_is_not_a_package_or_binary_inventory",
+    "some_modules_cannot_be_collected",
+    "source_list_is_trusted_as_supplied"
+  ]
+}

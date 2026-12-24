@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "evidence_diff",
+  "tool_version": "0.1.0",
+  "before": "sha256:b62114c6564362cb6d03be30f03f8656a1c9f91e8ff34bf53b9d185ae95b3f55",
+  "after": "sha256:b62114c6564362cb6d03be30f03f8656a1c9f91e8ff34bf53b9d185ae95b3f55",
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "path": "example.test/greeting",
+      "before_version": "v1.0.0",
+      "after_version": "v1.1.0",
+      "version_changed": true,
+      "substantive": [
+        {
+          "predicate": "file.present",
+          "scope": {
+            "kind": "archive_file",
+            "path": "LICENSE"
+          },
+          "source": "candidate-rules",
+          "before": [
+            {
+              "role": "license",
+              "matched_rule": "license-name",
+              "size_bytes": 1093,
+              "files": [
+                {
+                  "path": "LICENSE",
+                  "digest": "sha256:4ae17505f02cc11a1137db108431db0f832428354f0b5e1f016d1bc452235e9e"
+                }
+              ],
+              "repository_root_inheritance": "unknown"
+            }
+          ],
+          "after": [
+            {
+              "role": "license",
+              "matched_rule": "license-name",
+              "size_bytes": 737,
+              "files": [
+                {
+                  "path": "LICENSE",
+                  "digest": "sha256:521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53"
+                }
+              ],
+              "repository_root_inheritance": "unknown"
+            }
+          ]
+        },
+        {
+          "predicate": "license.detected",
+          "scope": {
+            "kind": "archive_file",
+            "path": "LICENSE"
+          },
+          "source": "google/licensecheck",
+          "before": [
+            {
+              "determination": "detected",
+              "spdx_candidates": [
+                "MIT"
+              ]
+            }
+          ],
+          "after": [
+            {
+              "determination": "detected",
+              "spdx_candidates": [
+                "ISC"
+              ]
+            }
+          ]
+        }
+      ],
+      "assurance": [],
+      "new_unresolved": [],
+      "resolved": [],
+      "observational": [
+        {
+          "field": "external_response",
+          "before": "sha256:7cdd6ac1eac9310777c74e6c89969ca74efd4d3fd9c2dd7842865ea36c1b3608",
+          "after": "sha256:66c875de81fca7ec8f6ed50a70b7a89cc89c7302adc635c0d24cf62fbebe40cb"
+        },
+        {
+          "field": "log_tree_size",
+          "before": "1",
+          "after": "2"
+        }
+      ]
+    }
+  ],
+  "policy_changes": [],
+  "unchanged": 0
+}
