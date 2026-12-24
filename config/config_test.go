@@ -130,16 +130,48 @@ func TestT16GoPrivacyVariables(t *testing.T) {
 		t.Fatal(err)
 	}
 	c := config.Default()
-	c.ApplyGoPrivacy(func(name string) string {
+	err := c.ApplyGoPrivacy(func(name string) string {
 		return map[string]string{"GOENV": file, "GONOPROXY": "corp.example, none,other.example"}[name]
 	})
-	if !slices.Equal(c.Network.PrivatePatterns, []string{"corp.example", "from.file/*", "other.example"}) || !slices.Equal(c.Network.NoSumDBPatterns, []string{"nosum.file"}) {
-		t.Errorf("%v %v", c.Network.PrivatePatterns, c.Network.NoSumDBPatterns)
+	if err != nil || !slices.Equal(c.Network.PrivatePatterns, []string{"corp.example", "from.file/*", "other.example"}) || !slices.Equal(c.Network.NoSumDBPatterns, []string{"nosum.file"}) {
+		t.Errorf("%v %v %v", err, c.Network.PrivatePatterns, c.Network.NoSumDBPatterns)
 	}
 	c = config.Default()
-	c.ApplyGoPrivacy(func(name string) string { return map[string]string{"GOENV": "off"}[name] })
-	if len(c.Network.PrivatePatterns) != 0 {
+	err = c.ApplyGoPrivacy(func(name string) string { return map[string]string{"GOENV": "off"}[name] })
+	if err != nil || len(c.Network.PrivatePatterns) != 0 {
 		t.Errorf("%v", c.Network.PrivatePatterns)
+	}
+}
+
+func TestT16PrivacySettingsAreNeverDroppedSilently(t *testing.T) {
+	dir := t.TempDir()
+	long := filepath.Join(dir, "long")
+	if err := os.WriteFile(long, []byte("GOFLAGS="+strings.Repeat("x", 100_000)+"\r\nGOPRIVATE=corp.example\r\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	env := func(values map[string]string) func(string) string {
+		return func(name string) string { return values[name] }
+	}
+	c := config.Default()
+	if err := c.ApplyGoPrivacy(env(map[string]string{"GOENV": long})); err != nil || !slices.Equal(c.Network.PrivatePatterns, []string{"corp.example"}) {
+		t.Errorf("a long line hid GOPRIVATE: %v %v", err, c.Network.PrivatePatterns)
+	}
+	c = config.Default()
+	if err := c.ApplyGoPrivacy(env(map[string]string{"GOENV": dir})); !errors.Is(err, config.ErrInvalid) {
+		t.Errorf("unreadable go env file: %v", err)
+	}
+	c = config.Default()
+	if err := c.ApplyGoPrivacy(env(map[string]string{"GOENV": filepath.Join(dir, "none")})); err != nil {
+		t.Errorf("missing go env file: %v", err)
+	}
+	for _, p := range []string{"corp.example/[a-", "corp.example/[", "corp.example/a\\", "https://corp.example", "/home/me/src"} {
+		c := config.Default()
+		if err := c.ApplyGoPrivacy(env(map[string]string{"GOENV": "off", "GOPRIVATE": p})); err != nil {
+			t.Fatal(err)
+		}
+		if err := c.Validate(); !errors.Is(err, config.ErrInvalid) {
+			t.Errorf("pattern %q was accepted: %v", p, err)
+		}
 	}
 }
 

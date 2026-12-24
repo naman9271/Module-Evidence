@@ -53,7 +53,7 @@ if res.Report.Run.Completion != evidence.Complete {
 
 **Context.** Cancelling the context stops downloads, zip reading and batches. Matching a single licence file can't be interrupted. Its input is limited by `max_file_bytes`.
 
-**Network.** Only `Inspect` and `InspectAll` use the network, and only the hosts in the configuration. `Options.Offline` turns it off. The library doesn't read `GOPRIVATE` by itself. Call `cfg.ApplyGoPrivacy(os.Getenv)` if you want that.
+**Network.** Only `Inspect` and `InspectAll` use the network, and only the hosts in the configuration. `Options.Offline` turns it off. The library doesn't read `GOPRIVATE` by itself. Call `cfg.ApplyGoPrivacy(os.Getenv)` if you want that, and stop if it returns an error.
 
 **Concurrency.** An `Inspector` can be used from several goroutines. `InspectAll` has its own workers.
 

@@ -7,12 +7,12 @@ import (
 	"io"
 	"net/url"
 	"os"
+	"path"
 	"slices"
 	"strings"
 	"time"
 
 	"go.yaml.in/yaml/v3"
-	"golang.org/x/mod/module"
 	modzip "golang.org/x/mod/zip"
 
 	"github.com/naman9271/Module-Evidence/internal/acquire/depsdev"
@@ -286,10 +286,9 @@ func (c Config) checkNetwork() error {
 		}
 	}
 	for _, p := range slices.Concat(n.PrivatePatterns, n.NoSumDBPatterns) {
-		if strings.ContainsAny(p, ", \t") || p == "" {
-			return fmt.Errorf("module pattern %q must be a single glob", p)
+		if err := checkPattern(p); err != nil {
+			return err
 		}
-		module.MatchPrefixPatterns(p, "example.org/m")
 	}
 	if strings.ContainsAny(n.UserAgent, "\r\n") {
 		return errors.New("network.user_agent contains a line break")
@@ -302,6 +301,19 @@ func (c Config) checkNetwork() error {
 		"timeout_seconds":              {int64(n.TimeoutSeconds), 1, 600},
 		"archive_timeout_seconds":      {int64(n.ArchiveTimeoutSeconds), 1, 3600},
 	})
+}
+
+func checkPattern(p string) error {
+	if strings.ContainsAny(p, ", \t") || p == "" {
+		return fmt.Errorf("module pattern %q must be a single glob", p)
+	}
+	if strings.Contains(p, "://") || strings.HasPrefix(p, "/") {
+		return fmt.Errorf("module pattern %q must be a module path prefix, not a URL or file path", p)
+	}
+	if _, err := path.Match(p, ""); err != nil {
+		return fmt.Errorf("module pattern %q cannot be used: %w", p, err)
+	}
+	return nil
 }
 
 func (c Config) checkLimits() error {

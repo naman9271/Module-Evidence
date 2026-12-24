@@ -187,7 +187,9 @@ func (a *App) config(c *collectFlags, set map[string]bool) (config.Config, error
 			*target.to = *target.from
 		}
 	}
-	cfg.ApplyGoPrivacy(a.Getenv)
+	if err := cfg.ApplyGoPrivacy(a.Getenv); err != nil {
+		return cfg, err
+	}
 	return cfg, cfg.Validate()
 }
 
