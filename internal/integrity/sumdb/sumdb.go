@@ -172,10 +172,27 @@ func (c *Client) Lookup(ref identity.Ref) Record {
 func (c *Client) LookupWithProof(ctx context.Context, ref identity.Ref) Record {
 	ops := c.newOps(ctx, "", true)
 	rec := lookup(sumdb.NewClient(ops), ops, ref, c.keys, c.cfg.Now())
-	if rec.Status == Verified {
-		rec.Proof = ops.proof()
+	if rec.Status != Verified {
+		return rec
 	}
+	known := c.compareWithStoredHead(ctx, ref, ops.captured())
+	if known.Status != Verified {
+		return known
+	}
+	if known.Zip != rec.Zip || known.Mod != rec.Mod {
+		known.Status, known.VerifiedBy, known.Zip, known.Mod = AuthenticationFailed, nil, "", ""
+		known.Reason = "the checksum database gave two different answers for one version"
+		return known
+	}
+	rec.Proof = ops.proof()
 	return rec
+}
+
+func (c *Client) compareWithStoredHead(ctx context.Context, ref identity.Ref, responses map[string][]byte) Record {
+	ops := c.newOps(ctx, c.cfg.CacheDir, false)
+	ops.head = c.ops.latest()
+	ops.given = responses
+	return lookup(sumdb.NewClient(ops), ops, ref, c.keys, c.cfg.Now())
 }
 
 type operations interface {
@@ -254,9 +271,13 @@ type remoteOps struct {
 	memory map[string][]byte
 	seen   map[string][]byte
 	head   []byte
+	given  map[string][]byte
 }
 
 func (o *remoteOps) ReadRemote(path string) ([]byte, error) {
+	if data, ok := o.given[path]; ok {
+		return data, nil
+	}
 	data, _, err := o.client.cfg.Fetch.Bytes(o.ctx, fetch.Request{
 		URL:      strings.TrimRight(o.client.cfg.Root.URL, "/") + path,
 		MaxBytes: maxResponse,
@@ -288,6 +309,18 @@ func checkLookup(path string, data []byte, keys *verifiers) error {
 		return err
 	}
 	return keys.check(tree)
+}
+
+func (o *remoteOps) captured() map[string][]byte {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	out := make(map[string][]byte)
+	for path, data := range o.seen {
+		if strings.HasPrefix(path, "/lookup/") {
+			out[path] = data
+		}
+	}
+	return out
 }
 
 func (o *remoteOps) proof() []Proof {
@@ -367,7 +400,7 @@ func (o *remoteOps) cachePath(file string) string {
 }
 
 func (o *remoteOps) ReadCache(file string) ([]byte, error) {
-	if o.capture {
+	if _, replaced := o.given[lookupPath(file)]; o.capture || replaced {
 		return nil, os.ErrNotExist
 	}
 	o.mu.Lock()
@@ -383,12 +416,19 @@ func (o *remoteOps) ReadCache(file string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if i := strings.Index(file, "/lookup/"); i >= 0 {
-		if err := checkLookup(file[i:], data, o.client.keys); err != nil {
+	if path := lookupPath(file); path != "" {
+		if err := checkLookup(path, data, o.client.keys); err != nil {
 			return nil, err
 		}
 	}
 	return data, nil
+}
+
+func lookupPath(file string) string {
+	if i := strings.Index(file, "/lookup/"); i >= 0 {
+		return file[i:]
+	}
+	return ""
 }
 
 func (o *remoteOps) WriteCache(file string, data []byte) {

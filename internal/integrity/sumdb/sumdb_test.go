@@ -1,15 +1,18 @@
 package sumdb_test
 
 import (
+	"context"
 	"crypto/rand"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
+	modsumdb "golang.org/x/mod/sumdb"
 	"golang.org/x/mod/sumdb/note"
 
 	"github.com/naman9271/Module-Evidence/internal/egress"
@@ -205,5 +208,48 @@ func TestPublicTrustRoot(t *testing.T) {
 		if _, err := sumdb.New(t.Context(), sumdb.Config{Root: bad, Fetch: f, CacheDir: t.TempDir()}); err == nil {
 			t.Errorf("trust root %+v accepted", bad)
 		}
+	}
+}
+
+func TestSplitHistoryIsRejected(t *testing.T) {
+	signer, key, err := note.GenerateKey(rand.Reader, testkit.LogName)
+	if err != nil {
+		t.Fatal(err)
+	}
+	log := func(hash string) http.Handler {
+		return modsumdb.NewServer(modsumdb.NewTestServer(signer, func(path, version string) ([]byte, error) {
+			h1 := "h1:" + strings.Repeat(hash, 43) + "="
+			return fmt.Appendf(nil, "%s %s %s\n%s %s/go.mod %s\n", path, version, h1, path, version, h1), nil
+		}))
+	}
+	type lookup func(*sumdb.Client, context.Context, identity.Ref) sumdb.Record
+	plain := func(c *sumdb.Client, _ context.Context, r identity.Ref) sumdb.Record { return c.Lookup(r) }
+	proven := (*sumdb.Client).LookupWithProof
+	for name, calls := range map[string][2]lookup{"proof then proof": {proven, proven}, "plain then proof": {plain, proven}, "proof then plain": {proven, plain}} {
+		current := log("A")
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { current.ServeHTTP(w, r) }))
+		dir := t.TempDir()
+		run := func(call lookup, r identity.Ref) sumdb.Record {
+			f := fetch.New(fetch.Options{Policy: &egress.Policy{LocalHosts: []string{srv.Listener.Addr().String()}}, RequestsPerSecond: 10000})
+			defer f.Close()
+			root := sumdb.TrustRoot{Name: testkit.LogName, URL: srv.URL, Keys: []string{key}}
+			c, err := sumdb.New(t.Context(), sumdb.Config{Root: root, Fetch: f, CacheDir: dir, Timeout: time.Second})
+			if err != nil {
+				t.Fatal(err)
+			}
+			return call(c, t.Context(), r)
+		}
+		if rec := run(calls[0], ref); rec.Status != sumdb.Verified {
+			t.Fatalf("%s: %+v", name, rec)
+		}
+		if rec := run(calls[1], identity.Ref{Path: "example.test/second", Version: "v1.0.0"}); rec.Status != sumdb.Verified {
+			t.Errorf("%s: a log that only grew was refused: %+v", name, rec)
+		}
+		current = log("B")
+		rec := run(calls[1], identity.Ref{Path: "example.test/other", Version: "v1.0.0"})
+		if rec.Status != sumdb.AuthenticationFailed || len(rec.Proof) != 0 {
+			t.Errorf("%s: a second history was accepted: %+v", name, rec)
+		}
+		srv.Close()
 	}
 }
