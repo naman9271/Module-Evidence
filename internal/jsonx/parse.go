@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -65,7 +67,7 @@ func Parse(data []byte, limits Limits) (*Value, error) {
 	}
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.UseNumber()
-	v, err := parseValue(dec, "$")
+	v, err := parseValue(dec, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -75,7 +77,44 @@ func Parse(data []byte, limits Limits) (*Value, error) {
 	return v, nil
 }
 
-func parseValue(dec *json.Decoder, path string) (*Value, error) {
+const maxLocation = 200
+
+type location struct {
+	parent *location
+	key    string
+	index  int
+}
+
+func (l *location) String() string {
+	var parts []string
+	for ; l != nil; l = l.parent {
+		part := "." + l.key
+		if l.index >= 0 {
+			part = fmt.Sprintf("[%d]", l.index)
+		}
+		parts = append(parts, part)
+	}
+	slices.Reverse(parts)
+	var out strings.Builder
+	out.WriteByte('$')
+	for _, part := range parts {
+		if out.Len()+len(part) > maxLocation {
+			out.WriteString("...")
+			break
+		}
+		out.WriteString(part)
+	}
+	return out.String()
+}
+
+func shorten(key string) string {
+	if len(key) <= maxLocation {
+		return key
+	}
+	return strings.ToValidUTF8(key[:maxLocation], "") + "..."
+}
+
+func parseValue(dec *json.Decoder, at *location) (*Value, error) {
 	tok, err := dec.Token()
 	if err != nil {
 		if err == io.EOF {
@@ -94,19 +133,21 @@ func parseValue(dec *json.Decoder, path string) (*Value, error) {
 		return &Value{Kind: String, Str: t}, nil
 	case json.Delim:
 		if t == '[' {
-			return parseArray(dec, path)
+			return parseArray(dec, at)
 		}
 		if t == '{' {
-			return parseObject(dec, path)
+			return parseObject(dec, at)
 		}
 	}
-	return nil, fmt.Errorf("unexpected token %v at %s", tok, path)
+	return nil, fmt.Errorf("unexpected token %v at %s", tok, at)
 }
 
-func parseArray(dec *json.Decoder, path string) (*Value, error) {
+func parseArray(dec *json.Decoder, at *location) (*Value, error) {
 	v := &Value{Kind: Array}
+	here := &location{parent: at}
 	for i := 0; dec.More(); i++ {
-		item, err := parseValue(dec, fmt.Sprintf("%s[%d]", path, i))
+		here.index = i
+		item, err := parseValue(dec, here)
 		if err != nil {
 			return nil, err
 		}
@@ -118,8 +159,9 @@ func parseArray(dec *json.Decoder, path string) (*Value, error) {
 	return v, nil
 }
 
-func parseObject(dec *json.Decoder, path string) (*Value, error) {
+func parseObject(dec *json.Decoder, at *location) (*Value, error) {
 	v := &Value{Kind: Object}
+	here := &location{parent: at, index: -1}
 	seen := make(map[string]struct{})
 	for dec.More() {
 		tok, err := dec.Token()
@@ -128,13 +170,14 @@ func parseObject(dec *json.Decoder, path string) (*Value, error) {
 		}
 		key, ok := tok.(string)
 		if !ok {
-			return nil, fmt.Errorf("non-string object key at %s", path)
+			return nil, fmt.Errorf("non-string object key at %s", at)
 		}
 		if _, dup := seen[key]; dup {
-			return nil, fmt.Errorf("%w %q at %s", ErrDuplicateKey, key, path)
+			return nil, fmt.Errorf("%w %q at %s", ErrDuplicateKey, shorten(key), at)
 		}
 		seen[key] = struct{}{}
-		child, err := parseValue(dec, path+"."+key)
+		here.key = key
+		child, err := parseValue(dec, here)
 		if err != nil {
 			return nil, err
 		}

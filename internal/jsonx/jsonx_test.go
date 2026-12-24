@@ -6,6 +6,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestT33ParseRejectsAmbiguousDocuments(t *testing.T) {
@@ -153,4 +154,28 @@ func FuzzCanonical(f *testing.F) {
 			t.Fatalf("indenting changed the content: %q %q %v", first, third, err)
 		}
 	})
+}
+
+func TestParseTimeDoesNotDependOnKeyLength(t *testing.T) {
+	const n = 300_000
+	doc := []byte(`{"` + strings.Repeat("k", n) + `":[` + strings.Repeat("0,", n) + `0]}`)
+	start := time.Now()
+	if _, err := Parse(doc, DefaultLimits); err != nil {
+		t.Fatal(err)
+	}
+	if took := time.Since(start); took > 5*time.Second {
+		t.Errorf("a %d byte document took %v", len(doc), took)
+	}
+}
+
+func TestParseErrorsNameTheLocation(t *testing.T) {
+	_, err := Parse([]byte(`{"a":[0,{"b":{"c":1,"c":2}}]}`), DefaultLimits)
+	if !errors.Is(err, ErrDuplicateKey) || !strings.Contains(err.Error(), `"c" at $.a[1].b`) {
+		t.Errorf("%v", err)
+	}
+	long := strings.Repeat("k", 5000)
+	_, err = Parse([]byte(`{"`+long+`":{"`+long+`":1,"`+long+`":2}}`), DefaultLimits)
+	if !errors.Is(err, ErrDuplicateKey) || len(err.Error()) > 1000 {
+		t.Errorf("%d byte error", len(err.Error()))
+	}
 }
