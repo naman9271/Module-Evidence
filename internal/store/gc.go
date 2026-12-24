@@ -55,12 +55,30 @@ func OpenExisting(dir string, quota int64) (*Store, error) {
 		return nil, err
 	}
 	for _, name := range []string{"", markerName, "blobs", filepath.Join("blobs", "sha256"), "manifests"} {
-		info, err := os.Lstat(filepath.Join(abs, name))
-		if err != nil || info.Mode()&fs.ModeSymlink != 0 && name != "" {
+		if _, err := os.Lstat(filepath.Join(abs, name)); err != nil {
 			return nil, fmt.Errorf("%w: %s", ErrNotStore, abs)
 		}
 	}
+	if err := ownsDirectories(abs); err != nil {
+		return nil, err
+	}
 	return Open(abs, quota)
+}
+
+func ownsDirectories(dir string) error {
+	for _, name := range slices.Concat([]string{"blobs"}, subdirectories) {
+		info, err := os.Lstat(filepath.Join(dir, filepath.FromSlash(name)))
+		if errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if !info.IsDir() {
+			return fmt.Errorf("%w: %s in %s is not a directory of its own", ErrNotStore, name, dir)
+		}
+	}
+	return nil
 }
 
 func (s *Store) references() (map[string]bool, error) {
@@ -157,6 +175,9 @@ func (s *Store) GC(opts GCOptions) (GCResult, error) {
 			s.release, _ = filelock.Shared(s.path("locks", "store.lock"))
 		}()
 	}
+	if err := ownsDirectories(s.dir); err != nil {
+		return res, err
+	}
 	keep, drop, err := s.partitionManifests(opts)
 	if err != nil {
 		return res, err
@@ -240,7 +261,7 @@ func (s *Store) sweepTemp(opts GCOptions) (int, error) {
 	n := 0
 	for _, e := range entries {
 		info, err := e.Info()
-		if err != nil || !info.Mode().IsRegular() || opts.Now.Sub(info.ModTime()) < opts.TempFileAge {
+		if err != nil || !strings.HasPrefix(e.Name(), tempPrefix) || !info.Mode().IsRegular() || opts.Now.Sub(info.ModTime()) < opts.TempFileAge {
 			continue
 		}
 		n++
@@ -260,6 +281,9 @@ func (s *Store) sweepIndex(opts GCOptions, keep map[string]bool) (int, error) {
 	}
 	n := 0
 	for _, e := range entries {
+		if name, ok := strings.CutSuffix(e.Name(), ".json"); !ok || !hexDigest.MatchString(name) || !e.Type().IsRegular() {
+			continue
+		}
 		data, err := os.ReadFile(s.path("index", e.Name()))
 		if err != nil {
 			return n, err

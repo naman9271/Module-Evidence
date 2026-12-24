@@ -253,6 +253,43 @@ func TestT53GarbageCollectionIgnoresForeignFiles(t *testing.T) {
 	}
 }
 
+func TestT53GarbageCollectionStaysInsideTheCache(t *testing.T) {
+	old := time.Now().Add(-48 * time.Hour)
+	for _, sub := range []string{"tmp", "index", "pins", "manifests", "blobs"} {
+		dir := filepath.Join(t.TempDir(), "cache")
+		s, err := Open(dir, DefaultQuota)
+		if err != nil {
+			t.Fatal(err)
+		}
+		outside := t.TempDir()
+		foreign := filepath.Join(outside, tempPrefix+"thesis.txt")
+		if err := os.WriteFile(foreign, []byte("mine"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(foreign, old, old); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Rename(filepath.Join(dir, sub), filepath.Join(dir, "moved")); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(outside, filepath.Join(dir, sub)); err != nil {
+			t.Skip("symbolic links are not available")
+		}
+		if _, err := s.GC(GCOptions{Apply: true, Now: time.Now(), TempFileAge: time.Hour, ManifestAge: time.Hour}); !errors.Is(err, ErrNotStore) {
+			t.Errorf("%s: GC = %v, want ErrNotStore", sub, err)
+		}
+		if _, err := OpenExisting(dir, DefaultQuota); !errors.Is(err, ErrNotStore) {
+			t.Errorf("%s: OpenExisting = %v, want ErrNotStore", sub, err)
+		}
+		if _, err := os.Stat(foreign); err != nil {
+			t.Errorf("%s: a file outside the cache was removed", sub)
+		}
+		if err := s.Close(); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestOpenRefusesForeignDirectories(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "important.txt"), []byte("x"), 0o600); err != nil {

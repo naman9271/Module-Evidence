@@ -21,6 +21,7 @@ import (
 
 const (
 	markerName = "MODULEEVIDENCE_CACHE"
+	tempPrefix = "fetch-"
 	markerText = "This directory is managed by moduleevidence. Use its cache commands to inspect or clean it.\n"
 
 	DefaultQuota = 2 << 30
@@ -32,6 +33,8 @@ var (
 	ErrNotStore = errors.New("directory is not a moduleevidence cache")
 	ErrDigest   = errors.New("invalid sha256 digest")
 )
+
+var subdirectories = []string{"blobs/sha256", "manifests", "index", "pins", "tmp", "locks", "sumdb"}
 
 var hexDigest = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
@@ -94,8 +97,8 @@ func prepare(dir string, quota int64) (*Store, error) {
 	if err := s.claim(); err != nil {
 		return nil, err
 	}
-	for _, sub := range []string{"blobs/sha256", "manifests", "index", "pins", "tmp", "locks", "sumdb"} {
-		if err := os.MkdirAll(s.path(sub), 0o700); err != nil {
+	for _, sub := range subdirectories {
+		if err := os.MkdirAll(s.path(filepath.FromSlash(sub)), 0o700); err != nil {
 			return nil, err
 		}
 	}
@@ -106,12 +109,8 @@ func (s *Store) claim() error {
 	if err := os.MkdirAll(s.dir, 0o700); err != nil {
 		return err
 	}
-	marker := s.path(markerName)
-	if info, err := os.Lstat(marker); err == nil {
-		if !info.Mode().IsRegular() {
-			return fmt.Errorf("%w: %s", ErrNotStore, s.dir)
-		}
-		return nil
+	if claimed, err := s.claimed(); claimed || err != nil {
+		return err
 	}
 	entries, err := os.ReadDir(s.dir)
 	if err != nil {
@@ -120,7 +119,18 @@ func (s *Store) claim() error {
 	if len(entries) > 0 {
 		return fmt.Errorf("%w: %s already contains other files", ErrNotStore, s.dir)
 	}
-	return os.WriteFile(marker, []byte(markerText), 0o600)
+	return os.WriteFile(s.path(markerName), []byte(markerText), 0o600)
+}
+
+func (s *Store) claimed() (bool, error) {
+	info, err := os.Lstat(s.path(markerName))
+	if err != nil {
+		return false, nil
+	}
+	if !info.Mode().IsRegular() {
+		return false, fmt.Errorf("%w: %s", ErrNotStore, s.dir)
+	}
+	return true, nil
 }
 
 func (s *Store) Close() error {
@@ -171,7 +181,7 @@ func (s *Store) Serialize(key string) (unlock func()) {
 }
 
 func (s *Store) Temp() (*os.File, error) {
-	return os.CreateTemp(s.path("tmp"), "fetch-*")
+	return os.CreateTemp(s.path("tmp"), tempPrefix+"*")
 }
 
 func (s *Store) Commit(tmp, digest string) error {
