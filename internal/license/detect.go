@@ -20,6 +20,10 @@ const (
 	HeaderScannerID = "spdx-header-scan"
 	HeaderVersion   = "1"
 	HeaderMarker    = "SPDX-License-Identifier:"
+
+	MaxFileHeaders   = 32
+	MaxModuleHeaders = 500
+	maxHeaderText    = 512
 )
 
 type Config struct {
@@ -127,8 +131,11 @@ type Header struct {
 	Valid      bool
 }
 
-func ScanHeaders(text []byte) []Header {
-	var out []Header
+func (h Header) Key() string {
+	return h.Raw + "\x00" + h.Expression
+}
+
+func ScanHeaders(text []byte) (out []Header, truncated bool) {
 	seen := make(map[string]bool)
 	for line := range bytes.SplitSeq(text, []byte("\n")) {
 		if !bytes.Contains(line, []byte(HeaderMarker)) {
@@ -142,11 +149,10 @@ func ScanHeaders(text []byte) []Header {
 		for _, suffix := range []string{"*/", "-->"} {
 			raw = strings.TrimSpace(strings.TrimSuffix(raw, suffix))
 		}
-		if raw == "" || seen[raw] {
+		if raw == "" {
 			continue
 		}
-		seen[raw] = true
-		h := Header{Raw: truncate(raw, 512)}
+		h := Header{Raw: truncate(raw, maxHeaderText)}
 		if expr, err := spdx.ParseExpression(raw); err == nil {
 			h.Expression = expr.Normalized
 			h.Licenses = expr.Licenses
@@ -154,9 +160,16 @@ func ScanHeaders(text []byte) []Header {
 			h.Compound = expr.Compound
 			h.Valid = len(expr.Unknown) == 0 || allReferences(expr.Unknown)
 		}
+		if seen[h.Key()] {
+			continue
+		}
+		if len(out) == MaxFileHeaders {
+			return out, true
+		}
+		seen[h.Key()] = true
 		out = append(out, h)
 	}
-	return out
+	return out, false
 }
 
 func allReferences(ids []string) bool {

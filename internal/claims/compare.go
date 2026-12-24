@@ -40,10 +40,15 @@ func Compare(list []evidence.Claim, unavailable []string) ([]evidence.Comparison
 			origins = append(origins, claim)
 		}
 	}
-	comparable := slices.Concat(detected, declared, asserted)
-	for i, a := range comparable {
-		for _, b := range comparable[i+1:] {
-			if a.Scope == b.Scope && a.Scope.Kind != evidence.ScopeArchiveFileSet {
+	scopes := make(map[evidence.Scope][]evidence.Claim)
+	for _, claim := range slices.Concat(detected, declared, asserted) {
+		if claim.Scope.Kind != evidence.ScopeArchiveFileSet {
+			scopes[claim.Scope] = append(scopes[claim.Scope], claim)
+		}
+	}
+	for _, list := range scopes {
+		for i, a := range list {
+			for _, b := range list[i+1:] {
 				c.sameScope(a, b)
 			}
 		}

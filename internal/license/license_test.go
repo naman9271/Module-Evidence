@@ -1,7 +1,9 @@
 package license
 
 import (
+	"fmt"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/naman9271/Module-Evidence/internal/testkit/texts"
@@ -65,7 +67,11 @@ func TestT23ScanHeaders(t *testing.T) {
 		"// SPDX-License-Identifier: Made-Up\n" +
 		"# SPDX-License-Identifier: ISC\n"
 	var got []string
-	for _, h := range ScanHeaders([]byte(text)) {
+	headers, truncated := ScanHeaders([]byte(text))
+	if truncated {
+		t.Error("a short list was cut")
+	}
+	for _, h := range headers {
 		if h.Valid {
 			got = append(got, h.Expression)
 		} else {
@@ -74,6 +80,20 @@ func TestT23ScanHeaders(t *testing.T) {
 	}
 	if want := []string{"MIT OR Apache-2.0", "BSD-3-Clause", "ISC", "MIT", "!Made-Up"}; !slices.Equal(got, want) {
 		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
+func TestScanHeadersIsBounded(t *testing.T) {
+	var many strings.Builder
+	for i := range 10 * MaxFileHeaders {
+		fmt.Fprintf(&many, "// SPDX-License-Identifier: x%d\n", i)
+	}
+	if headers, truncated := ScanHeaders([]byte(many.String())); len(headers) != MaxFileHeaders || !truncated || headers[0].Raw != "x0" {
+		t.Errorf("%d headers, truncated %v", len(headers), truncated)
+	}
+	same := "// SPDX-License-Identifier: " + strings.Repeat("?", maxHeaderText)
+	if headers, _ := ScanHeaders([]byte(same + "a\n" + same + "b\n")); len(headers) != 1 {
+		t.Errorf("%d headers with the same recorded text", len(headers))
 	}
 }
 
@@ -101,7 +121,11 @@ func FuzzScanHeaders(f *testing.F) {
 	f.Add([]byte("// SPDX-License-Identifier: MIT\n"))
 	f.Add([]byte("# SPDX-License-Identifier: (MIT OR ISC) AND x\r\n\xff"))
 	f.Fuzz(func(t *testing.T, data []byte) {
-		for _, h := range ScanHeaders(data) {
+		headers, _ := ScanHeaders(data)
+		if len(headers) > MaxFileHeaders {
+			t.Fatalf("%d headers", len(headers))
+		}
+		for _, h := range headers {
 			if h.Raw == "" || len(h.Raw) > 512 {
 				t.Fatalf("bad header %+v", h)
 			}

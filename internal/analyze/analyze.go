@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"slices"
 	"strings"
@@ -66,6 +67,7 @@ type builder struct {
 	cfgID   string
 	res     *Result
 	archive *archive.Contents
+	headed  int
 }
 
 func Module(ref identity.Ref) (evidence.Module, error) {
@@ -108,6 +110,9 @@ func Run(ctx context.Context, ref identity.Ref, in Inputs, limits archive.Limits
 func (b *builder) add(kind evidence.ArtifactKind, c evidence.Claim, err error) error {
 	if err != nil {
 		return err
+	}
+	if _, known := b.res.ClaimSource[c.ID]; known {
+		return nil
 	}
 	b.res.Claims = append(b.res.Claims, c)
 	b.res.ClaimSource[c.ID] = kind
@@ -363,13 +368,31 @@ func headerValue(h license.Header) evidence.ClaimValue {
 }
 
 func (b *builder) declarations(scope evidence.Scope, file *archive.Captured) error {
-	for _, h := range license.ScanHeaders(file.Data) {
+	headers, truncated := license.ScanHeaders(file.Data)
+	if room := license.MaxModuleHeaders - b.headed; len(headers) > room {
+		headers, truncated = headers[:room], true
+	}
+	if truncated {
+		b.tooManyDeclarations()
+	}
+	b.headed += len(headers)
+	for _, h := range headers {
 		c, err := evidence.NewClaim(b.module, evidence.PredicateLicenseDeclared, scope, headerValue(h), b.declarationSource(), file.SHA256)
 		if err := b.add(evidence.ArtifactZip, c, err); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func (b *builder) tooManyDeclarations() {
+	const code = "license_declarations_truncated"
+	if slices.Contains(b.res.Limitations, code) {
+		return
+	}
+	b.res.Incomplete = append(b.res.Incomplete, "license_declaration_limit_exceeded")
+	b.res.Limitations = append(b.res.Limitations, code)
+	b.diagnose(code, evidence.SeverityWarning, "more than %d different licence tags in one file or %d in the module; the rest was not recorded", license.MaxFileHeaders, license.MaxModuleHeaders)
 }
 
 func (b *builder) headers(context.Context, archive.Limits) error {
@@ -381,15 +404,25 @@ func (b *builder) headers(context.Context, archive.Limits) error {
 		files  []evidence.FileRef
 	}
 	groups := make(map[string]*group)
-	for name, file := range b.archive.Captured {
+	for _, name := range slices.Sorted(maps.Keys(b.archive.Captured)) {
 		if !license.IsHeaderSource(name) {
 			continue
 		}
-		for _, h := range license.ScanHeaders(file.Data) {
-			g := groups[h.Raw]
+		file := b.archive.Captured[name]
+		found, truncated := license.ScanHeaders(file.Data)
+		if truncated {
+			b.tooManyDeclarations()
+		}
+		for _, h := range found {
+			g := groups[h.Key()]
 			if g == nil {
+				if b.headed == license.MaxModuleHeaders {
+					b.tooManyDeclarations()
+					continue
+				}
+				b.headed++
 				g = &group{header: h}
-				groups[h.Raw] = g
+				groups[h.Key()] = g
 			}
 			g.files = append(g.files, evidence.FileRef{Path: name, Digest: file.SHA256})
 		}

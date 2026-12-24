@@ -178,7 +178,7 @@ func licenseEvidence(r *evidence.Report, zip evidence.Status) string {
 		return "incomplete"
 	}
 	for _, l := range r.Limitations {
-		if l == "license_candidates_truncated" || l == "license_file_oversized" {
+		if l == "license_candidates_truncated" || l == "license_declarations_truncated" || l == "license_file_oversized" {
 			return "incomplete"
 		}
 	}

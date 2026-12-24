@@ -2,6 +2,7 @@ package inspector_test
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -170,5 +171,40 @@ func TestLocalFiles(t *testing.T) {
 	}
 	if _, err := i.Inspect(t.Context(), inspector.Request{Path: m.Path, Version: m.Version, ZipFile: filepath.Join(dir, "none"), ModFile: mod}); err == nil {
 		t.Error("a missing file was accepted")
+	}
+}
+
+func declared(r *evidence.Report) []string {
+	var out []string
+	for _, c := range r.Claims {
+		if c.Predicate == evidence.PredicateLicenseDeclared {
+			out = append(out, c.Value.RawText)
+		}
+	}
+	return out
+}
+
+func TestLicenseTagsAreBounded(t *testing.T) {
+	tags := func(prefix string, n int) string {
+		var b strings.Builder
+		for i := range n {
+			fmt.Fprintf(&b, "// SPDX-License-Identifier: %s%d\n", prefix, i)
+		}
+		return b.String()
+	}
+	inOneFile, inManyFiles := small("one"), small("many")
+	inOneFile.Files["LICENSE"] += "\n" + tags("x", 5000)
+	for i := range 40 {
+		inManyFiles.Files[fmt.Sprintf("f%d.go", i)] = tags(fmt.Sprintf("y%d-", i), 30) + "package m\n"
+	}
+	for limit, m := range map[int]testkit.Module{32: inOneFile, 500: inManyFiles} {
+		srv := testkit.New(t, m)
+		r := capture.Run(t, capture.Inspector(t, srv.Config()), inspector.Request{Path: m.Path, Version: m.Version}).Report
+		if n := len(declared(r)); n != limit {
+			t.Errorf("%s: %d declarations, want %d", m.Path, n, limit)
+		}
+		if r.Run.Completion != evidence.Incomplete || !slices.Contains(r.Limitations, "license_declarations_truncated") || r.Assurance.LicenseEvidence != "incomplete" {
+			t.Errorf("%s: %+v %v %s", m.Path, r.Run.IncompleteCause, r.Limitations, r.Assurance.LicenseEvidence)
+		}
 	}
 }

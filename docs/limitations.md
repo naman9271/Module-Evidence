@@ -14,6 +14,7 @@ Reports, bundles and inventories carry these codes under `limitations`, `incompl
 | `version_metadata_not_collected` | Local files were used and no `.info` file was given |
 | `zip_not_analysed_limit_exceeded` | The zip is over a size limit, so nothing inside was read |
 | `license_candidates_truncated` | More candidate files than `max_candidates`; the rest was not read |
+| `license_declarations_truncated` | More than 32 different SPDX tags in one file, or 500 in the module. The rest was not recorded. |
 | `license_file_oversized` | A file over `max_file_bytes` was hashed but not matched |
 | `source_header_file_list_truncated` | The claim counts all files with this expression but lists only the first 500 |
 | `deps_dev_has_no_record` | deps.dev doesn't know the version |
@@ -53,6 +54,7 @@ These are made of a file and a reason, such as `zip_not_found` or `sumdb_timeout
 |---|---|
 | `zip_limit_exceeded` | The unpacked content is over a limit |
 | `license_candidate_limit_exceeded` | See `license_candidates_truncated` |
+| `license_declaration_limit_exceeded` | See `license_declarations_truncated` |
 | `deps_dev_malformed`, `lifecycle_unreadable` | The answer could not be understood |
 | `cache_entry_corrupt` | A cached file did not match its digest. It was fetched again or left out. |
 
