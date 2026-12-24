@@ -176,6 +176,33 @@ func TestMatchingIsExact(t *testing.T) {
 	}
 }
 
+func TestNameWithOtherLetterCaseIsNotMatched(t *testing.T) {
+	lower := capture.Fixture(t, "root-mit")
+	path, version := lower.Report.Module.Path, lower.Report.Module.Version
+	dir, base, _ := strings.Cut(path, "/")
+	purl := `","purl":"pkg:golang/` + path + `@` + version + `"}`
+	for name, c := range map[string]struct {
+		component string
+		matched   bool
+	}{
+		"same name":       {`{"type":"library","name":"` + path + purl, true},
+		"last element":    {`{"type":"library","name":"` + base + purl, true},
+		"group and name":  {`{"type":"library","group":"` + dir + `","name":"` + base + purl, true},
+		"other case":      {`{"type":"library","name":"` + strings.ToUpper(path[:1]) + path[1:] + purl, false},
+		"other last part": {`{"type":"library","name":"` + strings.ToUpper(base) + purl, false},
+		"other group":     {`{"type":"library","group":"` + strings.ToUpper(dir) + `","name":"` + base + purl, false},
+	} {
+		doc := `{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[` + c.component + `]}`
+		e, err := inspector.Enrich([]byte(doc), set(lower), inspector.EnrichOptions{SidecarOnly: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := len(e.Sidecar.Components) == 1; got != c.matched {
+			t.Errorf("%s: matched %v: %+v", name, got, e.Sidecar.UnmatchedComponents)
+		}
+	}
+}
+
 func TestRejectedEvidenceGivesNoHashes(t *testing.T) {
 	res := capture.Fixture(t, "log-mismatch")
 	e, err := inspector.Enrich([]byte(bomFor(res.Report)), set(res), inspector.EnrichOptions{})

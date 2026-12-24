@@ -23,6 +23,8 @@ var (
 	ErrSignedBOM      = errors.New("BOM is signed; writing evidence into it would break the signature")
 )
 
+const caseConflict = "component name and package url differ in letter case; Go module paths are case sensitive"
+
 type component struct {
 	node      *jsonx.Value
 	reference string
@@ -74,6 +76,9 @@ func (b *BOM) cyclonedxComponents(list *jsonx.Value) {
 		item := component{node: c, reference: c.GetString("bom-ref"), name: c.GetString("name"), version: c.GetString("version"), purl: c.GetString("purl")}
 		if item.reference == "" {
 			item.reference = fmt.Sprintf("component[%d] %s", i, item.name)
+		}
+		if group := c.GetString("group"); group != "" {
+			item.name = group + "/" + item.name
 		}
 		if licenses := c.Get("licenses"); licenses != nil {
 			for _, l := range licenses.Items {
@@ -156,11 +161,19 @@ func (m *matcher) find(c component) (r *Report, basis, reason string) {
 	if c.version != "" && p.Version != "" && c.version != p.Version {
 		return nil, "", "component version and package url version disagree"
 	}
-	if r := m.exact[identity.Ref{Path: p.Path, Version: p.Version}]; r != nil {
-		return r, "purl", ""
+	path, basis := p.Path, "purl"
+	if c.name != p.Path && strings.EqualFold(c.name, p.Path) {
+		switch {
+		case p.Path == strings.ToLower(p.Path):
+			path, basis = c.name, "name_and_version"
+		case c.name != strings.ToLower(c.name):
+			return nil, "", caseConflict
+		}
+	} else if n := len(p.Path) - len(c.name); n > 0 && p.Path[n-1] == '/' && p.Path[n:] != c.name && strings.EqualFold(p.Path[n:], c.name) {
+		return nil, "", caseConflict
 	}
-	if r := m.exact[identity.Ref{Path: c.name, Version: p.Version}]; r != nil && strings.EqualFold(c.name, p.Path) {
-		return r, "name_and_version", ""
+	if r := m.exact[identity.Ref{Path: path, Version: p.Version}]; r != nil {
+		return r, basis, ""
 	}
 	for _, candidate := range m.folded[strings.ToLower(p.Path)] {
 		if candidate.Report.Module.Version == p.Version {
