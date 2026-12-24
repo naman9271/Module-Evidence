@@ -1,0 +1,22 @@
+version: 1
+name: dependency-review
+verification:
+  require_complete_collection: true
+  fail_on_hash_mismatch: true
+  manifest_mismatch: review
+license:
+  unknown: review
+  same_scope_disagreement: review
+  missing_notice: report
+lifecycle:
+  retracted: fail
+  deprecated: review
+exceptions:
+  - match:
+      rule: license.unknown
+      module: example.test/legacy
+      version: v1.2.3
+    reason: custom terms were read by a person and recorded elsewhere
+    owner: dependency-reviewers
+    created: 2026-12-01
+    expires: 2027-06-30
