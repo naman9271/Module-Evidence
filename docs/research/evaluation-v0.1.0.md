@@ -69,7 +69,7 @@ Each claim names the digest of at least one file or answer. All digests of all c
 | Full bundle of the 40 reviewed modules (118.6 MB) replayed without network by builds with both Go versions | 40 of 40 reproduced, same output |
 | Claim IDs of both datasets computed again by a short Python script that follows only the [format description](../evidence-format/README.md#claim-ids) | 3,639 of 3,639 equal. 8 claims have text left out for publication and can't be computed. |
 
-All of this ran on one computer. A second computer and other systems are covered by CI once it runs.
+All of this ran on one computer. CI runs the tests on Linux, macOS and Windows, including a replay of the committed sample bundles, but not a rebuild of the datasets.
 
 ## Speed and memory
 
@@ -80,7 +80,7 @@ Intel i5-12450HX (12 threads), 11 GiB of memory, SSD, Linux 7.0, Go 1.27.5. This
 | Offline replay, zip of 0.86 MiB, 20 runs | under 1 s | median 31 ms, 95th percentile 52 ms |
 | Inspection with a filled cache, same module, 20 runs | under 2 s | median 37 ms, 95th percentile 43 ms |
 | 100 small modules from a local server (21.6 MiB) | under 512 MiB | 0.8 s, 128 MiB at the peak |
-| Replay of the 40 reviewed modules (118.6 MB) | | 4.8 s, 132 MiB |
+| Replay of the 40 reviewed modules (118.6 MB) | | 4.8 to 5.0 s, 139 MiB |
 | 300 modules from the public services, most files cached | | 3 min 42 s, about 130 MiB |
 
 Not included in the first three rows: the licence matcher needs about one second to start, once per run. A single `inspect` with a filled cache therefore takes a little over a second.

@@ -57,7 +57,7 @@ The attestation shows which workflow run built the file. It says nothing about t
 - [x] Tests for malicious zips, private paths and tampering
 - [x] Exit codes, output and examples tested
 - [ ] Installation with `go install ...@v0.1.0` tested (needs the tag)
-- [ ] CI green on all systems (needs a push; so far everything ran on Linux, and other systems were only compiled and vetted)
+- [x] CI green on Linux, macOS and Windows
 - [ ] Private vulnerability reporting switched on in the repository settings
 - [ ] Release files and checksums published
 
