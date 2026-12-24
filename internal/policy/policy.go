@@ -307,6 +307,10 @@ func applyExceptions(res *evidence.PolicyResult, findings []evidence.Finding, li
 			res.ExpiredExceptions = append(res.ExpiredExceptions, name)
 			continue
 		}
+		if !x.Started(now) {
+			res.UnusedExceptions = append(res.UnusedExceptions, name+", starts "+x.Created)
+			continue
+		}
 		used := false
 		for i := range findings {
 			f := &findings[i]

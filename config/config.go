@@ -415,6 +415,11 @@ func (e Exception) validate() error {
 	return nil
 }
 
+func (e Exception) Started(now time.Time) bool {
+	created, err := time.Parse(DateLayout, e.Created)
+	return err == nil && !now.UTC().Before(created.Add(-14*time.Hour))
+}
+
 func (e Exception) Expired(now time.Time) bool {
 	expires, err := time.Parse(DateLayout, e.Expires)
 	return err != nil || !now.UTC().Before(expires.AddDate(0, 0, 1))

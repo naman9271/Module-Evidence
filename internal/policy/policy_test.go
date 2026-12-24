@@ -91,6 +91,17 @@ func TestT48ExpiredException(t *testing.T) {
 	}
 }
 
+func TestExceptionFromTheFutureHasNoEffect(t *testing.T) {
+	reports := capture.Reports(t, "no-license")
+	cfg := config.Default()
+	cfg.License.Unknown = config.Fail
+	cfg.Exceptions = []config.Exception{exception(config.Match{Rule: policy.RuleLicenseUnknown, Module: reports[0].Module.Path}, "2026-01-31")}
+	early := evaluate(t, cfg, reports, policy.Options{Now: time.Date(2025, 11, 1, 0, 0, 0, 0, time.UTC)})
+	if early.Outcome != evidence.PolicyFail || early.Findings[0].State != evidence.FindingOpen || len(early.UnusedExceptions) != 1 {
+		t.Errorf("%+v", early)
+	}
+}
+
 func TestExceptionsAreNarrow(t *testing.T) {
 	reports := capture.Reports(t, "no-license")
 	for name, m := range map[string]config.Match{

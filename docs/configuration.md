@@ -128,7 +128,7 @@ exceptions:
 
 `reason`, `owner` and both dates are required. `version` and `scope` narrow a `match`; without a version it covers every version of the module, so prefer to name one. There are no wildcards.
 
-An accepted finding stays in the output with its reason. After the expiry date it counts again. Exceptions that match nothing are listed, so that you can remove them.
+An accepted finding stays in the output with its reason. The exception has no effect before its `created` date, and after the expiry date the finding counts again. Exceptions that match nothing are listed, so that you can remove them.
 
 A finding ID is made from the rule, the exact module version and the scope. It stays the same from run to run, and an update of the module gets a new one.
 
