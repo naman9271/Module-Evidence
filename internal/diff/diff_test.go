@@ -1,6 +1,7 @@
 package diff_test
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 	"time"
@@ -149,5 +150,26 @@ func TestModulesWithoutAReportAreCompared(t *testing.T) {
 	back := compareSides(t, diff.Side{Attempts: failed[:1]}, diff.Side{Reports: []*evidence.Report{a}})
 	if len(back.Changed) != 1 || !slices.Equal(back.Changed[0].Resolved, []string{"no report: internal_error"}) || len(back.Changed[0].NewUnresolved) != 1 {
 		t.Errorf("%+v", back)
+	}
+}
+
+func TestOrderOfTagsIsNotAChange(t *testing.T) {
+	var modules []testkit.Module
+	for n := range 8 {
+		modules = append(modules, testkit.Module{Path: path, Version: fmt.Sprintf("v1.%d.0", n), Files: map[string]string{
+			"go.mod": "module " + path + "\n", "LICENSE": texts.License("MIT"), "z.go": fmt.Sprintf("package m\n\nconst V = %d\n", n),
+			"x.go": "// SPDX-License-Identifier: MIT\npackage m\n", "y.go": "// SPDX-License-Identifier: ISC\npackage m\n",
+		}})
+	}
+	srv := testkit.New(t, modules...)
+	reports := make([]*evidence.Report, len(modules))
+	for n, m := range modules {
+		reports[n] = inspect(t, srv, m.Version, capture.Now, nil)
+	}
+	for n := range len(reports) - 1 {
+		d := compare(t, reports[n:n+1], reports[n+1:n+2])
+		if len(d.Changed) != 1 || len(d.Changed[0].Substantive) != 0 {
+			t.Errorf("%s: %+v", reports[n].Module.Version, d.Changed)
+		}
 	}
 }

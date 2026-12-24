@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/naman9271/Module-Evidence/evidence"
+	"github.com/naman9271/Module-Evidence/internal/jsonx"
 	"github.com/naman9271/Module-Evidence/internal/version"
 )
 
@@ -174,7 +175,15 @@ func index(r *evidence.Report, versionChanged bool) map[key]*entry {
 		}
 		out[k].values = append(out[k].values, value)
 	}
+	for _, e := range out {
+		slices.SortFunc(e.values, func(a, b evidence.ClaimValue) int { return strings.Compare(sortKey(a), sortKey(b)) })
+	}
 	return out
+}
+
+func sortKey(v evidence.ClaimValue) string {
+	data, _ := jsonx.CanonicalOf(v)
+	return string(data)
 }
 
 func comparable(c evidence.Claim, versionChanged bool) (evidence.ClaimValue, bool) {
