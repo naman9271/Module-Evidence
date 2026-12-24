@@ -6,6 +6,7 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -40,10 +41,33 @@ var (
 	rights []byte
 )
 
-var attribution = map[evidence.SourceKind]string{
-	evidence.SourceModuleProxy: "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed",
-	evidence.SourceChecksumDB:  "Go checksum database (sum.golang.org): hash comparison results",
-	evidence.SourceDepsDev:     "deps.dev API by Google, generated data under CC-BY 4.0; reformatted into claims",
+type origin struct {
+	host  string
+	text  string
+	other string
+}
+
+var origins = map[evidence.SourceKind]origin{
+	evidence.SourceModuleProxy: {
+		"proxy.golang.org", "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed",
+		"Another module proxy, not proxy.golang.org: hashes and facts derived from module files; the files themselves are not redistributed",
+	},
+	evidence.SourceChecksumDB: {
+		"sum.golang.org", "Go checksum database (sum.golang.org): hash comparison results",
+		"Another checksum database, not sum.golang.org: hash comparison results",
+	},
+	evidence.SourceDepsDev: {
+		"api.deps.dev", "deps.dev API by Google, generated data under CC-BY 4.0; reformatted into claims",
+		"Another server with the deps.dev API, not api.deps.dev: data reformatted into claims, terms not known",
+	},
+}
+
+func attribution(a evidence.Acquisition) string {
+	o := origins[a.Source]
+	if u, err := url.Parse(a.Endpoint); err != nil || u.Scheme != "https" || u.Host != o.host {
+		return o.other
+	}
+	return o.text
 }
 
 type Input struct {
@@ -91,10 +115,7 @@ func Build(in Input) (*Output, error) {
 	}
 	m.Counts, m.Quality = measure(records, claims)
 	m.CapturedFrom, m.CapturedTo = period(records)
-	for _, text := range attribution {
-		m.Attribution = append(m.Attribution, text)
-	}
-	slices.Sort(m.Attribution)
+	m.Attribution = attributions(records)
 	counts := map[string]int{RecordsFile: len(records), ClaimsFile: len(claims), CorrectionsFile: len(corrections)}
 	for _, name := range out.names() {
 		data := out.files[name]
@@ -110,6 +131,17 @@ func Build(in Input) (*Output, error) {
 	}
 	out.files[ChecksumsFile] = sums.Bytes()
 	return out, nil
+}
+
+func attributions(records []evidence.DatasetRecord) []string {
+	out := []string{}
+	for _, r := range records {
+		for _, s := range r.Sources {
+			out = append(out, s.Attribution)
+		}
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
 }
 
 func (o *Output) names() []string {
@@ -201,7 +233,7 @@ func transform(corpus *evidence.Corpus, reports []*evidence.Report, attempts []e
 
 func publishable(r *evidence.Report) error {
 	for _, a := range r.Acquisitions {
-		if attribution[a.Source] == "" {
+		if origins[a.Source].host == "" {
 			return fmt.Errorf("%w: %s was collected from %s, only public sources with known terms are allowed", ErrRights, r.Module, a.Source)
 		}
 	}
@@ -259,7 +291,7 @@ func record(m evidence.CorpusModule, r *evidence.Report) evidence.DatasetRecord 
 		}
 	}
 	for _, a := range r.Acquisitions {
-		rec.Sources = append(rec.Sources, evidence.DatasetSource{ID: string(a.Kind), Kind: a.Source, ObservedAt: a.ObservedAt, Attribution: attribution[a.Source]})
+		rec.Sources = append(rec.Sources, evidence.DatasetSource{ID: string(a.Kind), Kind: a.Source, ObservedAt: a.ObservedAt, Attribution: attribution(a)})
 	}
 	return rec
 }

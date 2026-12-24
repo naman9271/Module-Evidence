@@ -165,7 +165,7 @@ func (v *validation) checkRecords() error {
 			return fmt.Errorf("%s is not in the corpus with stratum %q", r.Module, r.Stratum)
 		}
 		for _, s := range r.Sources {
-			if attribution[s.Kind] == "" || s.Attribution != attribution[s.Kind] {
+			if o := origins[s.Kind]; o.host == "" || s.Attribution != o.text && s.Attribution != o.other {
 				return fmt.Errorf("source %s has no approved attribution", s.Kind)
 			}
 		}
@@ -240,6 +240,9 @@ func (v *validation) checkMeasures() error {
 	counts, quality := measure(v.records, v.claims)
 	if !reflect.DeepEqual(counts, v.manifest.Counts) || !reflect.DeepEqual(quality, v.manifest.Quality) {
 		return errors.New("counts or quality figures do not match the records")
+	}
+	if !slices.Equal(attributions(v.records), v.manifest.Attribution) {
+		return errors.New("the attribution does not match the sources of the records")
 	}
 	from, to := period(v.records)
 	if !from.Equal(v.manifest.CapturedFrom) || !to.Equal(v.manifest.CapturedTo) {

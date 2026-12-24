@@ -104,6 +104,26 @@ func TestT52RightsAreChecked(t *testing.T) {
 	}
 }
 
+func TestAttributionFollowsTheSource(t *testing.T) {
+	in := input(t, "root-mit")
+	_, out := write(t, in)
+	if !strings.Contains(strings.Join(out.Manifest.Attribution, "\n"), "not proxy.golang.org") {
+		t.Errorf("a test server is presented as the public mirror: %q", out.Manifest.Attribution)
+	}
+	hosts := map[evidence.SourceKind]string{
+		evidence.SourceModuleProxy: "https://proxy.golang.org/x", evidence.SourceChecksumDB: "https://sum.golang.org", evidence.SourceDepsDev: "https://api.deps.dev/x",
+	}
+	for i, a := range in.Reports[0].Acquisitions {
+		in.Reports[0].Acquisitions[i].Endpoint = hosts[a.Source]
+	}
+	_, out = write(t, in)
+	for _, text := range out.Manifest.Attribution {
+		if strings.Contains(text, "Another") {
+			t.Errorf("a public source is not named: %q", text)
+		}
+	}
+}
+
 func TestMissingEvidence(t *testing.T) {
 	in := input(t, "root-mit", "no-license")
 	in.Reports = in.Reports[:1]
@@ -200,9 +220,10 @@ func TestValidateFindsChanges(t *testing.T) {
 		"record removed":     {func(t *testing.T, dir string) { dropLine(t, filepath.Join(dir, dataset.RecordsFile)) }, true},
 		"record status":      {replace(dataset.RecordsFile, `"status":"complete"`, `"status":"incomplete"`), true},
 		"stratum":            {replace(dataset.RecordsFile, `"stratum":"test"`, `"stratum":"other"`), true},
-		"attribution":        {replace(dataset.RecordsFile, `"attribution":"Go module mirror`, `"attribution":"Someone`), true},
+		"attribution":        {replace(dataset.RecordsFile, `"attribution":"Another module proxy`, `"attribution":"Someone`), true},
 		"e-mail address":     {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "ask someone@example.org", 1)), true},
 		"path in a sentence": {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "open /home/someone/x: no such file", 1)), true},
+		"listed sources":     {replace(dataset.ManifestFile, "Another module proxy", "The best module proxy"), true},
 		"local path":         {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "/home/someone/x", 1)), true},
 		"access token":       {create(dataset.CorrectionsFile, strings.Replace(claim, "TEXT", "ghp_abcdefghijklmnopqrstuvwxyz", 1)), true},
 		"repeated id":        {create(dataset.CorrectionsFile, claim+claim), true},
