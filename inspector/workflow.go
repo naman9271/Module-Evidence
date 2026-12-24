@@ -52,7 +52,10 @@ func (s EvidenceSet) Reports() []*evidence.Report {
 }
 
 func Diff(before, after EvidenceSet) *evidence.Diff {
-	return diff.Compare(diff.Side{Digest: before.Digest, Reports: before.Reports()}, diff.Side{Digest: after.Digest, Reports: after.Reports()})
+	return diff.Compare(
+		diff.Side{Digest: before.Digest, Reports: before.Reports(), Attempts: before.Attempts},
+		diff.Side{Digest: after.Digest, Reports: after.Reports(), Attempts: after.Attempts},
+	)
 }
 
 type PolicyOptions struct {

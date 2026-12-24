@@ -28,8 +28,14 @@ func inspect(t *testing.T, srv *testkit.Server, version string, now time.Time, t
 
 func compare(t *testing.T, a, b []*evidence.Report) *evidence.Diff {
 	t.Helper()
+	return compareSides(t, diff.Side{Reports: a}, diff.Side{Reports: b})
+}
+
+func compareSides(t *testing.T, a, b diff.Side) *evidence.Diff {
+	t.Helper()
 	digest := "sha256:" + "0000000000000000000000000000000000000000000000000000000000000000"
-	d := diff.Compare(diff.Side{Digest: digest, Reports: a}, diff.Side{Digest: digest, Reports: b})
+	a.Digest, b.Digest = digest, digest
+	d := diff.Compare(a, b)
 	data, err := evidence.Encode(d)
 	if err != nil {
 		t.Fatal(err)
@@ -118,5 +124,30 @@ func TestAddedAndRemovedModules(t *testing.T) {
 	}
 	if empty := compare(t, nil, []*evidence.Report{a}); len(empty.Added) != 1 {
 		t.Errorf("%+v", empty)
+	}
+}
+
+func TestModulesWithoutAReportAreCompared(t *testing.T) {
+	srv := server(t)
+	a := inspect(t, srv, "v1.2.0", capture.Now, nil)
+	failed := []evidence.Attempt{
+		{Path: path, Version: "v1.2.0", Status: evidence.Incomplete, Reason: "internal_error"},
+		{Path: "example.org/new", Version: "v1.0.0", Status: evidence.Incomplete, Reason: "replaced by a local directory"},
+	}
+	d := compareSides(t, diff.Side{Reports: []*evidence.Report{a}}, diff.Side{Attempts: failed})
+	if len(d.Removed) != 0 || !slices.Equal(d.Added, []string{"example.org/new@v1.0.0"}) || len(d.Changed) != 1 || !d.Summary.Substantive {
+		t.Fatalf("%+v", d)
+	}
+	m := d.Changed[0]
+	if !slices.Equal(m.NewUnresolved, []string{"no report: internal_error"}) || len(m.Resolved)+len(m.Substantive) != 0 ||
+		len(m.Assurance) != 1 || m.Assurance[0] != (evidence.FieldChange{Field: "completion", Before: "complete", After: "incomplete"}) {
+		t.Errorf("%+v", m)
+	}
+	if same := compareSides(t, diff.Side{Attempts: failed}, diff.Side{Attempts: failed}); same.Unchanged != 2 || same.Summary.Substantive {
+		t.Errorf("%+v", same)
+	}
+	back := compareSides(t, diff.Side{Attempts: failed[:1]}, diff.Side{Reports: []*evidence.Report{a}})
+	if len(back.Changed) != 1 || !slices.Equal(back.Changed[0].Resolved, []string{"no report: internal_error"}) || len(back.Changed[0].NewUnresolved) != 1 {
+		t.Errorf("%+v", back)
 	}
 }

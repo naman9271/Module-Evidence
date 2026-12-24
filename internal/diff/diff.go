@@ -1,6 +1,7 @@
 package diff
 
 import (
+	"cmp"
 	"fmt"
 	"reflect"
 	"slices"
@@ -12,8 +13,40 @@ import (
 )
 
 type Side struct {
-	Digest  string
-	Reports []*evidence.Report
+	Digest   string
+	Reports  []*evidence.Report
+	Attempts []evidence.Attempt
+}
+
+type item struct {
+	*evidence.Report
+	missing string
+}
+
+func (s Side) items() []item {
+	out := make([]item, 0, len(s.Reports)+len(s.Attempts))
+	known := make(map[string]bool)
+	for _, r := range s.Reports {
+		out = append(out, item{Report: r})
+		known[label(r.Module.Path, r.Module.Version)] = true
+	}
+	for _, a := range s.Attempts {
+		name := label(a.Path, a.Version)
+		if a.ReportDigest != "" || a.Path == "" || known[name] {
+			continue
+		}
+		known[name] = true
+		r := &evidence.Report{Module: evidence.Module{Path: a.Path, Version: a.Version}, Run: evidence.Run{Completion: a.Status}}
+		out = append(out, item{Report: r, missing: "no report: " + cmp.Or(a.Reason, "no reason was recorded")})
+	}
+	return out
+}
+
+func label(path, version string) string {
+	if version == "" {
+		return path
+	}
+	return path + "@" + version
 }
 
 func Compare(before, after Side) *evidence.Diff {
@@ -22,7 +55,7 @@ func Compare(before, after Side) *evidence.Diff {
 		Before: before.Digest, After: after.Digest,
 		Added: []string{}, Removed: []string{}, Changed: []evidence.ModuleDiff{}, PolicyChanges: policyChanges(before.Reports, after.Reports),
 	}
-	old, cur := group(before.Reports), group(after.Reports)
+	old, cur := group(before.items()), group(after.items())
 	paths := make([]string, 0, len(old)+len(cur))
 	for p := range old {
 		paths = append(paths, p)
@@ -44,54 +77,57 @@ func Compare(before, after Side) *evidence.Diff {
 	return d
 }
 
-func group(reports []*evidence.Report) map[string][]*evidence.Report {
-	out := make(map[string][]*evidence.Report)
-	for _, r := range reports {
+func group(items []item) map[string][]item {
+	out := make(map[string][]item)
+	for _, r := range items {
 		out[r.Module.Path] = append(out[r.Module.Path], r)
 	}
 	for _, list := range out {
-		slices.SortFunc(list, func(a, b *evidence.Report) int { return strings.Compare(a.Module.Version, b.Module.Version) })
+		slices.SortFunc(list, func(a, b item) int { return strings.Compare(a.Module.Version, b.Module.Version) })
 	}
 	return out
 }
 
-func addPath(d *evidence.Diff, old, cur []*evidence.Report) {
+func addPath(d *evidence.Diff, old, cur []item) {
 	if len(old) == 1 && len(cur) == 1 {
 		addPair(d, old[0], cur[0])
 		return
 	}
 	for _, a := range old {
-		if b := find(cur, a.Module.Version); b != nil {
-			addPair(d, a, b)
+		if n := find(cur, a.Module.Version); n >= 0 {
+			addPair(d, a, cur[n])
 		} else {
-			d.Removed = append(d.Removed, a.Module.String())
+			d.Removed = append(d.Removed, label(a.Module.Path, a.Module.Version))
 		}
 	}
 	for _, b := range cur {
-		if find(old, b.Module.Version) == nil {
-			d.Added = append(d.Added, b.Module.String())
+		if find(old, b.Module.Version) < 0 {
+			d.Added = append(d.Added, label(b.Module.Path, b.Module.Version))
 		}
 	}
 }
 
-func find(list []*evidence.Report, version string) *evidence.Report {
-	for _, r := range list {
-		if r.Module.Version == version {
-			return r
-		}
-	}
-	return nil
+func find(list []item, version string) int {
+	return slices.IndexFunc(list, func(r item) bool { return r.Module.Version == version })
 }
 
-func addPair(d *evidence.Diff, a, b *evidence.Report) {
+func addPair(d *evidence.Diff, before, after item) {
+	a, b := before.Report, after.Report
 	m := evidence.ModuleDiff{
 		Path: a.Module.Path, BeforeVersion: a.Module.Version, AfterVersion: b.Module.Version, VersionChanged: a.Module.Version != b.Module.Version,
-		Substantive: []evidence.ClaimChange{}, Assurance: assuranceChanges(a, b), Observational: observational(a, b),
+		Substantive: []evidence.ClaimChange{}, Observational: []evidence.FieldChange{},
 	}
-	m.Substantive = append(m.Substantive, claimChanges(a, b, m.VersionChanged)...)
-	was, is := unresolved(a), unresolved(b)
-	m.NewUnresolved = minus(is, was)
-	m.Resolved = minus(was, is)
+	was, is := before.unresolved(), after.unresolved()
+	m.NewUnresolved, m.Resolved = minus(is, was), minus(was, is)
+	if before.missing+after.missing == "" {
+		m.Assurance, m.Observational = assuranceChanges(a, b), observational(a, b)
+		m.Substantive = append(m.Substantive, claimChanges(a, b, m.VersionChanged)...)
+	} else {
+		m.Assurance = changes([][3]string{{"completion", string(a.Run.Completion), string(b.Run.Completion)}})
+	}
+	if after.missing != "" && before.missing == "" {
+		m.Resolved = []string{}
+	}
 	if !m.VersionChanged && len(m.Substantive)+len(m.Assurance)+len(m.NewUnresolved)+len(m.Resolved)+len(m.Observational) == 0 {
 		d.Unchanged++
 		return
@@ -290,6 +326,13 @@ func treeSize(r *evidence.Report) string {
 		}
 	}
 	return ""
+}
+
+func (i item) unresolved() []string {
+	if i.missing != "" {
+		return []string{i.missing}
+	}
+	return unresolved(i.Report)
 }
 
 func unresolved(r *evidence.Report) []string {

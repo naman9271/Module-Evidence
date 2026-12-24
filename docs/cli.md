@@ -121,7 +121,7 @@ Collects evidence for many modules into one bundle. Failures are listed in the b
 moduleevidence diff BEFORE AFTER [--exit-code]
 ```
 
-Compares two bundles or reports. Changes in claims are listed apart from observations that differ between any two runs. With `--exit-code` the command exits with 3 if there are real changes.
+Compares two bundles or reports. Changes in claims are listed apart from observations that differ between any two runs. A module that a bundle lists without a report is compared too, so it is never shown as removed. With `--exit-code` the command exits with 3 if there are real changes.
 
 ## policy check
 
