@@ -2,6 +2,7 @@ package license
 
 import (
 	"bytes"
+	"fmt"
 	"math"
 	"regexp"
 	"slices"
@@ -24,6 +25,12 @@ const (
 	MaxFileHeaders   = 32
 	MaxModuleHeaders = 500
 	maxHeaderText    = 512
+
+	MinCoveragePercent = 1
+	MaxCoveragePercent = 100
+	MinFileBytes       = 1 << 10
+	MaxFileBytes       = 16 << 20
+	MaxCandidateFiles  = 10_000
 )
 
 type Config struct {
@@ -65,6 +72,21 @@ func (c Config) Supported() bool {
 	return c.Detector == d.Detector && c.DetectorVersion == d.DetectorVersion &&
 		c.CandidateRulesVersion == d.CandidateRulesVersion && c.HeaderScanVersion == d.HeaderScanVersion &&
 		c.SPDXListVersion == d.SPDXListVersion
+}
+
+func (c Config) CheckLimits() error {
+	d := DefaultConfig()
+	switch {
+	case c.MinCoverageBP < MinCoveragePercent*100 || c.MinCoverageBP > MaxCoveragePercent*100:
+		return fmt.Errorf("min_coverage_bp is %d", c.MinCoverageBP)
+	case c.MaxFileBytes < MinFileBytes || c.MaxFileBytes > MaxFileBytes:
+		return fmt.Errorf("max_file_bytes is %d", c.MaxFileBytes)
+	case c.MaxCandidates < 1 || c.MaxCandidates > MaxCandidateFiles:
+		return fmt.Errorf("max_candidates is %d", c.MaxCandidates)
+	case c.MaxHeaderFiles != d.MaxHeaderFiles || c.HeaderBytes != d.HeaderBytes:
+		return fmt.Errorf("max_header_files is %d and header_bytes is %d", c.MaxHeaderFiles, c.HeaderBytes)
+	}
+	return nil
 }
 
 type Determination string

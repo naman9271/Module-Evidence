@@ -113,6 +113,11 @@ func verifyReport(ctx context.Context, b *Bundle, in Input, opts VerifyOptions) 
 		rv.Replay = evidence.ReplayMismatch
 		return rv, nil
 	}
+	if err := cfg.CheckLimits(); err != nil {
+		rv.Problems = append(rv.Problems, "the recorded detector limits are outside the allowed range: "+err.Error())
+		rv.Replay = evidence.ReplayMismatch
+		return rv, nil
+	}
 	inputs, ok, err := gather(b, r)
 	if err != nil {
 		return rv, err

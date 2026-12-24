@@ -18,6 +18,7 @@ import (
 	"github.com/naman9271/Module-Evidence/inspector"
 	"github.com/naman9271/Module-Evidence/internal/bundle"
 	"github.com/naman9271/Module-Evidence/internal/jsonx"
+	"github.com/naman9271/Module-Evidence/internal/license"
 	"github.com/naman9271/Module-Evidence/internal/testkit"
 	"github.com/naman9271/Module-Evidence/internal/testkit/capture"
 )
@@ -287,6 +288,8 @@ func TestT32ReplayChecksTheWholeReport(t *testing.T) {
 				}
 			}
 		}},
+		"no threshold":       {nil, func(r *evidence.Report) { setDetector(t, r, func(d *evidence.Detector) { d.MinCoverageBP = 0 }) }},
+		"no file size limit": {nil, func(r *evidence.Report) { setDetector(t, r, func(d *evidence.Detector) { d.MaxFileBytes = 1 << 40 }) }},
 	} {
 		s := create(t, "root-mit", evidence.ProfileFull, c.tune)
 		if v, err := verify(t, s, s.path, true); err != nil || !v.Passed || v.AchievedLevel != evidence.L2 {
@@ -300,6 +303,21 @@ func TestT32ReplayChecksTheWholeReport(t *testing.T) {
 			t.Errorf("%s was accepted: %+v %v", name, v, err)
 		}
 	}
+}
+
+func setDetector(t *testing.T, r *evidence.Report, change func(*evidence.Detector)) {
+	t.Helper()
+	d := &r.Run.Detector
+	change(d)
+	id, err := license.Config{
+		Detector: d.ID, DetectorVersion: d.Version, CandidateRulesVersion: d.CandidateRulesVersion, HeaderScanVersion: d.HeaderScanVersion,
+		SPDXListVersion: d.SPDXListVersion, MinCoverageBP: d.MinCoverageBP, MaxFileBytes: d.MaxFileBytes, MaxCandidates: d.MaxCandidates,
+		SourceHeaders: d.SourceHeaders, MaxHeaderFiles: d.MaxHeaderFiles, HeaderBytes: d.HeaderBytes,
+	}.Digest()
+	if err != nil {
+		t.Fatal(err)
+	}
+	d.ConfigDigest = id
 }
 
 func TestT33MalformedBundles(t *testing.T) {

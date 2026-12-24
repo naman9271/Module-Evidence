@@ -327,9 +327,9 @@ func (c Config) checkLimits() error {
 			"cache_bytes":            {l.CacheBytes, 1 << 20, 1 << 50},
 		}),
 		within("license", map[string][3]int64{
-			"min_coverage_percent": {int64(c.License.MinCoveragePercent), 1, 100},
-			"max_file_bytes":       {c.License.MaxFileBytes, 1 << 10, 16 << 20},
-			"max_candidates":       {int64(c.License.MaxCandidates), 1, 10_000},
+			"min_coverage_percent": {int64(c.License.MinCoveragePercent), license.MinCoveragePercent, license.MaxCoveragePercent},
+			"max_file_bytes":       {c.License.MaxFileBytes, license.MinFileBytes, license.MaxFileBytes},
+			"max_candidates":       {int64(c.License.MaxCandidates), 1, license.MaxCandidateFiles},
 		}),
 	)
 }
