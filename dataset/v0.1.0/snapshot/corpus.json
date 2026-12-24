@@ -1,0 +1,1509 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "corpus",
+  "name": "moduleevidence-go-snapshot",
+  "version": "0.1.0",
+  "selection_method": "Uniform sample without replacement of 300 from a population of 1693 module versions: the union of the require directives in the go.mod files of github.com/cli/cli/v2@v2.108.0, github.com/gohugoio/hugo@v0.173.0, github.com/prometheus/prometheus@v0.317.0, helm.sh/helm/v4@v4.3.3, github.com/traefik/traefik/v3@v3.8.3, github.com/caddyserver/caddy/v2@v2.11.9, github.com/hashicorp/terraform@v1.17.3, github.com/golangci/golangci-lint/v2@v2.16.0, github.com/anchore/syft@v1.58.0, github.com/grafana/k6@v1.8.3, github.com/restic/restic@v0.20.0. The population is ordered by SHA-256 of \"moduleevidence-snapshot-2026-12\", a NUL byte and module@version, and the first 300 are taken. SHA-256 of the sorted population: sha256:1d31eefe72baf53a0f8bdb396bc0b3d46ca16e7d667ee84b86a428da1753de2f. Module versions listed in reviewed-v0.1.0.json are left out of the population.",
+  "modules": [
+    {
+      "path": "cel.dev/cel-go",
+      "version": "v0.32.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "charm.land/glamour/v2",
+      "version": "v2.0.2-0.20261015065741-010543cac1a0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "cloud.google.com/go/compute/metadata",
+      "version": "v0.9.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "cloud.google.com/go/monitoring",
+      "version": "v1.24.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "cloud.google.com/go/storage",
+      "version": "v1.57.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "dev.gaijin.team/go/exhaustruct/v4",
+      "version": "v4.0.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "dev.gaijin.team/go/exhaustruct/v5",
+      "version": "v5.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Antonboom/errname",
+      "version": "v1.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Azure/azure-sdk-for-go/sdk/internal",
+      "version": "v1.11.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9",
+      "version": "v9.0.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
+      "version": "v1.6.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
+      "version": "v1.8.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Azure/go-ansiterm",
+      "version": "v0.0.0-20261006220739-8c912ac31dd4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/BurntSushi/locker",
+      "version": "v0.0.0-20171006230638-a6e239ea1c69",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/BurntSushi/toml",
+      "version": "v1.6.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Code-Hex/go-generics-cache",
+      "version": "v1.5.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+      "version": "v1.33.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+      "version": "v1.35.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping",
+      "version": "v0.57.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/HdrHistogram/hdrhistogram-go",
+      "version": "v1.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Masterminds/sprig/v3",
+      "version": "v3.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/MirrexOne/unqueryvet",
+      "version": "v1.5.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Myra-Security-GmbH/signature",
+      "version": "v1.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/Netflix/go-expect",
+      "version": "v0.0.0-20220104043353-73e0943537d2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/ProtonMail/go-crypto",
+      "version": "v1.4.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/adrg/xdg",
+      "version": "v0.5.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/alexkohler/nakedret/v2",
+      "version": "v2.0.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/alexkohler/prealloc",
+      "version": "v1.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/alibabacloud-go/tea-utils/v2",
+      "version": "v2.0.9",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aliyun/aliyun-oss-go-sdk",
+      "version": "v2.2.7+incompatible",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/anchore/go-lzo",
+      "version": "v0.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/anchore/go-macholibre",
+      "version": "v0.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/anchore/go-struct-converter",
+      "version": "v0.2.0-rc2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/apache/arrow-go/v18",
+      "version": "v18.7.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/atotto/clipboard",
+      "version": "v0.1.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/config",
+      "version": "v1.32.12",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/config",
+      "version": "v1.32.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+      "version": "v1.20.12",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "version": "v1.5.13",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "version": "v2.7.22",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/internal/v4a",
+      "version": "v1.5.12",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/ecs",
+      "version": "v1.106.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/elasticache",
+      "version": "v1.66.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/iam",
+      "version": "v1.53.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery",
+      "version": "v1.11.20",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/kafka",
+      "version": "v1.66.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/s3",
+      "version": "v1.114.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/s3",
+      "version": "v1.97.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/signin",
+      "version": "v1.14.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "version": "v1.41.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "version": "v1.52.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/smithy-go",
+      "version": "v1.28.10",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aws/smithy-go",
+      "version": "v1.28.9",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/aziontech/azionapi-go-sdk",
+      "version": "v0.148.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bahlo/generic-list-go",
+      "version": "v0.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bep/clocks",
+      "version": "v0.5.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bep/goportabletext",
+      "version": "v0.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bep/helpers",
+      "version": "v0.12.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bgentry/speakeasy",
+      "version": "v0.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bits-and-blooms/bitset",
+      "version": "v1.24.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/blizzy78/varnamelen",
+      "version": "v0.8.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bodgit/plumbing",
+      "version": "v1.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/bodgit/tsig",
+      "version": "v1.3.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/boombuler/barcode",
+      "version": "v1.0.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/buger/jsonparser",
+      "version": "v1.6.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/cenkalti/backoff/v4",
+      "version": "v4.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/charmbracelet/x/ansi",
+      "version": "v0.11.8",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/charmbracelet/x/exp/ordered",
+      "version": "v0.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/charmbracelet/x/termios",
+      "version": "v0.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/cli/browser",
+      "version": "v1.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/cli/safeexec",
+      "version": "v1.0.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/cloudflare/circl",
+      "version": "v1.6.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/containerd/cgroups/v3",
+      "version": "v3.1.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/containerd/containerd/api",
+      "version": "v1.12.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/containerd/errdefs/pkg",
+      "version": "v0.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/containerd/platforms",
+      "version": "v1.0.0-rc.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/curioswitch/go-reassign",
+      "version": "v0.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/davecgh/go-spew",
+      "version": "v1.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/deepmap/oapi-codegen",
+      "version": "v1.10.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/digitalocean/godo",
+      "version": "v1.247.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/digitorus/pkcs7",
+      "version": "v0.0.0-20260914070511-d678ea5ea03f",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/dlclark/regexp2/v2",
+      "version": "v2.8.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/docker/docker-credential-helpers",
+      "version": "v0.9.13",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/docker/docker-credential-helpers",
+      "version": "v0.9.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/docker/docker-credential-helpers",
+      "version": "v0.9.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/docker/go-units",
+      "version": "v0.5.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/dsnet/compress",
+      "version": "v0.0.2-0.20230904184137-39efe44ab707",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/dunglas/httpsfv",
+      "version": "v1.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/edsrzf/mmap-go",
+      "version": "v1.2.1-0.20241212181136-fad1cd13edbd",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/erikgeiser/coninput",
+      "version": "v0.0.0-20211004153227-1c3628e74d0f",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/github/go-spdx/v2",
+      "version": "v2.8.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-acme/huaweicloudv3dns",
+      "version": "v0.1.225",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-acme/tencentedgdeone",
+      "version": "v1.3.186",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-chi/chi/v5",
+      "version": "v5.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-errors/errors",
+      "version": "v1.5.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-git/gcfg",
+      "version": "v1.5.1-0.20230307220236-3a3c6141e376",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.9",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/jsonpointer",
+      "version": "v0.22.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/jsonpointer",
+      "version": "v1.0.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/spec",
+      "version": "v1.0.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/conv",
+      "version": "v0.29.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/fileutils",
+      "version": "v0.27.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/jsonname",
+      "version": "v0.25.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/jsonutils",
+      "version": "v0.27.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/jsonutils",
+      "version": "v0.29.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/loading",
+      "version": "v0.29.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/netutils",
+      "version": "v0.29.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/stringutils",
+      "version": "v0.29.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-openapi/swag/stringutils",
+      "version": "v0.29.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-resty/resty/v2",
+      "version": "v2.17.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-sourcemap/sourcemap",
+      "version": "v2.1.4+incompatible",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-toolsmith/astcast",
+      "version": "v1.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-toolsmith/astfmt",
+      "version": "v1.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/go-viper/mapstructure/v2",
+      "version": "v2.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/godbus/dbus/v5",
+      "version": "v5.2.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gofrs/flock",
+      "version": "v0.13.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gofrs/uuid",
+      "version": "v4.0.0+incompatible",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gohugoio/gift",
+      "version": "v0.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gohugoio/go-i18n/v2",
+      "version": "v2.1.3-0.20251018145728-cfcc22d823c6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gohugoio/go-radix",
+      "version": "v1.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/golang-jwt/jwt/v4",
+      "version": "v4.5.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/golang/groupcache",
+      "version": "v0.0.0-20210331224755-41bb18bfe9da",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/golang/protobuf",
+      "version": "v1.5.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/golang/snappy",
+      "version": "v1.0.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/google/gnostic-models",
+      "version": "v0.7.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/google/go-tpm",
+      "version": "v0.9.8",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/google/s2a-go",
+      "version": "v0.1.11",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/google/s2a-go",
+      "version": "v0.1.9",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/googleapis/enterprise-certificate-proxy",
+      "version": "v0.3.14",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/googleapis/gax-go/v2",
+      "version": "v2.21.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gostaticanalysis/comment",
+      "version": "v1.5.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gosuri/uitable",
+      "version": "v0.0.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/grafana/k6-cloud-openapi-client-go",
+      "version": "v0.0.0-20260106090513-285631296b5d",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/grafana/sobek",
+      "version": "v0.0.0-20261105103427-a5b602015248",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/grafana/xk6-dashboard-assets",
+      "version": "v0.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/grafana/xk6-redis",
+      "version": "v0.3.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/gravitational/trace",
+      "version": "v1.5.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "version": "v2.29.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/h2non/parth",
+      "version": "v0.0.0-20190131123155-b4df798d6542",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/aws-sdk-go-base/v2",
+      "version": "v2.0.0-beta.74",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/consul/api",
+      "version": "v1.35.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/go-metrics",
+      "version": "v0.5.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/go-metrics",
+      "version": "v0.6.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/go-sockaddr",
+      "version": "v1.0.7",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/golang-lru/arc/v2",
+      "version": "v2.0.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/terraform-plugin-go",
+      "version": "v0.26.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/terraform/internal/backend/remote-state/gcs",
+      "version": "v0.0.0-00010101000000-000000000000",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/terraform/internal/backend/remote-state/kubernetes",
+      "version": "v0.0.0-00010101000000-000000000000",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/hashicorp/terraform/internal/legacy",
+      "version": "v0.0.0-00010101000000-000000000000",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/http-wasm/http-wasm-host-go",
+      "version": "v0.7.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/huandu/xstrings",
+      "version": "v1.6.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/inconshreveable/mousetrap",
+      "version": "v1.1.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/jackofallops/giovanni",
+      "version": "v0.28.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/jgautheron/goconst",
+      "version": "v1.11.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/jhump/protoreflect",
+      "version": "v1.18.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/jinzhu/copier",
+      "version": "v0.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/kkHAIKE/contextcheck",
+      "version": "v1.1.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/lasiar/canonicalheader",
+      "version": "v1.1.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/ldez/grignotin",
+      "version": "v0.10.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/leonklingele/grouper",
+      "version": "v1.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/libdns/libdns",
+      "version": "v1.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/magiconair/properties",
+      "version": "v1.8.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/makeworld-the-better-one/dither/v2",
+      "version": "v2.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/manuelarte/embeddedstructfieldcheck",
+      "version": "v0.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/maratori/testableexamples",
+      "version": "v1.0.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/marekm4/color-extractor",
+      "version": "v1.2.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/maxatome/go-testdeep",
+      "version": "v1.14.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mccutchen/go-httpbin/v2",
+      "version": "v2.20.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mholt/acmez/v3",
+      "version": "v3.1.7",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mholt/archives",
+      "version": "v0.1.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/microsoft/kiota-serialization-json-go",
+      "version": "v1.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/minio/md5-simd",
+      "version": "v1.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mitchellh/colorstring",
+      "version": "v0.0.0-20190213212951-d06e56a500db",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mitchellh/go-linereader",
+      "version": "v0.0.0-20190213213312-1b945b3263eb",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mitchellh/go-ps",
+      "version": "v1.0.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mitchellh/gox",
+      "version": "v1.0.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mitchellh/mapstructure",
+      "version": "v1.5.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/moby/docker-image-spec",
+      "version": "v1.3.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/moby/locker",
+      "version": "v1.0.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/moby/moby/client",
+      "version": "v0.6.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/moby/sys/sequential",
+      "version": "v0.7.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/modern-go/concurrent",
+      "version": "v0.0.0-20180306012644-bacd9c7ef1dd",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/moricho/tparallel",
+      "version": "v0.3.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/mstoykov/envconfig",
+      "version": "v1.5.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/muesli/reflow",
+      "version": "v0.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/niklasfasching/go-org",
+      "version": "v1.9.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/nishanths/predeclared",
+      "version": "v0.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/nrdcg/namesilo",
+      "version": "v0.5.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/nrdcg/oci-go-sdk/common/v1065",
+      "version": "v1065.131.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/oklog/ulid/v2",
+      "version": "v2.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/onsi/ginkgo",
+      "version": "v1.16.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/onsi/gomega",
+      "version": "v1.42.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics",
+      "version": "v0.166.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor",
+      "version": "v0.166.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/opencontainers/image-spec",
+      "version": "v1.1.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/opentracing/opentracing-go",
+      "version": "v1.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/outscale/osc-sdk-go/v2",
+      "version": "v2.36.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/pb33f/go-yaml",
+      "version": "v0.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/pb33f/jsonschema/v6",
+      "version": "v6.0.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/pelletier/go-toml",
+      "version": "v1.9.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/pquerna/cachecontrol",
+      "version": "v0.0.0-20180517163645-1555304b9b35",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/prometheus/client_golang",
+      "version": "v1.24.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/prometheus/client_model",
+      "version": "v0.2.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/prometheus/common",
+      "version": "v0.70.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/prometheus/procfs",
+      "version": "v0.7.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/quasilyte/regex/syntax",
+      "version": "v0.0.0-20210819130434-b3f0c404a727",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/quasilyte/stdinfo",
+      "version": "v0.0.0-20220114132959-f7386bf02567",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/quic-go/quic-go",
+      "version": "v0.63.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/quic-go/quic-go",
+      "version": "v0.66.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/r3labs/sse/v2",
+      "version": "v2.10.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/redis/go-redis/extra/rediscmd/v9",
+      "version": "v9.0.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/redis/go-redis/extra/redisotel/v9",
+      "version": "v9.0.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/remyoudompheng/bigfft",
+      "version": "v0.0.0-20230129092748-24d4a6f8daec",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/rogpeppe/go-internal",
+      "version": "v1.14.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/rust-secure-code/go-rustaudit",
+      "version": "v0.0.0-20250226111315-e20ec32e963c",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/samber/lo",
+      "version": "v1.53.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/samber/slog-common",
+      "version": "v0.21.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sergi/go-diff",
+      "version": "v1.4.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/shibumi/go-pathspec",
+      "version": "v1.3.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/shopspring/decimal",
+      "version": "v1.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/shurcooL/githubv4",
+      "version": "v0.0.0-20240727222349-48295856cce7",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sigstore/protobuf-specs",
+      "version": "v0.5.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sigstore/rekor",
+      "version": "v1.6.6",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sigstore/sigstore",
+      "version": "v1.10.11",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sigstore/timestamp-authority/v2",
+      "version": "v2.2.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sirupsen/logrus",
+      "version": "v1.9.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sirupsen/logrus",
+      "version": "v1.9.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/smallstep/cli-utils",
+      "version": "v0.12.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/smallstep/linkedca",
+      "version": "v0.26.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/softlayer/xmlrpc",
+      "version": "v0.0.0-20200409220501-5f089df7cb7e",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/sony/gobreaker/v2",
+      "version": "v2.4.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/spdx/tools-golang",
+      "version": "v0.6.0-rc4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/stbenjam/no-sprintf-host-port",
+      "version": "v0.3.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/stealthrocket/wazergo",
+      "version": "v0.19.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/stvp/go-udp-testing",
+      "version": "v0.0.0-20201019212854-469649b16807",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/subosito/gotenv",
+      "version": "v1.6.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tailscale/tscert",
+      "version": "v0.0.0-20230806124524-28a91b69a046",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tag",
+      "version": "v1.0.233",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tetratelabs/wazero",
+      "version": "v1.12.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tidwall/sjson",
+      "version": "v1.2.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tinylib/msgp",
+      "version": "v1.6.4",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tklauser/go-sysconf",
+      "version": "v0.3.16",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tklauser/numcpus",
+      "version": "v0.12.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/tomarrell/wrapcheck/v2",
+      "version": "v2.13.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/traefik/traefik/dynamic/ext",
+      "version": "v0.0.0-00010101000000-000000000000",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/transip/gotransip/v6",
+      "version": "v6.29.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/valyala/fasthttp",
+      "version": "v1.73.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/volcengine/volc-sdk-golang",
+      "version": "v1.0.259",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/ykadowak/zerologlint",
+      "version": "v0.1.5",
+      "stratum": "sampled"
+    },
+    {
+      "path": "github.com/zclconf/go-cty",
+      "version": "v1.18.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.mongodb.org/mongo-driver/v2",
+      "version": "v2.10.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/collector/pdata",
+      "version": "v1.72.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/bridges/prometheus",
+      "version": "v0.71.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/detectors/gcp",
+      "version": "v1.45.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/exporters/autoexport",
+      "version": "v0.68.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "v0.61.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "v0.67.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "v0.69.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/contrib/propagators/ot",
+      "version": "v1.38.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "v0.22.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "v0.21.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "v1.46.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "v1.47.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "v1.46.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "v1.45.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "v0.67.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "v0.68.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "version": "v1.42.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/metric",
+      "version": "v1.45.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk/log",
+      "version": "v0.21.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/sdk/log",
+      "version": "v1.47.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel/trace",
+      "version": "v1.45.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.opentelemetry.io/otel",
+      "version": "v1.45.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.uber.org/atomic",
+      "version": "v1.12.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.uber.org/automaxprocs",
+      "version": "v1.5.3",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.uber.org/mock",
+      "version": "v0.6.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "go.yaml.in/yaml/v2",
+      "version": "v2.4.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/crypto",
+      "version": "v0.59.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/exp",
+      "version": "v0.0.0-20260410095643-746e56fc9e2f",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/mod",
+      "version": "v0.44.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/net",
+      "version": "v0.62.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/net",
+      "version": "v0.64.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/sync",
+      "version": "v0.23.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/sys",
+      "version": "v0.51.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/telemetry",
+      "version": "v0.0.0-20260924152758-ed294f943157",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/time",
+      "version": "v0.15.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "golang.org/x/tools/godoc",
+      "version": "v0.1.0-deprecated",
+      "stratum": "sampled"
+    },
+    {
+      "path": "gonum.org/v1/gonum",
+      "version": "v0.17.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/api",
+      "version": "v0.276.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/genproto/googleapis/api",
+      "version": "v0.0.0-20260803160001-6ac0973c030d",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/genproto/googleapis/api",
+      "version": "v0.0.0-20261123191846-1e707ab9fbc2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/grpc/cmd/protoc-gen-go-grpc",
+      "version": "v1.5.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/grpc",
+      "version": "v1.86.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "google.golang.org/protobuf",
+      "version": "v1.36.12",
+      "stratum": "sampled"
+    },
+    {
+      "path": "gopkg.in/evanphx/json-patch.v4",
+      "version": "v4.13.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "gopkg.in/warnings.v0",
+      "version": "v0.1.2",
+      "stratum": "sampled"
+    },
+    {
+      "path": "k8s.io/api",
+      "version": "v0.37.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "k8s.io/klog",
+      "version": "v1.0.0",
+      "stratum": "sampled"
+    },
+    {
+      "path": "modernc.org/libc",
+      "version": "v1.80.1",
+      "stratum": "sampled"
+    },
+    {
+      "path": "mvdan.cc/gofumpt",
+      "version": "v0.12.0",
+      "stratum": "sampled"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "dataset_manifest",
+  "name": "moduleevidence-go-snapshot",
+  "version": "0.1.0",
+  "tool_version": "0.1.0",
+  "corpus_digest": "sha256:78e5ceff275e09def86d15f661fa3e6c4cc4c60f9a2a666e61089cfd017a00f0",
+  "capture_digest": "sha256:135fd5d14b1fb6d46e807b0b04076ea5fb67ae16ecaf882e83f39ebd09588ee2",
+  "captured_from": "2026-12-24T02:56:09.854139688Z",
+  "captured_to": "2026-12-24T04:19:15.271900828Z",
+  "selection_method": "Uniform sample without replacement of 300 from a population of 1693 module versions: the union of the require directives in the go.mod files of github.com/cli/cli/v2@v2.108.0, github.com/gohugoio/hugo@v0.173.0, github.com/prometheus/prometheus@v0.317.0, helm.sh/helm/v4@v4.3.3, github.com/traefik/traefik/v3@v3.8.3, github.com/caddyserver/caddy/v2@v2.11.9, github.com/hashicorp/terraform@v1.17.3, github.com/golangci/golangci-lint/v2@v2.16.0, github.com/anchore/syft@v1.58.0, github.com/grafana/k6@v1.8.3, github.com/restic/restic@v0.20.0. The population is ordered by SHA-256 of \"moduleevidence-snapshot-2026-12\", a NUL byte and module@version, and the first 300 are taken. SHA-256 of the sorted population: sha256:1d31eefe72baf53a0f8bdb396bc0b3d46ca16e7d667ee84b86a428da1753de2f. Module versions listed in reviewed-v0.1.0.json are left out of the population.",
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "Go checksum database (sum.golang.org): hash comparison results",
+    "Go module mirror (proxy.golang.org): hashes and facts derived from module files; the files themselves are not redistributed",
+    "deps.dev API by Google, generated data under CC-BY 4.0; reformatted into claims"
+  ],
+  "counts": {
+    "attempted": 300,
+    "complete": 295,
+    "incomplete": 5,
+    "rejected": 0,
+    "claims": 3173,
+    "comparisons": 555
+  },
+  "quality": {
+    "coverage_numerator": 295,
+    "coverage_denominator": 300,
+    "comparable_pairs": 258,
+    "same_scope_disagreements": 0,
+    "scope_differences": 294,
+    "insufficient_evidence": 2,
+    "sources_unavailable": 0,
+    "claims_with_resolvable_evidence": 3173
+  },
+  "files": [
+    {
+      "name": "DATA_DICTIONARY.md",
+      "digest": "sha256:8522ffa06237f129c8663a685e6bad3d3da36fcc3439e21a4dbe85294556b6a2",
+      "size_bytes": 3722
+    },
+    {
+      "name": "RIGHTS.md",
+      "digest": "sha256:8c7a6ddcca9e0973e4becf45a69742c9e24b0b0dddf707a08cae97efae394242",
+      "size_bytes": 1283
+    },
+    {
+      "name": "claims.ndjson",
+      "digest": "sha256:4c9c56aa2640ea8472a85d7086fa1b3e305bb8af568f452ba42e48e60461280a",
+      "size_bytes": 2261794,
+      "records": 3173
+    },
+    {
+      "name": "corpus.json",
+      "digest": "sha256:78e5ceff275e09def86d15f661fa3e6c4cc4c60f9a2a666e61089cfd017a00f0",
+      "size_bytes": 37625
+    },
+    {
+      "name": "corrections.ndjson",
+      "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "records.ndjson",
+      "digest": "sha256:05e95168cf78d00637288bc12f25e058bfe5ae2b16cdaf11b4930a36c42cc86d",
+      "size_bytes": 1676502,
+      "records": 300
+    }
+  ]
+}
