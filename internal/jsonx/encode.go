@@ -70,7 +70,7 @@ func MarshalIndent(in any) ([]byte, error) {
 		return nil, err
 	}
 	buf.WriteByte('\n')
-	return buf.Bytes(), nil
+	return escapeControls(buf.Bytes()), nil
 }
 
 func MarshalLine(in any) ([]byte, error) {
@@ -78,7 +78,26 @@ func MarshalLine(in any) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	return append(raw, '\n'), nil
+	return append(escapeControls(raw), '\n'), nil
+}
+
+func terminalControl(r rune) bool {
+	return r >= 0x7f && r <= 0x9f || r == 0x200e || r == 0x200f || r >= 0x202a && r <= 0x202e || r >= 0x2066 && r <= 0x2069
+}
+
+func escapeControls(doc []byte) []byte {
+	if !bytes.ContainsFunc(doc, terminalControl) {
+		return doc
+	}
+	var out bytes.Buffer
+	for _, r := range string(doc) {
+		if terminalControl(r) {
+			fmt.Fprintf(&out, `\u%04x`, r)
+		} else {
+			out.WriteRune(r)
+		}
+	}
+	return out.Bytes()
 }
 
 func writeCanonical(buf *bytes.Buffer, v *Value) error {
@@ -185,7 +204,7 @@ func Indent(v *Value) ([]byte, error) {
 		return nil, err
 	}
 	out.WriteByte('\n')
-	return out.Bytes(), nil
+	return escapeControls(out.Bytes()), nil
 }
 
 func writeOrdered(buf *bytes.Buffer, v *Value) error {

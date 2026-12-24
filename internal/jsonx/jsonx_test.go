@@ -179,3 +179,33 @@ func TestParseErrorsNameTheLocation(t *testing.T) {
 		t.Errorf("%d byte error", len(err.Error()))
 	}
 }
+
+func TestWrittenDocumentsHoldNoTerminalControls(t *testing.T) {
+	const text = "a\u009b31mred\u009c\x7f\u202eback\u2069 é 世界"
+	in := map[string]string{"k": text}
+	parsed, err := Parse([]byte(`{"k":"`+text+`"}`), DefaultLimits)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, write := range map[string]func() ([]byte, error){
+		"indent": func() ([]byte, error) { return MarshalIndent(in) },
+		"line":   func() ([]byte, error) { return MarshalLine(in) },
+		"value":  func() ([]byte, error) { return Indent(parsed) },
+	} {
+		data, err := write()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if bytes.ContainsFunc(data, terminalControl) || !bytes.Contains(data, []byte(`\u009b31m`)) || !bytes.Contains(data, []byte("é 世界")) {
+			t.Errorf("%s: %q", name, data)
+		}
+		var back map[string]string
+		if err := json.Unmarshal(data, &back); err != nil || back["k"] != text {
+			t.Errorf("%s: %q %v", name, back["k"], err)
+		}
+	}
+	canonical, err := CanonicalOf(in)
+	if err != nil || string(canonical) != `{"k":"`+text+`"}` {
+		t.Errorf("the canonical form changed: %q %v", canonical, err)
+	}
+}
