@@ -103,7 +103,7 @@ Names ending in `.yaml` are fixtures in [testdata/modules](../testdata/modules).
 | T13 | Wrong log key or bad answer | `TestT13WrongKey`, `TestT13MalformedLookup` |
 | T14 | Checksum log not reachable | `TestT14StrictWithoutLog`, `TestT14Unavailable`, `log-absent.yaml` |
 | T15 | Pin and log disagree | `TestT15PinConflict`, `gosum-conflict.yaml` |
-| T16 | Private module | `TestT16GoPrivacyVariables`, `TestT16PrivateModules`, `TestT16PrivatePatterns` |
+| T16 | Private module | `TestT16GoPrivacyVariables`, `TestT16PrivacySettingsAreNeverDroppedSilently`, `TestT16PrivateModules`, `TestT16PrivatePatterns` |
 | T17 | Path traversal in a zip | `zip-absolute-path.yaml`, `zip-backslash-path.yaml`, `zip-symlink.yaml`, `zip-traversal.yaml` |
 | T18 | Duplicate or colliding names | `TestT09T18GoToolchainAlsoRefuses`, `zip-case-collision.yaml`, `zip-duplicate.yaml` |
 | T19 | Too large, packed or unpacked | `TestT19Limits`, `TestT19UnderstatedSizeInHeader`, `TestT19SizeLimit`, `zip-expansion.yaml`, `zip-many-entries.yaml`, `zip-too-large.yaml` |
@@ -119,12 +119,12 @@ Names ending in `.yaml` are fixtures in [testdata/modules](../testdata/modules).
 | T29 | Other time, same claims | `TestT28T29RepeatedAnalysis` |
 | T30 | Full bundle offline | `TestT30T32CommittedBundles`, `TestT30FullReplayOffline`, `TestT30T32Verify` |
 | T31 | Minimal bundle | `TestT31MinimalBundle`, `TestT31VerifyMinimal` |
-| T32 | Changed bundle or wrong pin | `TestT30T32CommittedBundles`, `TestT32Tampering`, `TestT32ConsistentlyRewrittenClaims`, `TestT30T32Verify` |
+| T32 | Changed bundle or wrong pin | `TestT30T32CommittedBundles`, `TestT32Tampering`, `TestT32ConsistentlyRewrittenClaims`, `TestT32ReplayChecksTheWholeReport`, `TestT30T32Verify` |
 | T33 | Bad manifest | `TestT33MalformedBundles`, `TestT33ParseRejectsAmbiguousDocuments` |
 | T34 | Unknown schema version | `TestT34SchemaVersions`, `TestT34InvalidExamples`, `TestT34ReportFromTheFuture` |
 | T35 | Bad redirect | `TestT35MaliciousRedirect`, `TestT35Redirects` |
 | T36 | Interrupted download | `TestT36SignalsStopTheProgram`, `TestT36AbortLeavesNothing`, `TestT36Interrupted` |
-| T37 | Same download in parallel | `TestT37ParallelIdenticalRequests`, `TestT37ConcurrentWriters` |
+| T37 | Same download in parallel | `TestT37ParallelIdenticalRequests`, `TestT37ConcurrentWriters`, `TestT37ConcurrentFirstUse` |
 | T38 | Escape sequences | `TestT38Safe`, `FuzzT38Safe`, `TestT38ReportWithControlCharacters`, `control-characters.yaml` |
 | T39 | Unused versions in go.sum | `TestT39UnusedGoSumLines` |
 | T40 | Remote replacement | `TestT40RemoteReplacement` |
@@ -140,7 +140,7 @@ Names ending in `.yaml` are fixtures in [testdata/modules](../testdata/modules).
 | T50 | Other SBOM parts, signed SBOM | `TestT49T50Enrich`, `TestT50UnrelatedPartsArePreserved`, `TestT50SignedInput` |
 | T51 | Batch with failures | `TestT51PartialBatchCanBeResumed` |
 | T52 | Dataset without texts | `TestT52Dataset`, `TestT52OnlyMetadataIsPublished`, `TestT52RightsAreChecked` |
-| T53 | Cache cleaning with a pinned bundle | `TestT53Cache`, `TestT53GarbageCollection`, `TestT53GarbageCollectionWaitsForReaders`, `TestT53GarbageCollectionIgnoresForeignFiles` |
+| T53 | Cache cleaning with a pinned bundle | `TestT53Cache`, `TestT53GarbageCollection`, `TestT53GarbageCollectionWaitsForReaders`, `TestT53GarbageCollectionIgnoresForeignFiles`, `TestT53GarbageCollectionStaysInsideTheCache` |
 | T54 | CI for untrusted changes | `TestT54WorkflowsAreSafeForUntrustedChanges` |
 | T55 | Library without the command | `TestT55LibraryExampleNeedsNoCommand` |
 | T56 | Offline log proof with a wrong key | `TestT56ProofInBundle`, `TestT56ProofNeedsTheRightKey` |

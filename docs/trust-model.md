@@ -39,7 +39,7 @@ The tree head that was seen is stored in the cache, so that a later run notices 
 |---|---|---|
 | L0 | A minimal bundle | You can read the claims. The files behind them are absent. |
 | L1 | The referenced files | The files match the manifest |
-| L2 | All inputs, and a compatible version of the tool | You get the same hashes and licence findings |
+| L2 | All inputs, and a compatible version of the tool | You get the same hashes, licence findings, limitations and summary |
 | L3 | A checksum log proof as well | The log contained these hashes under a tree head with a valid signature |
 
 L3 is experimental and has to be asked for with `--sumdb-proof`. It says nothing about whether the log showed the same history to everybody. That would take tree heads from an independent observer.
