@@ -80,7 +80,7 @@ Checks a bundle. This command has no network code path, so `--offline` changes n
 
 | Flag | Meaning |
 |---|---|
-| `--replay` | Compute the hashes and licence findings again from the embedded files and compare claim IDs. Exits with 5 if files are missing and with 4 if the results differ. |
+| `--replay` | Compute the hashes and licence findings again from the embedded files and compare them with the report. Exits with 5 if files are missing and with 4 if the results differ. |
 | `--manifest-pin digest` | The manifest digest you received some other way |
 
 ## inventory
@@ -135,6 +135,8 @@ moduleevidence policy check EVIDENCE [--policy file] [--baseline file]
 | `--baseline file` | Evidence whose findings are already accepted. Only new findings count. |
 
 The rules are described in [configuration](configuration.md#policy-rules).
+
+The policy is applied to what the bundle says. It does not check that the statements follow from the files, and `--strict` doesn't change that. If the bundle comes from somebody else, set `require_offline_replay: true` in the policy, or run `verify --replay` first.
 
 ## enrich
 
