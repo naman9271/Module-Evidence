@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/naman9271/Module-Evidence/internal/atomicfile"
 	"github.com/naman9271/Module-Evidence/internal/filelock"
 	"github.com/naman9271/Module-Evidence/internal/jsonx"
 )
@@ -195,7 +196,7 @@ func (s *Store) Commit(tmp, digest string) error {
 	if err := os.MkdirAll(filepath.Dir(target), 0o700); err != nil {
 		return err
 	}
-	return os.Rename(tmp, target)
+	return atomicfile.Rename(tmp, target)
 }
 
 func (s *Store) reserve(size int64) error {
@@ -261,7 +262,7 @@ func (s *Store) Read(digest string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, err := os.ReadFile(p)
+	data, err := atomicfile.ReadFile(p)
 	if err != nil {
 		return nil, err
 	}
@@ -273,7 +274,7 @@ func (s *Store) Read(digest string) ([]byte, error) {
 }
 
 func hashFile(path string) (string, int64, error) {
-	f, err := os.Open(path)
+	f, err := atomicfile.Open(path)
 	if err != nil {
 		return "", 0, err
 	}
@@ -295,7 +296,7 @@ func (s *Store) writeAtomic(target string, data []byte) error {
 	if err := writeSync(f, data); err != nil {
 		return err
 	}
-	return os.Rename(f.Name(), target)
+	return atomicfile.Rename(f.Name(), target)
 }
 
 func (s *Store) PutManifest(data []byte) (string, error) {
@@ -312,7 +313,7 @@ func (s *Store) Manifest(digest string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, err := os.ReadFile(s.path("manifests", h+".json"))
+	data, err := atomicfile.ReadFile(s.path("manifests", h+".json"))
 	if err != nil {
 		return nil, err
 	}
@@ -336,7 +337,7 @@ func (s *Store) PutIndex(key string, value any) error {
 }
 
 func (s *Store) Index(key string, out any) bool {
-	data, err := os.ReadFile(s.indexPath(key))
+	data, err := atomicfile.ReadFile(s.indexPath(key))
 	return err == nil && json.Unmarshal(data, out) == nil
 }
 

@@ -59,7 +59,7 @@ func (f *File) Commit() error {
 			return fmt.Errorf("%w: %s", os.ErrExist, f.target)
 		}
 	}
-	if err := os.Rename(f.Name(), f.target); err != nil {
+	if err := Rename(f.Name(), f.target); err != nil {
 		return err
 	}
 	f.done = true

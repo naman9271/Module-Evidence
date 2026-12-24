@@ -274,5 +274,5 @@ func writeDirectory(ctx context.Context, target string, p *plan, overwrite bool)
 	if err := os.Chmod(tmp, 0o755); err != nil {
 		return err
 	}
-	return os.Rename(tmp, target)
+	return atomicfile.Rename(tmp, target)
 }

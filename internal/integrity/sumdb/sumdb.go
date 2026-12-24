@@ -16,6 +16,7 @@ import (
 	"golang.org/x/mod/sumdb/note"
 	"golang.org/x/mod/sumdb/tlog"
 
+	"github.com/naman9271/Module-Evidence/internal/atomicfile"
 	"github.com/naman9271/Module-Evidence/internal/fetch"
 	"github.com/naman9271/Module-Evidence/internal/filelock"
 	"github.com/naman9271/Module-Evidence/internal/identity"
@@ -322,7 +323,7 @@ func (o *remoteOps) readHead(file string) ([]byte, error) {
 	if o.dir == "" {
 		return o.head, nil
 	}
-	data, err := os.ReadFile(o.cachePath(file))
+	data, err := atomicfile.ReadFile(o.cachePath(file))
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}
@@ -378,7 +379,7 @@ func (o *remoteOps) ReadCache(file string) ([]byte, error) {
 	if o.dir == "" || !filepath.IsLocal(filepath.FromSlash(file)) {
 		return nil, os.ErrNotExist
 	}
-	data, err := os.ReadFile(o.cachePath(file))
+	data, err := atomicfile.ReadFile(o.cachePath(file))
 	if err != nil {
 		return nil, err
 	}
@@ -424,5 +425,5 @@ func writeAtomic(path string, data []byte) error {
 	if err := f.Close(); err != nil {
 		return err
 	}
-	return os.Rename(f.Name(), path)
+	return atomicfile.Rename(f.Name(), path)
 }
