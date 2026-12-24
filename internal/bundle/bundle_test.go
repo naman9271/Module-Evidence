@@ -5,10 +5,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -408,6 +410,75 @@ func TestT33MalformedBundles(t *testing.T) {
 		if v, err := verify(t, s, junk, true); err == nil && v.Passed {
 			t.Error("a truncated or extended file was accepted")
 		}
+	}
+}
+
+func sparseEntry(t *testing.T, name string, size int64) []byte {
+	t.Helper()
+	record := func(key, value string) string {
+		n := len(key) + len(value) + 3
+		for n != len(fmt.Sprintf("%d %s=%s\n", n, key, value)) {
+			n = len(fmt.Sprintf("%d %s=%s\n", n, key, value))
+		}
+		return fmt.Sprintf("%d %s=%s\n", n, key, value)
+	}
+	extended := record("GNU.sparse.major", "1") + record("GNU.sparse.minor", "0") + record("GNU.sparse.name", name) + record("GNU.sparse.realsize", strconv.FormatInt(size, 10))
+	var buf bytes.Buffer
+	w := tar.NewWriter(&buf)
+	content := make([]byte, 512)
+	copy(content, fmt.Sprintf("1\n%d\n0\n", size))
+	for _, m := range []member{{name: "PaxHeaders/x", data: []byte(extended)}, {name: "GNUSparseFile/x", data: content}} {
+		if err := w.WriteHeader(&tar.Header{Name: m.name, Mode: 0o644, Size: int64(len(m.data)), Typeflag: tar.TypeReg, Format: tar.FormatUSTAR}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.Write(m.data); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	raw := buf.Bytes()
+	raw[156] = tar.TypeXHeader
+	copy(raw[148:156], "        ")
+	sum := 0
+	for _, b := range raw[:512] {
+		sum += int(b)
+	}
+	copy(raw[148:156], fmt.Sprintf("%06o\x00 ", sum))
+	return raw
+}
+
+func TestSparseEntriesAreRefused(t *testing.T) {
+	const size = 1 << 20
+	s := create(t, "root-mit", evidence.ProfileFull, nil)
+	list := members(t, s.path)
+	manifest := new(evidence.BundleManifest)
+	if err := json.Unmarshal(list[0].data, manifest); err != nil {
+		t.Fatal(err)
+	}
+	digest := jsonx.Digest(make([]byte, size))
+	manifest.Blobs = append(manifest.Blobs, evidence.ManifestBlob{Digest: digest, SizeBytes: size, MediaType: "text/plain", Roles: []evidence.ArtifactKind{evidence.ArtifactFile}, Required: true, Embedded: true})
+	var err error
+	if list[0].data, err = evidence.Encode(manifest); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(pack(t, list))
+	if err != nil {
+		t.Fatal(err)
+	}
+	extra := sparseEntry(t, "blobs/sha256/"+strings.TrimPrefix(digest, "sha256:"), size)
+	r := tar.NewReader(bytes.NewReader(extra))
+	if h, err := r.Next(); err != nil || h.Size != size || h.Typeflag != tar.TypeReg {
+		t.Fatalf("the test entry is not a sparse file: %+v %v", h, err)
+	}
+	path := filepath.Join(t.TempDir(), "sparse.bundle")
+	end := (len(bytes.TrimRight(data, "\x00")) + 511) / 512 * 512
+	if err := os.WriteFile(path, append(bytes.Clone(data[:end]), extra...), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := verify(t, s, path, false); !errors.Is(err, inspector.ErrBundleInvalid) || !strings.Contains(err.Error(), "sparse") {
+		t.Errorf("%v", err)
 	}
 }
 

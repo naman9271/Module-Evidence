@@ -354,6 +354,11 @@ func (t *tarSource) next() (string, int64, io.Reader, error) {
 	if h.Typeflag != tar.TypeReg {
 		return "", 0, nil, fmt.Errorf("%w: entry %q is not a regular file", ErrInvalid, h.Name)
 	}
+	for record := range h.PAXRecords {
+		if strings.HasPrefix(record, "GNU.sparse.") {
+			return "", 0, nil, fmt.Errorf("%w: entry %q is a sparse file", ErrInvalid, h.Name)
+		}
+	}
 	return h.Name, h.Size, t.r, nil
 }
 
