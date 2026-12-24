@@ -1,0 +1,12 @@
+about: "A LicenseRef is valid syntax but not an SPDX list identifier."
+covers: ["T23", "T24"]
+module: "example.test/spdx-license-ref"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/spdx-license-ref\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "a.go", text: "// SPDX-License-Identifier: LicenseRef-Example\npackage demo\n"}
+expect:
+  completion: "complete"
+  declared: ["LicenseRef-Example"]
+  assurance: {license_evidence: "missing"}

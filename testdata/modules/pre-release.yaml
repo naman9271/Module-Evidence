@@ -1,0 +1,10 @@
+about: "A pre-release version."
+covers: ["T04"]
+module: "example.test/pre-release"
+version: "v1.2.0-rc.1"
+files:
+  - {name: "go.mod", text: "module example.test/pre-release\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+expect:
+  completion: "complete"

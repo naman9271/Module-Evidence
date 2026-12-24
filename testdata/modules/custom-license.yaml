@@ -1,0 +1,12 @@
+about: "A home-made licence stays unidentified."
+covers: ["T24"]
+module: "example.test/custom-license"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/custom-license\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", text: "Example Company Internal Terms\n\nYou may look at this but not touch it. Ask before you do anything else.\n"}
+expect:
+  completion: "complete"
+  assurance: {license_evidence: "ambiguous"}
+  determination: {LICENSE: "unidentified"}

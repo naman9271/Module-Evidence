@@ -1,0 +1,15 @@
+about: "A small archive expands far beyond the limit."
+covers: ["T19"]
+module: "example.test/zip-expansion"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/zip-expansion\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "zeros.bin", repeat: "0", count: 4000000}
+limits:
+  max_uncompressed_bytes: 1000000
+expect:
+  completion: "incomplete"
+  causes: ["zip_limit_exceeded"]
+  assurance: {zip_structure: "not_checked"}
+  reason: "uncompressed content exceeds"

@@ -1,0 +1,7 @@
+about: "A short version is a query, not an exact version."
+covers: ["T04"]
+module: "example.test/short-version"
+version: "v1.2"
+expect:
+  error: "invalid module"
+  requests: 0

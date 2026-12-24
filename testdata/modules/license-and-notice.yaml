@@ -1,0 +1,13 @@
+about: "Apache-2.0 with a NOTICE file. Both are recorded with their own role."
+covers: ["T25"]
+module: "example.test/license-and-notice"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/license-and-notice\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "Apache-2.0"}
+  - {name: "NOTICE", text: "Demo\n"}
+expect:
+  completion: "complete"
+  roles: {LICENSE: "license", NOTICE: "notice"}
+  detected: {LICENSE: ["Apache-2.0"]}

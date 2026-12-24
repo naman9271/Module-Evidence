@@ -1,0 +1,15 @@
+about: "go.sum and the checksum log disagree about the archive."
+covers: ["T09", "T15"]
+module: "example.test/gosum-conflict"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/gosum-conflict\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+go_sum:
+  zip: "wrong"
+  mod: "match"
+expect:
+  completion: "rejected"
+  assurance: {zip_vs_baseline: "mismatch", mod_vs_baseline: "match", zip_vs_sumdb: "match"}
+  verification: {baseline_log_agreement: "mismatch"}

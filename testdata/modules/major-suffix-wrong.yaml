@@ -1,0 +1,7 @@
+about: "The path suffix names another major version."
+covers: ["T03"]
+module: "example.test/major/v3"
+version: "v2.0.0"
+expect:
+  error: "invalid module"
+  requests: 0

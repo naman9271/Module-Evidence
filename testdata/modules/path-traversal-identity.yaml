@@ -1,0 +1,7 @@
+about: "Parent directory elements in the module path are refused."
+covers: ["T05"]
+module: "example.test/../secret"
+version: "v1.0.0"
+expect:
+  error: "invalid module"
+  requests: 0

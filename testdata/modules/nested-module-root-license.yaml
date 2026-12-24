@@ -1,0 +1,12 @@
+about: "A nested module carries the licence of the repository root. The archive cannot show where the file came from."
+covers: ["T21"]
+module: "example.test/repo/nested"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/repo/nested\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "Apache-2.0"}
+expect:
+  completion: "complete"
+  detected: {LICENSE: ["Apache-2.0"]}
+  inheritance: {LICENSE: "unknown"}

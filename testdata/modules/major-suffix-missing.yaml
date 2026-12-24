@@ -1,0 +1,7 @@
+about: "A v2 version without the path suffix is refused before any request."
+covers: ["T03"]
+module: "example.test/major"
+version: "v2.3.4"
+expect:
+  error: "invalid module"
+  requests: 0

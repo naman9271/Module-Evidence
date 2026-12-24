@@ -1,0 +1,13 @@
+about: "The proxy answers with metadata for another version."
+covers: ["T06"]
+module: "example.test/info-mismatch"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/info-mismatch\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+info: "{\"Version\":\"v9.9.9\"}"
+expect:
+  completion: "rejected"
+  verification: {info_version: "mismatch"}
+  claims_withheld: true

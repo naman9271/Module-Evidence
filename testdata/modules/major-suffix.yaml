@@ -1,0 +1,11 @@
+about: "A v2 module with the required path suffix."
+covers: ["T01", "T03"]
+module: "example.test/major/v2"
+version: "v2.3.4"
+files:
+  - {name: "go.mod", text: "module example.test/major/v2\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+expect:
+  completion: "complete"
+  detected: {LICENSE: ["MIT"]}

@@ -1,0 +1,13 @@
+about: "The directory is fine but the content of one entry is damaged."
+covers: ["T20"]
+module: "example.test/zip-corrupt-entry"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/zip-corrupt-entry\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "GPL-3.0-only"}
+damage: "entry"
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "corrupt input"

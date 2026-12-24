@@ -1,0 +1,14 @@
+about: "MIT and Apache-2.0 files side by side. No AND or OR is made up."
+covers: ["T22"]
+module: "example.test/two-licenses"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/two-licenses\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE-MIT", license: "MIT"}
+  - {name: "LICENSE-APACHE", license: "Apache-2.0"}
+expect:
+  completion: "complete"
+  assurance: {license_evidence: "ambiguous"}
+  detected: {"LICENSE-MIT": ["MIT"], "LICENSE-APACHE": ["Apache-2.0"]}
+  no_expression: true

@@ -1,0 +1,19 @@
+about: "More licence files than the limit allows."
+covers: ["T27"]
+module: "example.test/too-many-candidates"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/too-many-candidates\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+  - {name: "p0/LICENSE", text: "x"}
+  - {name: "p1/LICENSE", text: "x"}
+  - {name: "p2/LICENSE", text: "x"}
+  - {name: "p3/LICENSE", text: "x"}
+  - {name: "p4/LICENSE", text: "x"}
+license:
+  max_candidates: 3
+expect:
+  completion: "incomplete"
+  causes: ["license_candidate_limit_exceeded"]
+  assurance: {license_evidence: "incomplete"}

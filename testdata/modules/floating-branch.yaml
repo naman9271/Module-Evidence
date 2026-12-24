@@ -1,0 +1,7 @@
+about: "A branch name is refused."
+covers: ["T05"]
+module: "example.test/floating-branch"
+version: "main"
+expect:
+  error: "invalid module"
+  requests: 0

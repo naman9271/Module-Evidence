@@ -1,0 +1,15 @@
+about: "A later version retracts this one. The old go.mod says nothing about it."
+covers: ["T46"]
+module: "example.test/later-retraction"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/later-retraction\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+sources: ["lifecycle"]
+later:
+  - {version: "v1.1.0", mod: "module example.test/later-retraction\n\ngo 1.22\n\nretract v1.0.0 // wrong tag\n"}
+expect:
+  completion: "complete"
+  lifecycle: {retraction: "retracted", deprecation: "none_observed"}
+  controlling: "v1.1.0"

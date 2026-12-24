@@ -1,0 +1,11 @@
+about: "Two paths differ only by letter case."
+covers: ["T18"]
+module: "example.test/zip-case-collision"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/zip-case-collision@v1.0.0/LICENSE", text: "a"}
+  - {name: "example.test/zip-case-collision@v1.0.0/license", text: "b"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "case-insensitive file name collision"

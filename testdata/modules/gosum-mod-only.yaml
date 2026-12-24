@@ -1,0 +1,13 @@
+about: "go.sum has only the go.mod line, as it does for modules that are not built."
+covers: ["T11"]
+module: "example.test/gosum-mod-only"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/gosum-mod-only\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+go_sum:
+  mod: "match"
+expect:
+  completion: "complete"
+  assurance: {zip_vs_baseline: "no_baseline", mod_vs_baseline: "match"}

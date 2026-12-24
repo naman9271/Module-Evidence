@@ -1,0 +1,13 @@
+about: "The archive is not a zip file."
+covers: ["T20"]
+module: "example.test/zip-garbage"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/zip-garbage\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+damage: "garbage"
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "not a valid zip file"

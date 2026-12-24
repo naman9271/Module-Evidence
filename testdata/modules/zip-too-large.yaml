@@ -1,0 +1,14 @@
+about: "The compressed archive is above the download limit."
+covers: ["T19"]
+module: "example.test/zip-too-large"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/zip-too-large\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "data.bin", random: 4096}
+limits:
+  max_zip_bytes: 2048
+expect:
+  completion: "incomplete"
+  causes: ["zip_limit_exceeded"]
+  assurance: {zip_structure: "not_checked"}

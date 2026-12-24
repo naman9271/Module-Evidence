@@ -1,0 +1,10 @@
+about: "An archive entry uses backslashes."
+covers: ["T17"]
+module: "example.test/zip-backslash-path"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/zip-backslash-path@v1.0.0/..\\..\\escape.txt", text: "x"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "invalid char"

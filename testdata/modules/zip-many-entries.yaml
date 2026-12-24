@@ -1,0 +1,26 @@
+about: "The archive has more entries than allowed."
+covers: ["T19"]
+module: "example.test/zip-many-entries"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/zip-many-entries\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "f0.txt", text: "x"}
+  - {name: "f1.txt", text: "x"}
+  - {name: "f2.txt", text: "x"}
+  - {name: "f3.txt", text: "x"}
+  - {name: "f4.txt", text: "x"}
+  - {name: "f5.txt", text: "x"}
+  - {name: "f6.txt", text: "x"}
+  - {name: "f7.txt", text: "x"}
+  - {name: "f8.txt", text: "x"}
+  - {name: "f9.txt", text: "x"}
+  - {name: "f10.txt", text: "x"}
+  - {name: "f11.txt", text: "x"}
+limits:
+  max_zip_entries: 8
+expect:
+  completion: "incomplete"
+  causes: ["zip_limit_exceeded"]
+  assurance: {zip_structure: "not_checked"}
+  reason: "directory entries"

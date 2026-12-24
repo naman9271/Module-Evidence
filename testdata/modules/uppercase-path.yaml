@@ -1,0 +1,12 @@
+about: "Upper-case letters in the path are escaped in requests and kept in the report."
+covers: ["T02"]
+module: "example.test/CamelCase/Mod"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/CamelCase/Mod\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "ISC"}
+expect:
+  completion: "complete"
+  detected: {LICENSE: ["ISC"]}
+  requested: ["/example.test/!camel!case/!mod/@v/v1.0.0.zip"]

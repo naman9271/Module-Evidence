@@ -1,0 +1,7 @@
+about: "The word latest is refused."
+covers: ["T05"]
+module: "example.test/floating-latest"
+version: "latest"
+expect:
+  error: "invalid module"
+  requests: 0

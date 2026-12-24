@@ -1,0 +1,10 @@
+about: "An archive entry has an absolute path."
+covers: ["T17"]
+module: "example.test/zip-absolute-path"
+version: "v1.0.0"
+archive:
+  - {name: "/etc/escape.txt", text: "x"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "does not have prefix"

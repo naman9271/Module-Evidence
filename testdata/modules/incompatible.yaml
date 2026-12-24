@@ -1,0 +1,11 @@
+about: "A legacy v3 version marked +incompatible, without a go.mod file."
+covers: ["T04"]
+module: "example.test/legacy"
+version: "v3.1.0+incompatible"
+files:
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+expect:
+  completion: "complete"
+  assurance: {zip_vs_sumdb: "match"}
+  verification: {zip_go_mod_consistency: "synthesized"}

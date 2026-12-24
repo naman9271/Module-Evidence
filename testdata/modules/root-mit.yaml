@@ -1,0 +1,12 @@
+about: "One MIT file at the archive root and a matching log record."
+covers: ["T01", "T07", "T12"]
+module: "example.test/root-mit"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/root-mit\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+expect:
+  completion: "complete"
+  assurance: {zip_structure: "valid", zip_vs_sumdb: "match", mod_vs_sumdb: "match", license_evidence: "detected"}
+  detected: {LICENSE: ["MIT"]}

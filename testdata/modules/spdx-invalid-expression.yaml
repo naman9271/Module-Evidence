@@ -1,0 +1,12 @@
+about: "A header that is not a valid expression is kept as text and marked invalid."
+covers: ["T23"]
+module: "example.test/spdx-invalid-expression"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/spdx-invalid-expression\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+  - {name: "a.go", text: "// SPDX-License-Identifier: MIT and maybe Apache\npackage demo\n"}
+expect:
+  completion: "complete"
+  invalid_declared: ["MIT and maybe Apache"]

@@ -1,0 +1,14 @@
+about: "The served archive is not the one in the checksum log."
+covers: ["T09", "T12"]
+module: "example.test/log-mismatch"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/log-mismatch\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+log:
+  zip: "h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+expect:
+  completion: "rejected"
+  assurance: {zip_vs_sumdb: "mismatch", mod_vs_sumdb: "match"}
+  claims_withheld: true

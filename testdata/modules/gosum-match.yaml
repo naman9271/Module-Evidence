@@ -1,0 +1,14 @@
+about: "Both hashes are pinned in go.sum."
+covers: ["T11"]
+module: "example.test/gosum-match"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/gosum-match\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+go_sum:
+  zip: "match"
+  mod: "match"
+expect:
+  completion: "complete"
+  assurance: {zip_vs_baseline: "match", mod_vs_baseline: "match"}

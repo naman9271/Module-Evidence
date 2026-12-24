@@ -1,0 +1,12 @@
+about: "The separately served go.mod is not the one in the archive."
+covers: ["T10"]
+module: "example.test/manifest-differs"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/manifest-differs\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+mod: "module example.test/manifest-differs\n\ngo 1.23\n"
+expect:
+  completion: "complete"
+  verification: {zip_go_mod_consistency: "mismatch"}

@@ -1,0 +1,13 @@
+about: "A source file declares MIT OR Apache-2.0."
+covers: ["T23"]
+module: "example.test/spdx-or-expression"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/spdx-or-expression\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+  - {name: "a.go", text: "// SPDX-License-Identifier: MIT OR Apache-2.0\npackage demo\n"}
+expect:
+  completion: "complete"
+  declared: ["MIT OR Apache-2.0"]
+  detected: {LICENSE: ["MIT"]}

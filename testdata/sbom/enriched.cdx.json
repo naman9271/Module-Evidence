@@ -1,0 +1,87 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 2,
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "greeting",
+      "name": "example.test/greeting",
+      "version": "v1.0.0",
+      "purl": "pkg:golang/example.test/greeting@v1.0.0",
+      "evidence": {
+        "licenses": [
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "moduleevidence:go-mod-h1",
+          "value": "h1:U2P+I/ioaH8ZC54eynk5CvdMOJDWieMu3GTycXwB5gM="
+        },
+        {
+          "name": "moduleevidence:go-zip-h1",
+          "value": "h1:WUU3uiQym14lFit0k3GNxqMi/2Rl1ocLCZZW+cs9Pus="
+        },
+        {
+          "name": "moduleevidence:zip-sha256",
+          "value": "sha256:67d5aa1f3b6e86c700526fbbb6b4986dec49ea4eb3c39d95ed2f270f8bf0159a"
+        },
+        {
+          "name": "moduleevidence:report-digest",
+          "value": "sha256:f287e81811cab80b607bf7c6872f87bd022a467706e3cca697bb65fa2ff7f462"
+        },
+        {
+          "name": "moduleevidence:semantic-digest",
+          "value": "sha256:5b93da96aa4b74857e19cda79e814a0f038f32db4945d53f1ec81ef9f1b38d60"
+        },
+        {
+          "name": "moduleevidence:completion",
+          "value": "complete"
+        },
+        {
+          "name": "moduleevidence:zip-vs-sumdb",
+          "value": "match"
+        },
+        {
+          "name": "moduleevidence:mod-vs-sumdb",
+          "value": "match"
+        },
+        {
+          "name": "moduleevidence:license-evidence",
+          "value": "detected"
+        },
+        {
+          "name": "moduleevidence:license-conclusion",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "left-pad",
+      "name": "left-pad",
+      "version": "1.3.0",
+      "purl": "pkg:npm/left-pad@1.3.0"
+    }
+  ],
+  "externalReferences": [
+    {
+      "type": "evidence",
+      "url": "enriched.cdx.json.evidence.json",
+      "comment": "ModuleEvidence sidecar with file-scoped claims and comparisons",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2fdd4a7d1da75985fb874851bd25211118c4f268fe508497091215cf96b30dbd"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+about: "An archive entry tries to leave the module directory."
+covers: ["T17"]
+module: "example.test/zip-traversal"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/zip-traversal@v1.0.0/../../escape.txt", text: "x"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "invalid path element"

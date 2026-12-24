@@ -1,0 +1,14 @@
+about: "The licence file is larger than the detector limit. It is hashed but not classified."
+covers: ["T27"]
+module: "example.test/oversized-license"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/oversized-license\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", repeat: "terms ", count: 1000}
+license:
+  max_file_bytes: 1024
+expect:
+  completion: "incomplete"
+  causes: ["license_file_oversized"]
+  assurance: {license_evidence: "incomplete"}

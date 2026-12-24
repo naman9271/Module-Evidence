@@ -1,0 +1,10 @@
+about: "No licence file at all. That is unknown, not public domain."
+covers: ["T26"]
+module: "example.test/no-license"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/no-license\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+expect:
+  completion: "complete"
+  assurance: {license_evidence: "missing"}

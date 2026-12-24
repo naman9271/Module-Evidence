@@ -1,0 +1,11 @@
+about: "A pseudo-version is an exact version."
+covers: ["T04"]
+module: "example.test/pseudo-version"
+version: "v0.0.0-20240102030405-abcdef123456"
+files:
+  - {name: "go.mod", text: "module example.test/pseudo-version\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+expect:
+  completion: "complete"
+  assurance: {zip_vs_sumdb: "match"}

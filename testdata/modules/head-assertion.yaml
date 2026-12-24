@@ -1,0 +1,13 @@
+about: "A statement about the repository head is not compared as if it were about the version."
+covers: ["T43"]
+module: "example.test/head-assertion"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/head-assertion\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "Apache-2.0"}
+assertions: "{\"schema_version\":\"0.1.0\",\"kind\":\"assertions\",\"source\":{\"id\":\"example-catalogue\"},\"assertions\":[{\"path\":\"example.test/head-assertion\",\"version\":\"v1.0.0\",\"licenses\":[\"MIT\"],\"scope\":{\"kind\":\"repository_head\",\"repository\":\"https://example.test/head-assertion\"}}]}"
+expect:
+  completion: "complete"
+  comparisons: ["license=scope_difference"]
+  not_comparisons: ["license=disagreement"]

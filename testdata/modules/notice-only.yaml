@@ -1,0 +1,12 @@
+about: "A NOTICE file without any licence file."
+covers: ["T25"]
+module: "example.test/notice-only"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/notice-only\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "NOTICE", text: "Demo\nCopyright 2024 The Example Authors\n"}
+expect:
+  completion: "complete"
+  assurance: {license_evidence: "missing"}
+  roles: {NOTICE: "notice"}

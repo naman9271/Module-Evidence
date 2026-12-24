@@ -1,0 +1,11 @@
+about: "The same path appears twice."
+covers: ["T18"]
+module: "example.test/zip-duplicate"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/zip-duplicate@v1.0.0/LICENSE", text: "a"}
+  - {name: "example.test/zip-duplicate@v1.0.0/LICENSE", text: "b"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "multiple entries"

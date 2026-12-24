@@ -1,0 +1,10 @@
+about: "An archive entry is a symbolic link."
+covers: ["T17"]
+module: "example.test/zip-symlink"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/zip-symlink@v1.0.0/link", text: "/etc/passwd", mode: 41471}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  reason: "not a regular file"

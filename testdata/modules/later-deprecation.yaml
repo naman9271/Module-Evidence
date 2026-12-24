@@ -1,0 +1,15 @@
+about: "A later version marks the module as deprecated."
+covers: ["T46"]
+module: "example.test/later-deprecation"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/later-deprecation\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+sources: ["lifecycle"]
+later:
+  - {version: "v1.2.0", mod: "// Deprecated: use example.test/new instead.\nmodule example.test/later-deprecation\n\ngo 1.22\n"}
+expect:
+  completion: "complete"
+  lifecycle: {retraction: "none_observed", deprecation: "deprecated"}
+  controlling: "v1.2.0"

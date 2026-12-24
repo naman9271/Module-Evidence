@@ -1,0 +1,14 @@
+about: "Two sources name different licences for the same version."
+covers: ["T44"]
+module: "example.test/source-disagreement"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/source-disagreement\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+depsdev: ["Apache-2.0"]
+sources: ["depsdev"]
+assertions: "{\"schema_version\":\"0.1.0\",\"kind\":\"assertions\",\"source\":{\"id\":\"example-catalogue\"},\"assertions\":[{\"path\":\"example.test/source-disagreement\",\"version\":\"v1.0.0\",\"licenses\":[\"MIT\"],\"scope\":{\"kind\":\"module_version\"}}]}"
+expect:
+  completion: "complete"
+  comparisons: ["license=disagreement"]

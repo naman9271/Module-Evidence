@@ -1,0 +1,12 @@
+about: "Only a subdirectory has a licence file, so nothing is said about the root."
+covers: ["T21"]
+module: "example.test/nested-license-only"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/nested-license-only\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "third/part/LICENSE", license: "BSD-3-Clause"}
+expect:
+  completion: "complete"
+  assurance: {license_evidence: "ambiguous"}
+  detected: {"third/part/LICENSE": ["BSD-3-Clause"]}

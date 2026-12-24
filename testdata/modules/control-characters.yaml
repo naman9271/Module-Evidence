@@ -1,0 +1,10 @@
+about: "Terminal escape sequences in a declared licence and in the file name list."
+covers: ["T38"]
+module: "example.test/control-characters"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/control-characters\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "a.go", text: "// SPDX-License-Identifier: MIT\u001b[2J\u001b]0;owned\u0007\npackage demo\n"}
+expect:
+  completion: "complete"

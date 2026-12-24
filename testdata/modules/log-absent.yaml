@@ -1,0 +1,13 @@
+about: "The checksum log has no record for the version."
+covers: ["T14"]
+module: "example.test/log-absent"
+version: "v1.0.0"
+files:
+  - {name: "go.mod", text: "module example.test/log-absent\n\ngo 1.22\n"}
+  - {name: "doc.go", text: "package demo\n"}
+  - {name: "LICENSE", license: "MIT"}
+log:
+  absent: true
+expect:
+  completion: "incomplete"
+  assurance: {zip_vs_sumdb: "unavailable", license_evidence: "detected"}

@@ -1,0 +1,7 @@
+about: "Build metadata other than +incompatible is not canonical."
+covers: ["T04"]
+module: "example.test/build-metadata"
+version: "v1.2.0+meta"
+expect:
+  error: "invalid module"
+  requests: 0

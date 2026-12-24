@@ -1,0 +1,11 @@
+about: "The archive holds files of another module version."
+covers: ["T07"]
+module: "example.test/zip-foreign-prefix"
+version: "v1.0.0"
+archive:
+  - {name: "example.test/other@v1.0.0/LICENSE", text: "x"}
+expect:
+  completion: "rejected"
+  assurance: {zip_structure: "invalid"}
+  claims_withheld: true
+  reason: "does not have prefix"
