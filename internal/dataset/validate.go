@@ -206,8 +206,8 @@ func (v *validation) checkClaims() error {
 		if !ok || c.Claim.Subject != m.String() {
 			return fmt.Errorf("claim %s belongs to no record", c.Claim.ID)
 		}
-		if redact(*c).Redacted != nil && len(c.Redacted) == 0 {
-			return fmt.Errorf("claim %s contains text that must be redacted", c.Claim.ID)
+		if err := checkRedaction(*c); err != nil {
+			return err
 		}
 		if len(c.Redacted) == 0 {
 			if id, err := evidence.ClaimID(m, c.Claim); err != nil || id != c.Claim.ID {

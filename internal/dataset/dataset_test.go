@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -101,6 +102,32 @@ func TestT52RightsAreChecked(t *testing.T) {
 	in.Reports[0].Acquisitions[0].Source = evidence.SourceLocalFile
 	if _, err := dataset.Build(in); !errors.Is(err, dataset.ErrRights) {
 		t.Errorf("a local file: %v", err)
+	}
+}
+
+func TestInvalidTagsAreRemovedFromEveryField(t *testing.T) {
+	dir, _ := write(t, input(t, "spdx-invalid-expression"))
+	data, err := os.ReadFile(filepath.Join(dir, dataset.ClaimsFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for line := range strings.Lines(string(data)) {
+		c, err := evidence.DecodeDatasetClaim([]byte(line))
+		if err != nil {
+			t.Fatal(err)
+		}
+		v := c.Claim.Value
+		if v.Valid == nil || *v.Valid {
+			continue
+		}
+		found = true
+		if v.RawText+v.Expression != "" || len(v.OtherIDs) != 0 || !slices.Contains(c.Redacted, "raw_text") {
+			t.Errorf("%+v", c)
+		}
+	}
+	if !found {
+		t.Error("the fixture has no invalid tag")
 	}
 }
 

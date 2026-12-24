@@ -330,6 +330,8 @@
       "type": "array",
       "items": {
         "enum": [
+          "expression",
+          "other_ids",
           "raw_text",
           "rationale"
         ]

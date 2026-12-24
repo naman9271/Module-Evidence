@@ -36,8 +36,8 @@
   "files": [
     {
       "name": "DATA_DICTIONARY.md",
-      "digest": "sha256:8522ffa06237f129c8663a685e6bad3d3da36fcc3439e21a4dbe85294556b6a2",
-      "size_bytes": 3722
+      "digest": "sha256:f4a22e214cd77301ca1eed2d49f57b68a681f61de031319b43bacdfc9a41edbb",
+      "size_bytes": 3845
     },
     {
       "name": "RIGHTS.md",
@@ -46,8 +46,8 @@
     },
     {
       "name": "claims.ndjson",
-      "digest": "sha256:4c9c56aa2640ea8472a85d7086fa1b3e305bb8af568f452ba42e48e60461280a",
-      "size_bytes": 2261794,
+      "digest": "sha256:c37cb6406c8e0791b57d3b592ac7a1e266a0c18776ec9249462f8d7994dee52c",
+      "size_bytes": 2261770,
       "records": 3173
     },
     {

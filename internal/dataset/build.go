@@ -245,17 +245,60 @@ func publishable(r *evidence.Report) error {
 	return nil
 }
 
+const (
+	fieldExpression = "expression"
+	fieldOtherIDs   = "other_ids"
+	fieldRationale  = "rationale"
+	fieldRawText    = "raw_text"
+)
+
 func redact(c evidence.DatasetClaim) evidence.DatasetClaim {
-	if c.Claim.Value.Rationale != "" {
-		c.Claim.Value.Rationale = ""
-		c.Redacted = append(c.Redacted, "rationale")
+	v := &c.Claim.Value
+	if v.Rationale != "" {
+		v.Rationale = ""
+		c.Redacted = append(c.Redacted, fieldRationale)
 	}
-	if v := c.Claim.Value.Valid; v != nil && !*v {
-		c.Claim.Value.RawText = ""
-		c.Redacted = append(c.Redacted, "raw_text")
+	if invalid(c.Claim) {
+		if v.RawText != "" {
+			v.RawText = ""
+			c.Redacted = append(c.Redacted, fieldRawText)
+		}
+		if v.Expression != "" {
+			v.Expression = ""
+			c.Redacted = append(c.Redacted, fieldExpression)
+		}
+		if len(v.OtherIDs) > 0 {
+			v.OtherIDs = nil
+			c.Redacted = append(c.Redacted, fieldOtherIDs)
+		}
 	}
 	slices.Sort(c.Redacted)
 	return c
+}
+
+func invalid(c evidence.Claim) bool {
+	return c.Value.Valid != nil && !*c.Value.Valid
+}
+
+func checkRedaction(c evidence.DatasetClaim) error {
+	c.Redacted = slices.Clone(c.Redacted)
+	marked := len(c.Redacted)
+	if len(redact(c).Redacted) != marked {
+		return fmt.Errorf("claim %s contains text that must be redacted", c.Claim.ID)
+	}
+	for _, field := range c.Redacted {
+		allowed := false
+		switch field {
+		case fieldRationale:
+			allowed = c.Claim.Predicate == evidence.PredicateRetraction || c.Claim.Predicate == evidence.PredicateDeprecation
+		case fieldRawText, fieldExpression, fieldOtherIDs:
+			allowed = invalid(c.Claim)
+		}
+		if !allowed {
+			return fmt.Errorf("claim %s is marked as redacted in %q, which holds no free text", c.Claim.ID, field)
+		}
+	}
+	return nil
 }
 
 func failedRecord(m evidence.CorpusModule, a evidence.Attempt) evidence.DatasetRecord {

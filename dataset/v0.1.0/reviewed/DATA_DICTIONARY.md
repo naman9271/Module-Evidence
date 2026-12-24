@@ -33,7 +33,7 @@ One line for every module version in `corpus.json`, including the ones that fail
 | `claim.value` | Typed value. Unused fields are absent. |
 | `claim.source` | Who or what made the claim. |
 | `claim.evidence` | SHA-256 digests of the files or responses behind it. |
-| `redacted_fields` | Free text left out of the public copy. The claim ID still belongs to the full claim, so it cannot be recomputed from the redacted line. |
+| `redacted_fields` | Free text left out of the public copy: `rationale` of retractions and deprecations, and `raw_text`, `expression` and `other_ids` of tags that are not valid SPDX. The claim ID still belongs to the full claim, so it cannot be recomputed from the redacted line. |
 
 ## Predicates
 

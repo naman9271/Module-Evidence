@@ -7,6 +7,7 @@ First version, collected on 24 December 2026.
 - `reviewed`: 40 module versions, 474 claims
 - `snapshot`: 300 module versions, 3,173 claims. Five records are incomplete: four placeholder versions that were never published, and one module over the size limit.
 - No corrections
+- Before the first tag, a tag in `modernc.org/libc@v1.80.1` that is not valid SPDX was removed from two more fields of its claim. The claim ID is the same.
 
 Known issues:
 
