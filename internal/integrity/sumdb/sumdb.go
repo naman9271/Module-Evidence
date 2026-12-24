@@ -29,6 +29,9 @@ const (
 	checkpoint  = "/latest"
 	maxResponse = 1 << 20
 	fetchMarker = "sumdb-fetch:"
+	localMarker = "sumdb-local:"
+
+	LocalError fetch.Outcome = "local_cache_error"
 )
 
 type TrustRoot struct {
@@ -245,6 +248,9 @@ func classify(err error) (Status, fetch.Outcome, string) {
 		outcome, _, _ := strings.Cut(rest, ":")
 		return Unavailable, fetch.Outcome(outcome), "checksum database request failed: " + outcome
 	}
+	if strings.Contains(msg, localMarker) {
+		return Unavailable, LocalError, "the local checksum database cache could not be used"
+	}
 	first, _, _ := strings.Cut(msg, "\n")
 	return AuthenticationFailed, "", first
 }
@@ -361,7 +367,7 @@ func (o *remoteOps) readHead(file string) ([]byte, error) {
 		return nil, nil
 	}
 	if err != nil {
-		return nil, err
+		return nil, local(err)
 	}
 	if len(data) > 0 {
 		o.head = data
@@ -375,7 +381,7 @@ func (o *remoteOps) WriteConfig(file string, old, new []byte) error {
 	if o.dir != "" {
 		unlock, err := filelock.Exclusive(o.cachePath(file) + ".lock")
 		if err != nil {
-			return err
+			return local(err)
 		}
 		defer unlock()
 	}
@@ -388,7 +394,7 @@ func (o *remoteOps) WriteConfig(file string, old, new []byte) error {
 	}
 	if o.dir != "" {
 		if err := writeAtomic(o.cachePath(file), new); err != nil {
-			return err
+			return local(err)
 		}
 	}
 	o.head = new
@@ -447,6 +453,10 @@ func (o *remoteOps) WriteCache(file string, data []byte) {
 func (o *remoteOps) Log(string) {}
 
 func (o *remoteOps) SecurityError(string) {}
+
+func local(err error) error {
+	return fmt.Errorf("%s %w", localMarker, err)
+}
 
 func writeAtomic(path string, data []byte) error {
 	dir := filepath.Dir(path)

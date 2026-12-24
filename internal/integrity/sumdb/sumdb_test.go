@@ -253,3 +253,15 @@ func TestSplitHistoryIsRejected(t *testing.T) {
 		srv.Close()
 	}
 }
+
+func TestUnusableCacheIsNotAnAuthenticationFailure(t *testing.T) {
+	srv := served(t)
+	c, _, dir := client(t, srv)
+	if err := os.MkdirAll(filepath.Join(dir, testkit.LogName, "latest"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	rec := c.Lookup(ref)
+	if rec.Status != sumdb.Unavailable || rec.Outcome != sumdb.LocalError || strings.Contains(rec.Reason, dir) {
+		t.Errorf("%+v", rec)
+	}
+}

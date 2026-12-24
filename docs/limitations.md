@@ -54,6 +54,7 @@ These are made of a file and a reason, such as `zip_not_found` or `sumdb_timeout
 |---|---|
 | `zip_limit_exceeded` | The unpacked content is over a limit |
 | `license_candidate_limit_exceeded` | See `license_candidates_truncated` |
+| `sumdb_local_cache_error` | The local copy of the log could not be read or written, so the log was not used |
 | `license_declaration_limit_exceeded` | See `license_declarations_truncated` |
 | `deps_dev_malformed`, `lifecycle_unreadable` | The answer could not be understood |
 | `cache_entry_corrupt` | A cached file did not match its digest. It was fetched again or left out. |
