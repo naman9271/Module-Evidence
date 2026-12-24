@@ -320,6 +320,42 @@ func setDetector(t *testing.T, r *evidence.Report, change func(*evidence.Detecto
 	d.ConfigDigest = id
 }
 
+func TestHashChecksNameWhatTheyChecked(t *testing.T) {
+	s := create(t, "root-mit", evidence.ProfileFull, nil)
+	each := func(check evidence.Check, change func(*evidence.Report, *evidence.Verification)) func(*evidence.Report) {
+		return func(r *evidence.Report) {
+			for i := range r.Verifications {
+				if r.Verifications[i].Check == check {
+					change(r, &r.Verifications[i])
+				}
+			}
+		}
+	}
+	for name, change := range map[string]func(*evidence.Report){
+		"no file": each(evidence.CheckSumDBZip, func(_ *evidence.Report, v *evidence.Verification) {
+			v.ArtifactID, v.Expected, v.Actual = "", otherHash, otherHash
+		}),
+		"the wrong file": each(evidence.CheckSumDBZip, func(r *evidence.Report, v *evidence.Verification) {
+			for _, a := range r.Artifacts {
+				if a.Kind == evidence.ArtifactMod {
+					v.ArtifactID, v.Expected, v.Actual = a.ID, a.GoH1, a.GoH1
+				}
+			}
+		}),
+		"a second zip": func(r *evidence.Report) {
+			r.Artifacts = append(r.Artifacts, evidence.Artifact{ID: "sha256:" + strings.Repeat("a", 64), Kind: evidence.ArtifactZip, GoH1: otherHash, Disposition: evidence.DispositionStored})
+		},
+	} {
+		path, invalid := rewrite(t, s, change)
+		if invalid == nil {
+			t.Errorf("%s: the report was accepted", name)
+		}
+		if v, err := verify(t, s, path, false); err == nil && v.Passed {
+			t.Errorf("%s: the bundle was accepted", name)
+		}
+	}
+}
+
 func TestT33MalformedBundles(t *testing.T) {
 	s := create(t, "root-mit", evidence.ProfileFull, nil)
 	original := members(t, s.path)

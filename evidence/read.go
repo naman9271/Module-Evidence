@@ -191,13 +191,14 @@ type validator struct {
 	claims    map[string]bool
 	acquired  map[string]bool
 	hashes    map[string]string
+	kinds     map[string][]ArtifactKind
 }
 
 func (r *Report) Validate() error {
 	if err := CheckSchemaVersion(r.SchemaVersion); err != nil {
 		return err
 	}
-	v := &validator{report: r, artifacts: map[string]bool{}, claims: map[string]bool{}, acquired: map[string]bool{}, hashes: map[string]string{}}
+	v := &validator{report: r, artifacts: map[string]bool{}, claims: map[string]bool{}, acquired: map[string]bool{}, hashes: map[string]string{}, kinds: map[string][]ArtifactKind{}}
 	for _, check := range []func() error{v.identity, v.collectArtifacts, v.collectClaims, v.observations, v.comparisons, v.verifications, v.summary} {
 		if err := check(); err != nil {
 			return fmt.Errorf("%w: %w", ErrInvalidDocument, err)
@@ -231,8 +232,15 @@ func (v *validator) identity() error {
 	return nil
 }
 
+var repeatable = []ArtifactKind{ArtifactFile, ArtifactAssertions}
+
 func (v *validator) collectArtifacts() error {
+	count := make(map[ArtifactKind]int)
 	for _, a := range v.report.Artifacts {
+		if count[a.Kind]++; count[a.Kind] > 1 && !slices.Contains(repeatable, a.Kind) {
+			return fmt.Errorf("more than one %s artifact", a.Kind)
+		}
+		v.kinds[a.ID] = append(v.kinds[a.ID], a.Kind)
 		if !ValidDigest(a.ID) {
 			return fmt.Errorf("artifact id %q is not a sha256 digest", a.ID)
 		}
@@ -385,7 +393,26 @@ func (v *validator) summary() error {
 
 var hashChecks = []Check{CheckGoSumZip, CheckGoSumMod, CheckSumDBZip, CheckSumDBMod, CheckSumDBProofZip, CheckSumDBProofMod}
 
+func (v *validator) checkedContent(c Verification, first bool) error {
+	if c.Actual == "" {
+		return nil
+	}
+	kind := ArtifactZip
+	if slices.Contains([]Check{CheckGoSumMod, CheckSumDBMod, CheckSumDBProofMod}, c.Check) {
+		kind = ArtifactMod
+	}
+	kinds := v.kinds[c.ArtifactID]
+	if !slices.Contains(kinds, kind) && (first || kind != ArtifactMod || !slices.Contains(kinds, ArtifactLatestMod)) {
+		return fmt.Errorf("verification %s does not name the %s that it checked", c.Check, kind)
+	}
+	if h1 := v.hashes[c.ArtifactID]; c.Actual != h1 {
+		return fmt.Errorf("verification %s compares %s but artifact %s has %q", c.Check, c.Actual, c.ArtifactID, h1)
+	}
+	return nil
+}
+
 func (v *validator) verifications() error {
+	seen := make(map[Check]bool)
 	for _, c := range v.report.Verifications {
 		if c.ArtifactID != "" && !v.artifacts[c.ArtifactID] {
 			return fmt.Errorf("verification %s references unknown artifact %s", c.Check, c.ArtifactID)
@@ -393,9 +420,10 @@ func (v *validator) verifications() error {
 		if !slices.Contains(hashChecks, c.Check) {
 			continue
 		}
-		if h1 := v.hashes[c.ArtifactID]; h1 != "" && c.Actual != "" && c.Actual != h1 {
-			return fmt.Errorf("verification %s compares %s but artifact %s has %s", c.Check, c.Actual, c.ArtifactID, h1)
+		if err := v.checkedContent(c, !seen[c.Check]); err != nil {
+			return err
 		}
+		seen[c.Check] = true
 		equal := c.Expected != "" && c.Expected == c.Actual
 		if c.Status == StatusMatch && !equal {
 			return fmt.Errorf("verification %s claims a match but its values differ", c.Check)
