@@ -290,6 +290,27 @@ func TestT53GarbageCollectionStaysInsideTheCache(t *testing.T) {
 	}
 }
 
+func TestT37ConcurrentFirstUse(t *testing.T) {
+	for range 100 {
+		dir := filepath.Join(t.TempDir(), "cache")
+		errs := make(chan error, 4)
+		for range cap(errs) {
+			go func() {
+				s, err := Open(dir, DefaultQuota)
+				if err == nil {
+					err = s.Close()
+				}
+				errs <- err
+			}()
+		}
+		for range cap(errs) {
+			if err := <-errs; err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+}
+
 func TestOpenRefusesForeignDirectories(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "important.txt"), []byte("x"), 0o600); err != nil {

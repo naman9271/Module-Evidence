@@ -117,6 +117,9 @@ func (s *Store) claim() error {
 		return err
 	}
 	if len(entries) > 0 {
+		if claimed, err := s.claimed(); claimed || err != nil {
+			return err
+		}
 		return fmt.Errorf("%w: %s already contains other files", ErrNotStore, s.dir)
 	}
 	return os.WriteFile(s.path(markerName), []byte(markerText), 0o600)
